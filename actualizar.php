@@ -96,7 +96,6 @@ function fetchEvento(): array
             'pairingType' => 'Pairing',
             'round'       => $round,
             'limit'       => 500,
-            'expand[]'    => ['player1', 'player2'],
         ]);
         $data = $res['data'] ?? [];
         if (!$data) {
@@ -364,7 +363,7 @@ function pintar(ev,par,rondasTotal,hasta){
       jug[pid].rondas[rd]={
         res, mesa:pr.table,
         yo:m['p'+sl+'-gamePoints'], riv:m['p'+os+'-gamePoints'],
-        oponente:nom(op), opArmy:op&&op.army&&op.army.name
+        oponente:nom(op), opArmy:op&&((op.army&&op.army.name)||op.armyName)||''
       };
     });
   }
@@ -442,8 +441,11 @@ function pintar(ev,par,rondasTotal,hasta){
     const s=st[r]; if(!s) continue;
     status+='<span class="stchip"><span class="ronda">Ronda '+r+'</span> · '+s.d+'/'+s.t+' terminadas'+(s.d<s.t?' · <span class="pend">'+(s.t-s.d)+' en juego</span>':'')+'</span>';
   }
-  if(hasta<rondasTotal){
-    status+='<span class="stchip espera">Ronda '+(hasta+1)+' · en espera de pairings (se publican cuando arranca la ronda)</span>';
+  const proxima=st[hasta]?hasta+1:hasta;
+  if(proxima<=rondasTotal&&st[hasta]!==undefined){
+    status+='<span class="stchip espera">Ronda '+proxima+' ? en espera de pairings (se publican cuando arranca la ronda)</span>';
+  } else if(st[hasta]===undefined){
+    status+='<span class="stchip espera">Ronda '+hasta+' ? en espera de pairings (se publican cuando arranca la ronda)</span>';
   }
   document.getElementById('status').innerHTML=status;
   document.getElementById('tbl').style.display='';
@@ -455,7 +457,7 @@ function pintar(ev,par,rondasTotal,hasta){
     const m=p.metaData||{};
     [[1,2],[2,1]].forEach(([a,b])=>{
       const pl=p['player'+a];
-      const arm=pl&&pl.army&&pl.army.name;
+      const arm=pl&&((pl.army&&pl.army.name)||pl.armyName);
       if(!arm) return;
       const r=m['p'+a+'-gameResult'];
       if(r===undefined||r===null) return;
