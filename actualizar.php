@@ -274,6 +274,7 @@ function generarHtml(bool $sudamerica = false): string
         ? 'Mundial Kill Team 2026 &mdash; Sudam&eacute;rica &#127758;'
         : 'Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span>';
     $totalLbl = $sudamerica ? 'Total Sudam&eacute;rica' : 'Total selecci&oacute;n';
+    $vota = $sudamerica ? 'false' : 'true';
     $horariosHtml = horariosHtml();
     return <<<HTML
 <!doctype html>
@@ -343,6 +344,12 @@ td.rec{color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
 #facsec table td:first-child{min-width:170px}
 .r1 td{border-top:2px solid var(--line)}
 footer{color:var(--mut);font-size:11.5px;margin-top:12px}
+td.vota{min-width:118px}
+.vbtn{display:inline-block;min-width:30px;text-align:center;border-radius:6px;padding:2px 6px;margin:1px;font-size:11.5px;background:rgba(116,172,223,.12);color:var(--celeste);cursor:pointer;user-select:none}
+.vbtn:hover{background:rgba(116,172,223,.25)}
+.vbtn b{font-variant-numeric:tabular-nums}
+.vbtn.sel{background:var(--celeste);color:#0f1117}
+.vbtn.fin{background:rgba(86,93,117,.25);color:var(--mut);cursor:default}
 #err{color:var(--loss);padding:10px;display:none}
 </style>
 </head>
@@ -382,6 +389,7 @@ $horariosHtml
 </div>
 <script>
 const EVENTO='OCYmsVJfUvMj';
+const VOTA=$vota;
 const JUGADORES=$jugadores;
 
 async function api(path,params){
@@ -464,7 +472,7 @@ function pintar(ev,par,rondasTotal,hasta,pais){
   }
 
   const th=document.getElementById('trh');
-  th.innerHTML='<th class="left">Jugador</th>'+Array.from({length:rondasTotal},(_,i)=>'<th>R'+(i+1)+'</th>').join('')+'<th>G-E-P</th><th>TP</th>';
+  th.innerHTML='<th class="left">Jugador</th>'+Array.from({length:rondasTotal},(_,i)=>'<th>R'+(i+1)+'</th>').join('')+'<th>G-E-P</th><th>TP</th>'+(VOTA?'<th title="Voto de la hinchada: gana / empata / pierde">&#127914;</th>':'');
   const tb=document.getElementById('tb');
   tb.innerHTML='';
   for(const j of filas){
@@ -481,7 +489,7 @@ function pintar(ev,par,rondasTotal,hasta,pais){
         c+='<td></td>';
       }
     }
-    c+='<td class="rec">'+j.W+'-'+j.T+'-'+j.L+'</td><td class="tp">'+j.tp+'</td>';
+    c+='<td class="rec">'+j.W+'-'+j.T+'-'+j.L+'</td><td class="tp">'+j.tp+'</td>'+(VOTA?'<td class="vota" id="v-'+j.id+'"><span class="sub">…</span></td>':'');
     tr.innerHTML=c;
     tb.appendChild(tr);
   }
@@ -520,6 +528,12 @@ function pintar(ev,par,rondasTotal,hasta,pais){
   const hrow=document.querySelector('.horario tbody tr[data-ronda="'+hasta+'"]');
   if(hrow) hrow.classList.add('ahora');
 
+  if(VOTA){
+    window.HASTA=hasta;
+    window.FILAS=filas;
+    cargarCuentas(filas,hasta);
+  }
+
   // Facciones del mundial: W/E/P por army entre TODOS los jugadores
   const fac={};
   for(const p of par){
@@ -546,6 +560,64 @@ function pintar(ev,par,rondasTotal,hasta,pais){
     fh+='<tr><td class="left" style="font-weight:600">'+f.army+'</td><td>'+f.pj+'</td><td style="color:var(--win)">'+f.W+'</td><td style="color:var(--tie)">'+f.T+'</td><td style="color:var(--loss)">'+f.L+'</td><td><b>'+f.wr+'%</b></td></tr>';
   }
   ftb.innerHTML=fh;
+}
+
+// ---------- Votacion de la hinchada (G/E/P, anonima y acumulada) ----------
+const ABACUS='https://abacus.jasoncameron.dev';
+const NSV='mundialkt-arg';
+const cuentas={};
+
+async function jget(u){
+  try{
+    const r=await fetch(u);
+    if(!r.ok) return null;
+    return (await r.json()).value;
+  }catch(e){ return null; }
+}
+
+async function cargarCuentas(filas,ronda){
+  const ps=[];
+  for(const j of filas){
+    cuentas[j.id]=cuentas[j.id]||{W:0,T:0,L:0};
+    for(const res of ['W','T','L']){
+      ps.push(jget(ABACUS+'/get/'+NSV+'/r'+ronda+'_'+j.id+'_'+res).then(v=>{
+        if(v!==null&&v!==undefined) cuentas[j.id][res]=v;
+      }));
+    }
+  }
+  await Promise.all(ps);
+  renderVotos(filas,ronda);
+}
+
+function renderVotos(filas,ronda){
+  for(const j of filas){
+    const el=document.getElementById('v-'+j.id);
+    if(!el) continue;
+    const g=j.rondas[ronda];
+    const c=cuentas[j.id]||{W:0,T:0,L:0};
+    const lock=localStorage.getItem('voto_r'+ronda+'_'+j.id);
+    const fin=g&&(g.res==='W'||g.res==='T'||g.res==='L');
+    let html='';
+    for(const res of ['W','T','L']){
+      const lbl=res==='W'?'G':res==='T'?'E':'P';
+      if(fin) html+='<span class="vbtn fin" title="Ronda terminada">'+lbl+' <b>'+c[res]+'</b></span>';
+      else html+='<span class="vbtn'+(lock===res?' sel':'')+'" onclick="votar(\''+j.id+'\',\''+res+'\')" title="Votar: '+(res==='W'?'gana':res==='T'?'empata':'pierde')+'">'+lbl+' <b>'+c[res]+'</b></span>';
+    }
+    el.innerHTML=html;
+  }
+}
+
+async function votar(pid,res){
+  const ronda=window.HASTA;
+  if(!ronda||localStorage.getItem('voto_r'+ronda+'_'+pid)) return;
+  try{
+    const r=await fetch(ABACUS+'/hit/'+NSV+'/r'+ronda+'_'+pid+'_'+res);
+    const v=await r.json();
+    cuentas[pid]=cuentas[pid]||{W:0,T:0,L:0};
+    cuentas[pid][res]=v.value;
+    localStorage.setItem('voto_r'+ronda+'_'+pid,res);
+    renderVotos(window.FILAS||[],ronda);
+  }catch(e){}
 }
 
 cargar();
