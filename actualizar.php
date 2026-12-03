@@ -297,8 +297,10 @@ function generarHtml(bool $sudamerica = false): string
     $vota = $sudamerica ? 'false' : 'true';
     $pelados = PELEADOS;
     if (NOTICIAS) {
-        $tickerHtml = '<div class="ticker"><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span><div class="tmov"><span>'
-            . implode(' &nbsp;&bull;&nbsp; ', array_map('htmlspecialchars', NOTICIAS))
+        $txt = implode(' &nbsp;&bull;&nbsp; ', array_map('htmlspecialchars', NOTICIAS));
+        $dur = max(40, intdiv(mb_strlen(strip_tags($txt)), 12));
+        $tickerHtml = '<div class="ticker"><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span><div class="tmov"><span style="animation-duration:' . $dur . 's">'
+            . $txt
             . '</span></div></div>';
     } else {
         $tickerHtml = '';
@@ -345,7 +347,8 @@ details.horario tbody tr.ahora td b{color:var(--celeste)}
 .ticker{display:flex;align-items:stretch;background:#7a1d1d;border:1px solid #a33;border-radius:9px;overflow:hidden;margin:-4px 0 14px}
 .ticker .tlbl{background:#4d0f0f;color:#ffd9d9;padding:7px 12px;font-weight:800;font-size:11px;white-space:nowrap;letter-spacing:.06em;display:flex;align-items:center}
 .ticker .tmov{flex:1;overflow:hidden;display:flex;align-items:center}
-.ticker .tmov span{display:inline-block;white-space:nowrap;padding-left:100%;animation:tick 28s linear infinite;color:#fff;font-size:12.5px;font-weight:600}
+.ticker .tmov span{display:inline-block;white-space:nowrap;padding-left:100%;animation:tick 40s linear infinite;animation-duration:40s;color:#fff;font-size:12.5px;font-weight:600}
+.ticker:hover .tmov span{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-100%)}}
 .chip{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--celeste);border-radius:9px;padding:8px 16px;text-align:center;min-width:86px}
 .chip b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
