@@ -197,7 +197,7 @@ function pintar(ev,par,rondasTotal,hasta,pais){
   }
 
   const th=document.getElementById('trh');
-  th.innerHTML='<th class="left">Jugador</th>'+Array.from({length:rondasTotal},(_,i)=>'<th>R'+(i+1)+'</th>').join('')+'<th>G-E-P</th><th>TP</th>'+(VOTA?'<th title="Voto de la hinchada: gana / empata / pierde">&#127914;</th>':'');
+  th.innerHTML='<th class="left">Jugador</th>'+Array.from({length:rondasTotal},(_,i)=>'<th>R'+(i+1)+'</th>').join('')+'<th>G-E-P</th><th>TP</th>'+(VOTA?'<th title="Voto de la hinchada: gana / empata / pierde">&#127914; Vot&aacute; G/E/P</th>':'');
   const tb=document.getElementById('tb');
   tb.innerHTML='';
   for(const j of filas){
