@@ -22,6 +22,11 @@ h1 .sol{color:var(--sol)}
 .dtbox .dtlbl{display:inline-block;margin-top:7px;background:var(--celeste);color:#0f1117;font-weight:800;font-size:13px;letter-spacing:.08em;border-radius:7px;padding:3px 13px}
 .dtbox .dtnombre{display:block;font-size:12px;color:var(--mut);margin-top:4px}
 .meta{color:var(--mut);font-size:12.5px;margin-bottom:14px}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px;font-size:12.5px}
+.stchip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 11px;color:var(--txt)}
+.stchip .ronda{color:var(--celeste);font-weight:700}
+.stchip .pend{color:var(--sol);font-weight:700}
+.stchip.espera{color:var(--mut);border-style:dashed}
 .resumen{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .chip{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--celeste);border-radius:9px;padding:8px 16px;text-align:center;min-width:86px}
 .chip b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
@@ -67,6 +72,7 @@ footer{color:var(--mut);font-size:11.5px;margin-top:12px}
 </div>
 <div class="resumen" id="resumen"></div>
 <div class="meta" id="meta">Cargando datos de Best Coast Pairings&hellip;</div>
+<div class="status" id="status"></div>
 <div id="err"></div>
 <table id="tbl" style="display:none">
 <thead><tr id="trh"></tr></thead>
@@ -186,6 +192,20 @@ function pintar(ev,par,rondasTotal,hasta){
   tb.appendChild(tr);
 
   document.getElementById('meta').innerHTML=ev.name+' · <b>Ronda '+hasta+' de '+rondasTotal+'</b> · '+ev.city+', '+ev.country+' · actualizado '+new Date().toLocaleTimeString('es-AR')+' <span style="color:var(--win)">●</span> <span style="font-size:11px">en vivo</span>';
+
+  // Estado por ronda: X/Y terminadas, Z en juego, proxima en espera
+  const st={};
+  for(const p of par){ st[p.round]=st[p.round]||{t:0,d:0}; st[p.round].t++; if(p.isDone) st[p.round].d++; }
+  let status='';
+  for(let r=1;r<=hasta;r++){
+    const s=st[r]; if(!s) continue;
+    status+='<span class="stchip"><span class="ronda">Ronda '+r+'</span> · '+s.d+'/'+s.t+' terminadas'+(s.d<s.t?' · <span class="pend">'+(s.t-s.d)+' en juego</span>':'')+'</span>';
+  }
+  const ultima=st[hasta];
+  if(ultima&&ultima.d===ultima.t&&hasta<rondasTotal){
+    status+='<span class="stchip espera">Ronda '+(hasta+1)+' · en espera de pairings (se publican cuando arranca la ronda)</span>';
+  }
+  document.getElementById('status').innerHTML=status;
   document.getElementById('tbl').style.display='';
 }
 
