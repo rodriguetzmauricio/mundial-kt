@@ -340,7 +340,7 @@ async function cargar(){
     const rondasTotal=ev.numberOfRounds||11, hasta=ev.currentRound||1;
     let par=[];
     for(let rd=1;rd<=hasta;rd++){
-      const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500,'expand[]':['player1','player2']});
+      const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500});
       par=par.concat(res.data||[]);
     }
     pintar(ev,par,rondasTotal,hasta);
