@@ -41,6 +41,24 @@ const GRUPO_FALLBACK = 'South America';
 /** Nombre que aparece bajo la foto del DT (dt.jpg). */
 const DT_NOMBRE = 'DT Carlos Irala';
 
+/** Figus por jugador (ruta relativa). Los que no tienen figu muestran placeholder. */
+const FIGUS = [
+    'Juampi Rodriguez'          => 'figus/juampi-rodriguez.jpeg',
+    'Sebastián del Castillo'    => 'figus/sebastian-del-castillo.jpeg',
+    'Luciano Ruben'             => 'figus/luciano-ruben.jpeg',
+    'Lucas Hrubisiuk'           => 'figus/lucas-hrubisiuk.jpeg',
+    'Diego Linares Font'        => 'figus/diego-linares-font.jpeg',
+    'Alejandro Sparano'         => 'figus/alejandro-sparano.jpeg',
+    'Agustin Begorre'           => 'figus/agustin-begorre.jpeg',
+];
+
+/** Imagenes grupales para la pagina de figus. */
+const FIGUS_GRUPALES = [
+    'figus/grupal-1.jpeg',
+    'figus/grupal-2.jpeg',
+    'figus/grupal-percepcion.jpeg',
+];
+
 /** Cada cuantos segundos expiran los datos cacheados en datos.json (por si se abre via web). */
 const CACHE_SEGUNDOS = 120;
 
@@ -314,8 +332,9 @@ footer{color:var(--mut);font-size:11.5px;margin-top:12px}
 <thead><tr id="trh"></tr></thead>
 <tbody id="tb"></tbody>
 </table>
-<div style="margin:22px 0 10px">
+<div style="margin:22px 0 10px;display:flex;gap:10px;flex-wrap:wrap">
 <button id="btnfac" class="btnfac" onclick="var f=document.getElementById('facsec');f.style.display=f.style.display==='none'?'':'none';this.textContent=f.style.display==='none'?'&#9876; Facciones del mundial':'&#128070; Ocultar facciones'">&#9876; Facciones del mundial</button>
+<a class="btnfac" href="figus.html" style="display:inline-block;text-decoration:none">&#129513; Figus de la Selecci&oacute;n</a>
 </div>
 <div id="facsec" style="display:none">
 <table>
@@ -531,6 +550,146 @@ function SEGUIDOS_HTML(string $modo = 'lista'): array
     return $out;
 }
 
+/**
+ * Pagina de stickers "Figus de la Seleccion": laminillas con la figu de
+ * cada jugador + datos en vivo (record, TP). Las 3 imagenes grupales
+ * abajo. Los jugadores sin figu muestran placeholder.
+ */
+function generarFigusHtml(): string
+{
+    $jugadores = json_encode(SEGUIDOS_HTML('lista'), JSON_UNESCAPED_UNICODE);
+    $figus = json_encode(FIGUS, JSON_UNESCAPED_UNICODE);
+    $grupales = json_encode(FIGUS_GRUPALES, JSON_UNESCAPED_UNICODE);
+    return <<<HTML
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figus de la Selecci&oacute;n &mdash; Mundial Kill Team 2026</title>
+<style>
+:root{--bg:#0f1117;--panel:#161925;--line:#262a3c;--txt:#e8eaf2;--mut:#98a0b8;--win:#5dd39e;--loss:#e06c75;--tie:#e5c07b;--celeste:#74acdf;--sol:#f6b40e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,'Segoe UI',Arial}
+.flag{display:flex;height:8px}
+.flag span{flex:1}
+.flag .f1,.flag .f3{background:var(--celeste)}
+.flag .f2{background:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 14px}
+h1{font-size:20px;margin:6px 0 2px}
+h1 .sol{color:var(--sol)}
+.meta{color:var(--mut);font-size:12.5px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.figu{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--celeste);border-radius:12px;overflow:hidden;text-align:center}
+.figu .head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
+.figu .head b{color:var(--sol)}
+.figu img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#0d0f16}
+.figu .sin{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#141724,#141724 12px,#101320 12px,#101320 24px);color:var(--mut);font-weight:700;font-size:13px}
+.figu .info{padding:10px 12px 12px}
+.figu .nombre{font-weight:800;font-size:15px}
+.figu .sub{color:var(--mut);font-size:11.5px;margin:2px 0 8px}
+.figu .stats{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:8px}
+.figu .stat b{display:block;font-size:15px}
+.figu .stat span{font-size:9.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+h2{font-size:15px;margin:26px 0 10px;color:var(--celeste)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.galeria img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+footer{color:var(--mut);font-size:11.5px;margin-top:22px}
+footer a{color:var(--celeste);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+<div class="wrap">
+<h1><span class="sol">&#129513;</span> Figus de la Selecci&oacute;n 🇦🇷</h1>
+<div class="meta" id="meta">Cargando&hellip;</div>
+<div class="grid" id="grid"></div>
+<h2>&#128101; Fotos grupales</h2>
+<div class="galeria" id="galeria"></div>
+<footer><a href="index.html">&#8592; Volver a la tabla</a> &middot; Datos en vivo: Best Coast Pairings</footer>
+</div>
+<script>
+const JUGADORES=$jugadores;
+const FIGUS=$figus;
+const GRUPALES=$grupales;
+const EVENTO='OCYmsVJfUvMj';
+
+async function api(path,params){
+  const qs=new URLSearchParams(params);
+  const r=await fetch('https://newprod-api.bestcoastpairings.com/v1'+path+(String(qs)?'?'+qs:''),{headers:{'client-id':'web-app'}});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+
+async function cargar(){
+  try{
+    const ev=await api('/events/'+EVENTO);
+    const hasta=ev.currentRound||1;
+    let par=[];
+    for(let rd=1;rd<=hasta;rd++){
+      const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500});
+      par=par.concat(res.data||[]);
+    }
+    const jug={};
+    for(const j of JUGADORES) jug[j.id]={...j,rondas:{}};
+    for(const pr of par){
+      const rd=pr.round; if(!rd) continue;
+      [1,2].forEach(sl=>{
+        const pid=pr['player'+sl+'Id'];
+        if(!jug[pid]) return;
+        const os=sl===1?2:1, m=pr.metaData||{}, op=pr['player'+os];
+        const res=op?(['L','T','W'][(m['p'+sl+'-gameResult'])]||'P'):'BYE';
+        jug[pid].rondas[rd]={res,yo:m['p'+sl+'-gamePoints']};
+      });
+    }
+    for(const j of Object.values(jug)){
+      j.W=j.T=j.L=j.tp=j.gp=0;
+      for(const r of Object.values(j.rondas)){
+        if(r.res==='W'){j.W++;j.tp+=3}
+        else if(r.res==='T'){j.T++;j.tp++}
+        else if(r.res==='L')j.L++;
+        j.gp+=r.yo||0;
+      }
+    }
+    const filas=Object.values(jug).sort((a,b)=>b.tp-a.tp||b.gp-a.gp||a.nombre.localeCompare(b.nombre));
+    document.getElementById('meta').innerHTML=ev.name+' · <b>Ronda '+hasta+' de '+(ev.numberOfRounds||'-')+'</b> · actualizado '+new Date().toLocaleTimeString('es-AR')+' <span style="color:var(--win)">●</span>';
+    const grid=document.getElementById('grid');
+    let n=1;
+    for(const j of filas){
+      const figu=FIGUS[j.nombre]||null;
+      const card=document.createElement('div');
+      card.className='figu';
+      card.innerHTML=
+        '<div class="head"><span>#'+(n++)+'</span><b>KT WORLDS 2026</b></div>'+
+        (figu?'<img src="'+figu+'" alt="'+j.nombre+'">':'<div class="sin">&#129298; figu en camino</div>')+
+        '<div class="info"><div class="nombre">'+j.nombre+'</div>'+
+        '<div class="sub">'+[j.equipo,j.army].filter(Boolean).join(' · ')+'</div>'+
+        '<div class="stats">'+
+        '<div class="stat"><b>'+j.W+'-'+j.T+'-'+j.L+'</b><span>G-E-P</span></div>'+
+        '<div class="stat"><b>'+j.tp+'</b><span>TP</span></div>'+
+        '<div class="stat"><b>'+j.gp+'</b><span>Pts</span></div>'+
+        '</div></div>';
+      grid.appendChild(card);
+    }
+    const gal=document.getElementById('galeria');
+    for(const g of GRUPALES){
+      const img=document.createElement('img');
+      img.src=g; img.loading='lazy';
+      gal.appendChild(img);
+    }
+  }catch(e){
+    document.getElementById('meta').textContent='Error al cargar: '+e.message;
+  }
+}
+
+cargar();
+setInterval(cargar,60000);
+</script>
+</body>
+</html>
+HTML;
+}
+
 // ------------------------------------------------------------------
 // MAIN
 // ------------------------------------------------------------------
@@ -589,6 +748,7 @@ if ($freshOk) {
 // index.html es estatico y se actualiza solo desde el navegador (API BCP con CORS abierto)
 file_put_contents(__DIR__ . '/index.html', generarHtml(false));
 file_put_contents(__DIR__ . '/sudamerica.html', generarHtml(true));
+file_put_contents(__DIR__ . '/figus.html', generarFigusHtml());
 
 if (PHP_SAPI !== 'cli') {
     header('Content-Type: application/json; charset=utf-8');
