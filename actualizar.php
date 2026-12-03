@@ -70,6 +70,13 @@ const NOTICIAS = [
     'MISTERIO EN LA MESA 141: le ROBARON las miniaturas al rival de Sebas y esta jugando igual — con ETIQUETAS de papel reemplazando las minis 😱',
     'ALTA TENSION: se encuentra discutiendo al tecnico Carlos Irala con El Pibe Tapia — fuentes cercanas aseguran que la discusion arranco por una mala inclusion 😤',
     'SE ESPERA UN ACUERDO: los jugadores confian en que Irala y Tapia lleguen a un acuerdo antes de que arranque la proxima ronda 🤝',
+    'URGENTE: la hinchada argentina rompio el record del evento — Quilmes servidos a las 10:00 AM antes de la ronda 2 🍺',
+    'PELADO AVISTADO EN EL STAND DE UNDERWORLDS: lo confundieron con jugador de otra categoria y le ofrecieron 3 listas — sigue en negociaciones 🥚',
+    'EXCLUSIVA: el contador oficial de pelados subio a 29 tras confirmarse el segundo avistamiento de la manana — la Fira va a racionar el aceite 🥚🥚',
+    'SIN VERGUENZA: la barra de la seleccion canto el himno completo en la fila del baño y recibio ovacion de 4 nacionalidades 🇦🇷',
+    'MERCADO DE PASES: El Pibe Tapia demando un jugador a cambio de "dos milongas y una cerveza" — la comision evaluara la oferta 📈',
+    'ESCAPARATE: fans de Oktoberol convirtieron la tribuna en una sucursal mas — pedido de fernet por delivery aceptado por la seguridad 🍹',
+    'POLÉMICA: un hincha declaro que "el empate tambien se baila" y la fisica aun no logra explicarlo 🕺',
 ];
 
 /** Imagenes grupales para la pagina de figus. */
