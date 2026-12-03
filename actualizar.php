@@ -59,6 +59,9 @@ const FIGUS = [
 const FIGU_MANAGER = 'figus/manager-tapia.jpeg';
 const MANAGER_NOMBRE = 'El Pibe Tapia';
 
+/** Estadistica pelada: cuantos pelados hay en el evento (contados a mano). */
+const PELEADOS = 29;
+
 /** Imagenes grupales para la pagina de figus. */
 const FIGUS_GRUPALES = [
     'figus/grupal-1.jpeg',
@@ -418,6 +421,7 @@ async function cargar(){
       par=par.concat(res.data||[]);
     }
     const ros=await api('/events/'+EVENTO+'/players');
+window.TOTALJUG=(ros.active||[]).length;
     const pais={};
     for(const p of (ros.active||[])) pais[p.id]=p.groupName||'';
     pintar(ev,par,rondasTotal,hasta,pais);
@@ -466,7 +470,8 @@ function pintar(ev,par,rondasTotal,hasta,pais){
     '<div class="chip l"><b>'+tot.L+'</b><span>Derrotas</span></div>'+
     '<div class="chip"><b>'+(tot.W+tot.T+tot.L)+'</b><span>Partidos</span></div>'+
     '<div class="chip tp"><b>'+tot.tp+'</b><span>TP seleccion</span></div>'+
-    '<div class="chip tp"><b>'+tot.gp+'</b><span>Pts juego</span></div>';
+    '<div class="chip tp"><b>'+tot.gp+'</b><span>Pts juego</span></div>'+
+    '<div class="chip"><b>'+PELEADOS+' / '+(window.TOTALJUG||'-')+'</b><span>&#129692; Pelados del evento</span></div>';
 
   const porRonda={};
   for(const j of filas) for(const [r,g] of Object.entries(j.rondas)){

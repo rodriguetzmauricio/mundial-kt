@@ -6,8 +6,49 @@
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-03T15:11:58+01:00",
+    "actualizado": "2026-12-03T16:03:21+01:00",
     "jugadores": [
+        {
+            "userId": "n16Jxo4sNI",
+            "nombre": "Sebastián del Castillo",
+            "grupo": "Group 16: South America",
+            "pais": "South America",
+            "equipo": "LUF Argentina",
+            "faction": "Wrecka Krew",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 144,
+                    "oponente": "Sam Mule",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Mandrakes",
+                    "army": "Wrecka Krew",
+                    "pts": 11,
+                    "oppPts": 14,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 141,
+                    "oponente": "Elliott Rushton",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Wrecka Krew",
+                    "pts": 18,
+                    "oppPts": 3,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 1,
+                "T": 0,
+                "L": 1
+            },
+            "tp": 3,
+            "gamePts": 29,
+            "jugados": 2
+        },
         {
             "userId": "GT09t4Hd77",
             "nombre": "Juampi Rodriguez",
@@ -252,47 +293,6 @@
             },
             "tp": 0,
             "gamePts": 12,
-            "jugados": 1
-        },
-        {
-            "userId": "n16Jxo4sNI",
-            "nombre": "Sebastián del Castillo",
-            "grupo": "Group 16: South America",
-            "pais": "South America",
-            "equipo": "LUF Argentina",
-            "faction": "Wrecka Krew",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 144,
-                    "oponente": "Sam Mule",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Mandrakes",
-                    "army": "Wrecka Krew",
-                    "pts": 11,
-                    "oppPts": 14,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 141,
-                    "oponente": "Elliott Rushton",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Wolf Scouts",
-                    "army": "Wrecka Krew",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 0,
-                "T": 0,
-                "L": 1
-            },
-            "tp": 0,
-            "gamePts": 11,
             "jugados": 1
         },
         {
