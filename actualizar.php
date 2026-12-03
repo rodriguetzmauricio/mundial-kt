@@ -299,9 +299,9 @@ function generarHtml(bool $sudamerica = false): string
     if (NOTICIAS) {
         $txt = implode(' &nbsp;&bull;&nbsp; ', array_map('htmlspecialchars', NOTICIAS));
         $dur = max(40, intdiv(mb_strlen(strip_tags($txt)), 16));
-        $tickerHtml = '<div class="ticker"><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span><div class="tmov"><span style="animation-duration:' . $dur . 's">'
+        $tickerHtml = '<div class="ticker"><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span><div class="tmov"><span style="animation-duration:' . $dur . 's" data-base="'
             . $txt
-            . '</span></div></div>';
+            . '"></span></div></div>';
     } else {
         $tickerHtml = '';
     }
@@ -572,6 +572,8 @@ function pintar(ev,par,rondasTotal,hasta,pais){
   const hrow=document.querySelector('.horario tbody tr[data-ronda="'+hasta+'"]');
   if(hrow) hrow.classList.add('ahora');
 
+  actualizarTicker(filas);
+
   if(VOTA){
     window.HASTA=hasta;
     window.FILAS=filas;
@@ -604,6 +606,40 @@ function pintar(ev,par,rondasTotal,hasta,pais){
     fh+='<tr><td class="left" style="font-weight:600">'+f.army+'</td><td>'+f.pj+'</td><td style="color:var(--win)">'+f.W+'</td><td style="color:var(--tie)">'+f.T+'</td><td style="color:var(--loss)">'+f.L+'</td><td><b>'+f.wr+'%</b></td></tr>';
   }
   ftb.innerHTML=fh;
+}
+
+// Notas automaticas: resultados de la ultima ronda terminada van primero
+function actualizarTicker(filas){
+  const ts=document.querySelector('.tmov span');
+  if(!ts) return;
+  const FLAVW=['tras una mala tirada de plasma del rival','con un final infartante','despachandolo con toda la clase','con el crit op cerrado en el turno 4','y sigue sumando para la celeste y blanca'];
+  const FLAVL=['la hinchada sigue confiando','con la cabeza puesta en la proxima ronda','el rival lo conto con un dadozaso que no se perdona','la caja todavia esta abierta'];
+  const FLAVT=['reparto de puntos y suspiros','medio tanque para cada uno'];
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  let rondaMax=0;
+  filas.forEach(j=>Object.keys(j.rondas).forEach(r=>{
+    const g=j.rondas[r];
+    if(g&&(g.res==='W'||g.res==='T'||g.res==='L')) rondaMax=Math.max(rondaMax,+r);
+  }));
+  const auto=[];
+  if(rondaMax){
+    const rs=[];
+    filas.forEach(j=>{
+      const g=j.rondas[rondaMax];
+      if(g&&(g.res==='W'||g.res==='T'||g.res==='L')) rs.push({j,g});
+    });
+    rs.sort((a,b)=>((b.g.res==='W')-(a.g.res==='W'))||((b.g.yo||0)-(a.g.yo||0)));
+    for(const {j,g} of rs){
+      const marcador=(g.yo??'')+'-'+(g.riv??'');
+      if(g.res==='W') auto.push('🚨 BOMBAZO: '+j.nombre+' GANÓ la ronda '+rondaMax+' '+marcador+' '+pick(FLAVW));
+      else if(g.res==='T') auto.push('⚖️ REPARTO: '+j.nombre+' empató la ronda '+rondaMax+' '+marcador+' '+pick(FLAVT));
+      else auto.push('💔 CAÍDA: '+j.nombre+' perdió la ronda '+rondaMax+' '+marcador+' '+pick(FLAVL));
+    }
+  }
+  const base=ts.getAttribute('data-base')||'';
+  const nuevo=auto.join(' • ')+(auto&&base?' • ':'')+base;
+  ts.textContent=nuevo;
+  ts.style.animationDuration=Math.max(40,Math.floor(nuevo.length/16))+'s';
 }
 
 // ---------- Votacion de la hinchada (G/E/P, anonima y acumulada) ----------

@@ -6,8 +6,60 @@
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-03T18:30:49+01:00",
+    "actualizado": "2026-12-03T18:37:33+01:00",
     "jugadores": [
+        {
+            "userId": "y5izywFiCd9N",
+            "nombre": "Valentino Santoro",
+            "grupo": "Group 11: South America",
+            "pais": "South America",
+            "equipo": "BKT - Buenos Kill Teams",
+            "faction": "Wolf Scouts",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 96,
+                    "oponente": "remi durand",
+                    "opPais": "Western Europe",
+                    "opArmy": "Murderwing",
+                    "army": "Wolf Scouts",
+                    "pts": 15,
+                    "oppPts": 14,
+                    "resultado": "W"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 102,
+                    "oponente": "Christian Scharling",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Celestian Insidiants",
+                    "army": "Wolf Scouts",
+                    "pts": 11,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 100,
+                    "oponente": "Jose Haro",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Wolf Scouts",
+                    "pts": 12,
+                    "oppPts": 9,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 2,
+                "T": 0,
+                "L": 1
+            },
+            "tp": 6,
+            "gamePts": 38,
+            "jugados": 3
+        },
         {
             "userId": "LahTVdZxlJ24",
             "nombre": "Diego Linares Font",
@@ -214,58 +266,6 @@
             },
             "tp": 3,
             "gamePts": 27,
-            "jugados": 2
-        },
-        {
-            "userId": "y5izywFiCd9N",
-            "nombre": "Valentino Santoro",
-            "grupo": "Group 11: South America",
-            "pais": "South America",
-            "equipo": "BKT - Buenos Kill Teams",
-            "faction": "Wolf Scouts",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 96,
-                    "oponente": "remi durand",
-                    "opPais": "Western Europe",
-                    "opArmy": "Murderwing",
-                    "army": "Wolf Scouts",
-                    "pts": 15,
-                    "oppPts": 14,
-                    "resultado": "W"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 102,
-                    "oponente": "Christian Scharling",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Celestian Insidiants",
-                    "army": "Wolf Scouts",
-                    "pts": 11,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 100,
-                    "oponente": "Jose Haro",
-                    "opPais": "Southern Europe",
-                    "opArmy": "Wolf Scouts",
-                    "army": "Wolf Scouts",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 1,
-                "T": 0,
-                "L": 1
-            },
-            "tp": 3,
-            "gamePts": 26,
             "jugados": 2
         },
         {
