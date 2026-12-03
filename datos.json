@@ -6,7 +6,7 @@
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-03T16:05:03+01:00",
+    "actualizado": "2026-12-03T16:06:44+01:00",
     "jugadores": [
         {
             "userId": "n16Jxo4sNI",
@@ -76,19 +76,19 @@
                     "opPais": "Eastern Europe",
                     "opArmy": "Battleclade",
                     "army": "Exaction Squad",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
+                    "pts": 9,
+                    "oppPts": 18,
+                    "resultado": "L"
                 }
             },
             "record": {
                 "W": 1,
                 "T": 0,
-                "L": 0
+                "L": 1
             },
             "tp": 3,
-            "gamePts": 18,
-            "jugados": 1
+            "gamePts": 27,
+            "jugados": 2
         },
         {
             "userId": "LahTVdZxlJ24",

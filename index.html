@@ -190,8 +190,7 @@ function pintar(ev,par,rondasTotal,hasta,pais){
     '<div class="chip"><b>'+(tot.W+tot.T+tot.L)+'</b><span>Partidos</span></div>'+
     '<div class="chip tp"><b>'+tot.tp+'</b><span>TP seleccion</span></div>'+
     '<div class="chip tp"><b>'+tot.gp+'</b><span>Pts juego</span></div>'+
-    '<div class="chip"><b>'+PELEADOS+' / '+(window.TOTALJUG||'-')+'</b><span>&#129692; Pelados del evento</span></div>'+
-    '<div class="chip"><b>'+(PELEADOS+1)+'</b><span>contando al DT de la selecci&oacute;n 😆</span></div>';
+    '<div class="chip"><b>'+PELEADOS+' / '+(window.TOTALJUG||'-')+'</b><span>&#129692; Pelados del evento</span></div>';
 
   const porRonda={};
   for(const j of filas) for(const [r,g] of Object.entries(j.rondas)){
