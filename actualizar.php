@@ -67,7 +67,7 @@ const PELEADOS = 29;
  * la barra roja de arriba. Vacio = no se muestra la barra.
  */
 const NOTICIAS = [
-    'MISTERIO EN LA MESA 141: el rival de Sebas sospechado de jugar con miniaturas que no son suyas — los testigos afirman que tenia las ETIQUETAS del blister puestas 😱',
+    'MISTERIO EN LA MESA 141: le ROBARON las miniaturas al rival de Sebas y esta jugando igual — con ETIQUETAS de papel reemplazando las minis 😱',
     'ALTA TENSION: se encuentra discutiendo al tecnico Carlos Irala con El Pibe Tapia — fuentes cercanas aseguran que la discusion arranco por una mala inclusion 😤',
     'SE ESPERA UN ACUERDO: los jugadores confian en que Irala y Tapia lleguen a un acuerdo antes de que arranque la proxima ronda 🤝',
 ];
