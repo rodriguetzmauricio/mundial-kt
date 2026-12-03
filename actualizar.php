@@ -1,0 +1,489 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Actualiza los datos del Mundial de Kill Team 2026 (Best Coast Pairings)
+ * desde la API pública de BCP y regenera datos.json + index.html.
+ *
+ * Uso:  php actualizar.php
+ * Abre: http://localhost/ReconciliacionesAutomatizadas/mundial-killteam/index.html
+ */
+
+const API_BASE = 'https://newprod-api.bestcoastpairings.com/v1';
+const CLIENT_ID = 'web-app';
+
+// ------------------------------------------------------------------
+// CONFIGURACION
+// ------------------------------------------------------------------
+
+const EVENT_ID = 'OCYmsVJfUvMj';
+
+/**
+ * Jugadores a seguir (userId de BCP o "Nombre Apellido" tal como aparece).
+ * Si la lista esta vacia se usa el GRUPO de abajo como filtro.
+ */
+const JUGADORES_SEGUIDOS = [
+    'Juampi Rodriguez',           // LUF Argentina - Exaction Squad
+    'Sebastián del Castillo',     // LUF Argentina - Wrecka Krew
+    'Marcos Bandeo',              // BKT - Buenos Kill Teams - Sanctifiers
+    'Valentino Santoro',          // BKT - Buenos Kill Teams - Wolf Scouts
+    'Luciano Ruben',              // Kill Team Cordoba - Spectre Squad
+    'Lucas Hrubisiuk',            // Errantes del Oeste - Chaos Cult
+    'Diego Linares Font',         // LudusGS Team - Fellgor Ravagers
+    'Alejandro Sparano',          // EL ALTILLO - Imperial Navy Breachers
+    'Agustin Begorre',            // Oktoberol - Tempestus Aquilons
+    'Franco Emiliozzi Regueira',  // Oktoberol - Deathwatch
+];
+
+/** Grupo de respaldo cuando JUGADORES_SEGUIDOS esta vacio. */
+const GRUPO_FALLBACK = 'South America';
+
+/** Cada cuantos segundos expiran los datos cacheados en datos.json (por si se abre via web). */
+const CACHE_SEGUNDOS = 120;
+
+// ------------------------------------------------------------------
+
+function apiGet(string $path, array $query = []): array
+{
+    $url = API_BASE . $path;
+    if ($query) {
+        $url .= '?' . http_build_query($query);
+    }
+
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => 30,
+        CURLOPT_HTTPHEADER     => [
+            'client-id: ' . CLIENT_ID,
+            'Accept: application/json',
+        ],
+    ]);
+    $body = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $err  = curl_error($ch);
+    curl_close($ch);
+
+    if ($body === false) {
+        throw new RuntimeException("cURL error en $url: $err");
+    }
+    $json = json_decode($body, true);
+    if (!is_array($json)) {
+        throw new RuntimeException("Respuesta no-JSON (HTTP $code) en $url");
+    }
+    return $json;
+}
+
+function nombreCompleto(array $p): string
+{
+    return trim(($p['firstName'] ?? '') . ' ' . ($p['lastName'] ?? ''));
+}
+
+/** Descarga el roster y los pairings de todas las rondas disponibles. */
+function fetchEvento(): array
+{
+    $evento = apiGet('/events/' . EVENT_ID);
+    $roster = apiGet('/events/' . EVENT_ID . '/players');
+
+    $pairings = [];
+    $round = 1;
+    while ($round <= 30) {
+        $res = apiGet('/pairings', [
+            'eventId'     => EVENT_ID,
+            'pairingType' => 'Pairing',
+            'round'       => $round,
+            'limit'       => 500,
+            'expand[]'    => ['player1', 'player2'],
+        ]);
+        $data = $res['data'] ?? [];
+        if (!$data) {
+            break;
+        }
+        $pairings = array_merge($pairings, $data);
+        $round++;
+    }
+
+    return [$evento, $roster, $pairings];
+}
+
+/**
+ * Arma la estructura de datos final.
+ * $seguidos es mapa userId => true (jugadores que mostramos).
+ */
+function construirDatos(array $evento, array $roster, array $pairings, array $seguidos): array
+{
+    $jugadores = [];
+    foreach ($roster['active'] ?? [] as $p) {
+        $uid = $p['id'] ?? null;
+        if ($uid === null) {
+            continue;
+        }
+        if ($seguidos && !isset($seguidos[$uid])) {
+            continue;
+        }
+        $jugadores[$uid] = [
+            'userId'   => $p['userId'] ?? ($p['user']['id'] ?? ''),
+            'nombre'   => nombreCompleto($p['user'] ?? []),
+            'grupo'    => $p['extendedGroupName'] ?? ($p['groupName'] ?? ''),
+            'pais'     => $p['groupName'] ?? '',
+            'equipo'   => $p['team']['name'] ?? '',
+            'faction'  => $p['faction']['name'] ?? '',
+            'dropped'  => (bool)($p['dropped'] ?? false),
+            'rondas'   => [],
+        ];
+    }
+
+    foreach ($pairings as $pr) {
+        $round = $pr['round'] ?? null;
+        if ($round === null) {
+            continue;
+        }
+        foreach ([1, 2] as $slot) {
+            $pid = $pr['player' . $slot . 'Id'] ?? null;
+            if ($pid === null || !isset($jugadores[$pid])) {
+                continue;
+            }
+            $oppSlot = $slot === 1 ? 2 : 1;
+            $opp     = $pr['player' . $oppSlot] ?? null;
+            $meta    = $pr['metaData'] ?? [];
+
+            $gp  = $meta['p' . $slot . '-gamePoints'] ?? null;
+            $gpr = $meta['p' . $slot . '-gameResult'] ?? null;
+            if ($opp === null) {
+                $resultado = 'BYE';
+            } elseif ($gpr !== null) {
+                $resultado = ['L', 'T', 'W'][(int)$gpr] ?? '?';
+            } else {
+                $resultado = 'PENDING';
+            }
+
+            $jugadores[$pid]['rondas'][$round] = [
+                'ronda'     => $round,
+                'mesa'      => $pr['table'] ?? null,
+                'oponente'  => $opp !== null ? nombreCompleto($opp) : null,
+                'opArmy'    => $opp['army']['name'] ?? null,
+                'army'      => $pr['player' . $slot]['army']['name'] ?? ($jugadores[$pid]['faction'] ?? null),
+                'pts'       => $gp !== null ? (int)$gp : null,
+                'oppPts'    => isset($meta['p' . $oppSlot . '-gamePoints']) ? (int)$meta['p' . $oppSlot . '-gamePoints'] : null,
+                'resultado' => $resultado,
+            ];
+        }
+    }
+
+    foreach ($jugadores as &$j) {
+        ksort($j['rondas']);
+        $w = $l = $t = $pts = $jugados = 0;
+        foreach ($j['rondas'] as $r) {
+            if ($r['resultado'] === 'W') { $w++; $jugados++; }
+            elseif ($r['resultado'] === 'L') { $l++; $jugados++; }
+            elseif ($r['resultado'] === 'T') { $t++; $jugados++; }
+            if ($r['pts'] !== null) { $pts += $r['pts']; }
+        }
+        $j['record']   = ['W' => $w, 'T' => $t, 'L' => $l];
+        $j['tp']       = $w * 3 + $t;
+        $j['gamePts']  = $pts;
+        $j['jugados']  = $jugados;
+    }
+    unset($j);
+
+    usort($jugadores, static function ($a, $b) {
+        return [$b['tp'], $b['gamePts']] <=> [$a['tp'], $a['gamePts']];
+    });
+
+    return [
+        'evento' => [
+            'id'           => $evento['id'] ?? EVENT_ID,
+            'nombre'       => $evento['name'] ?? '',
+            'rondaActual'  => $evento['currentRound'] ?? null,
+            'rondasTotal'  => $evento['numberOfRounds'] ?? null,
+            'ubicacion'    => trim(($evento['city'] ?? '') . ', ' . ($evento['country'] ?? ''), ', '),
+        ],
+        'actualizado'  => date('c'),
+        'jugadores'    => array_values($jugadores),
+    ];
+}
+
+// ------------------------------------------------------------------
+// Generador de index.html
+// ------------------------------------------------------------------
+
+/**
+ * El HTML es estatico y se actualiza SOLO: el navegador consulta la API
+ * de BCP en vivo (tiene CORS abierto). La lista de jugadores queda
+ * embebida (los ids de jugador son estables).
+ */
+function generarHtml(): string
+{
+    $jugadores = json_encode(SEGUIDOS_HTML(), JSON_UNESCAPED_UNICODE);
+    return <<<HTML
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina</title>
+<style>
+:root{--bg:#0f1117;--panel:#161925;--line:#262a3c;--txt:#e8eaf2;--mut:#98a0b8;--win:#5dd39e;--loss:#e06c75;--tie:#e5c07b;--pend:#565d75;--celeste:#74acdf;--sol:#f6b40e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,'Segoe UI',Arial}
+.flag{display:flex;height:8px}
+.flag span{flex:1}
+.flag .f1{background:var(--celeste)}
+.flag .f2{background:#fff}
+.flag .f3{background:var(--celeste)}
+.wrap{max-width:1150px;margin:0 auto;padding:20px 14px}
+h1{font-size:20px;margin:6px 0 2px}
+h1 .sol{color:var(--sol)}
+.meta{color:var(--mut);font-size:12.5px;margin-bottom:14px}
+.resumen{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.chip{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--celeste);border-radius:9px;padding:8px 16px;text-align:center;min-width:86px}
+.chip b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.chip span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.chip.w b{color:var(--win)}
+.chip.t b{color:var(--tie)}
+.chip.l b{color:var(--loss)}
+.chip.tp{border-top-color:var(--sol)}
+.chip.tp b{color:var(--sol)}
+table{border-collapse:separate;border-spacing:0;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+th,td{padding:7px 9px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#12141f;color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+th.left,td.left{text-align:left}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#1b1f30}
+tr.ni td{opacity:.55}
+.pname{font-weight:700}
+.team{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.pill{display:inline-block;min-width:46px;text-align:center;border-radius:7px;padding:2px 7px;font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}
+.pill.W{background:rgba(93,211,158,.16);color:var(--win)}
+.pill.L{background:rgba(224,108,117,.16);color:var(--loss)}
+.pill.T{background:rgba(229,192,123,.18);color:var(--tie)}
+.pill.BYE,.pill.P{background:rgba(86,93,117,.25);color:var(--pend)}
+td.tp{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+td.rec{color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
+.r1 td{border-top:2px solid var(--line)}
+footer{color:var(--mut);font-size:11.5px;margin-top:12px}
+#err{color:var(--loss);padding:10px;display:none}
+</style>
+</head>
+<body>
+<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+<div class="wrap">
+<h1><span class="sol">&#127942;</span> Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span></h1>
+<div class="resumen" id="resumen"></div>
+<div class="meta" id="meta">Cargando datos de Best Coast Pairings&hellip;</div>
+<div id="err"></div>
+<table id="tbl" style="display:none">
+<thead><tr id="trh"></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<footer>Datos en vivo: Best Coast Pairings (bcp.gg) &middot; se actualiza solo cada minuto</footer>
+</div>
+<script>
+const EVENTO='OCYmsVJfUvMj';
+const JUGADORES=$jugadores;
+
+async function api(path,params){
+  const qs=new URLSearchParams(params);
+  const r=await fetch('https://newprod-api.bestcoastpairings.com/v1'+path+(qs?'?'+qs:''),{headers:{'client-id':'web-app'}});
+  if(!r.ok) throw new Error('HTTP '+r.status+' en '+path);
+  return r.json();
+}
+const nom=u=>((u&&u.firstName)||'')+' '+((u&&u.lastName)||'');
+
+async function cargar(){
+  try{
+    const ev=await api('/events/'+EVENTO);
+    const rondasTotal=ev.numberOfRounds||11, hasta=ev.currentRound||1;
+    let par=[];
+    for(let rd=1;rd<=hasta;rd++){
+      const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500,'expand[]':'player1'});
+      const res2=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500,'expand[]':'player2'});
+      par=par.concat(res.data||[],res2.data||[]);
+    }
+    pintar(ev,par,rondasTotal,hasta);
+  }catch(e){
+    const err=document.getElementById('err');
+    err.style.display='block';
+    err.textContent='Error al cargar: '+e.message;
+  }
+}
+
+function pintar(ev,par,rondasTotal,hasta){
+  const jug={};
+  for(const j of JUGADORES) jug[j.id]={...j,rondas:{}};
+  for(const pr of par){
+    const rd=pr.round; if(!rd) continue;
+    [1,2].forEach(sl=>{
+      const pid=pr['player'+sl+'Id'];
+      if(!jug[pid]) return;
+      const os=sl===1?2:1, m=pr.metaData||{}, op=pr['player'+os];
+      const res=op?(['L','T','W'][(m['p'+sl+'-gameResult'])]||'P'):'BYE';
+      jug[pid].rondas[rd]={
+        res, mesa:pr.table,
+        yo:m['p'+sl+'-gamePoints'], riv:m['p'+os+'-gamePoints'],
+        oponente:nom(op), opArmy:op&&op.army&&op.army.name
+      };
+    });
+  }
+  let W=T=L=0;
+  for(const j of Object.values(jug)){
+    j.W=j.T=j.L=j.tp=j.gp=0;
+    for(const r of Object.values(j.rondas)){
+      if(r.res==='W'){j.W++;j.tp+=3}
+      else if(r.res==='T'){j.T++;j.tp++}
+      else if(r.res==='L')j.L++;
+      j.gp+=r.yo||0;
+    }
+  }
+  const filas=Object.values(jug).sort((a,b)=>b.tp-a.tp||b.gp-a.gp||a.nombre.localeCompare(b.nombre));
+
+  const tot={W:0,T:0,L:0,tp:0,gp:0,riv:0};
+  filas.forEach(j=>{tot.W+=j.W;tot.T+=j.T;tot.L+=j.L;tot.tp+=j.tp;tot.gp+=j.gp});
+
+  document.getElementById('resumen').innerHTML=
+    '<div class="chip w"><b>'+tot.W+'</b><span>Victorias</span></div>'+
+    '<div class="chip t"><b>'+tot.T+'</b><span>Empates</span></div>'+
+    '<div class="chip l"><b>'+tot.L+'</b><span>Derrotas</span></div>'+
+    '<div class="chip"><b>'+(tot.W+tot.T+tot.L)+'</b><span>Partidos</span></div>'+
+    '<div class="chip tp"><b>'+tot.tp+'</b><span>TP seleccion</span></div>'+
+    '<div class="chip tp"><b>'+tot.gp+'</b><span>Pts juego</span></div>';
+
+  const porRonda={};
+  for(const j of filas) for(const [r,g] of Object.entries(j.rondas)){
+    if(g.res!=='W'&&g.res!=='T'&&g.res!=='L') continue;
+    porRonda[r]=porRonda[r]||{a:0,b:0};
+    porRonda[r].a+=g.yo||0; porRonda[r].b+=g.riv||0;
+  }
+
+  const th=document.getElementById('trh');
+  th.innerHTML='<th class="left">Jugador</th>'+Array.from({length:rondasTotal},(_,i)=>'<th>R'+(i+1)+'</th>').join('')+'<th>G-E-P</th><th>TP</th>';
+  const tb=document.getElementById('tb');
+  tb.innerHTML='';
+  for(const j of filas){
+    const tr=document.createElement('tr');
+    let c='<td class="left"><span class="pname">'+j.nombre+'</span><span class="team">'+[j.equipo,j.army].filter(Boolean).join(' · ')+'</span></td>';
+    for(let r=1;r<=rondasTotal;r++){
+      const g=j.rondas[r];
+      if(g&&(g.res==='W'||g.res==='T'||g.res==='L')){
+        c+='<td><span class="pill '+g.res+'" title="Mesa '+(g.mesa??'')+' · vs '+(g.oponente||'')+(g.opArmy?' ('+g.opArmy+')':'')+'">'+g.res+' '+(g.yo??'')+'–'+(g.riv??'')+'</span></td>';
+      }else if(g){
+        c+='<td><span class="pill '+g.res+'">·</span></td>';
+      }else{
+        c+='<td></td>';
+      }
+    }
+    c+='<td class="rec">'+j.W+'-'+j.T+'-'+j.L+'</td><td class="tp">'+j.tp+'</td>';
+    tr.innerHTML=c;
+    tb.appendChild(tr);
+  }
+
+  const tr=document.createElement('tr');
+  tr.className='r1';
+  let tc='<td class="left"><span class="pname">&#127765; Total selecci&oacute;n</span></td>';
+  for(let r=1;r<=rondasTotal;r++){
+    const s=porRonda[r];
+    if(s){ tc+='<td><span class="pill '+(s.a>s.b?'W':(s.a<s.b?'L':'T'))+'" title="Suma de puntos de la seleccion">'+s.a+'–'+s.b+'</span></td>'; }
+    else{ tc+='<td></td>'; }
+  }
+  tc+='<td class="rec">'+tot.W+'-'+tot.T+'-'+tot.L+'</td><td class="tp">'+tot.tp+'</td>';
+  tr.innerHTML=tc;
+  tb.appendChild(tr);
+
+  document.getElementById('meta').innerHTML=ev.name+' · <b>Ronda '+hasta+' de '+rondasTotal+'</b> · '+ev.city+', '+ev.country+' · actualizado '+new Date().toLocaleTimeString('es-AR')+' <span style="color:var(--win)">●</span> <span style="font-size:11px">en vivo</span>';
+  document.getElementById('tbl').style.display='';
+}
+
+cargar();
+setInterval(cargar,60000);
+</script>
+</body>
+</html>
+HTML;
+}
+
+/** Jugadores seguidos con sus datos estables para embeber en el HTML. */
+function SEGUIDOS_HTML(): array
+{
+    $out = [];
+    $roster = apiGet('/events/' . EVENT_ID . '/players');
+    foreach ($roster['active'] ?? [] as $p) {
+        $nom = nombreCompleto($p['user'] ?? []);
+        $uid = $p['userId'] ?? ($p['user']['id'] ?? '');
+        $pid = $p['id'] ?? '';
+        foreach (JUGADORES_SEGUIDOS as $m) {
+            if ($m === $pid || $m === $uid || strcasecmp($m, $nom) === 0) {
+                $out[] = [
+                    'id'     => $pid,
+                    'nombre' => $nom,
+                    'equipo' => $p['team']['name'] ?? '',
+                    'army'   => $p['faction']['name'] ?? '',
+                ];
+                break;
+            }
+        }
+    }
+    return $out;
+}
+
+// ------------------------------------------------------------------
+// MAIN
+// ------------------------------------------------------------------
+
+$cacheFile = __DIR__ . '/datos.json';
+$fresh = is_file($cacheFile)
+    ? json_decode((string)file_get_contents($cacheFile), true)
+    : null;
+$freshOk = $fresh
+    && (time() - strtotime($fresh['actualizado'] ?? '1970-01-01')) < CACHE_SEGUNDOS
+    && PHP_SAPI !== 'cli';
+
+if ($freshOk) {
+    $datos = $fresh;
+} else {
+    [$evento, $roster, $pairings] = fetchEvento();
+
+    // resolver lista de seguidos
+    $seguidos = [];
+    $todos = $roster['active'] ?? [];
+    if (JUGADORES_SEGUIDOS) {
+        foreach ($todos as $p) {
+            $pid = $p['id'] ?? '';
+            $uid = $p['userId'] ?? ($p['user']['id'] ?? '');
+            $nom = nombreCompleto($p['user'] ?? []);
+            foreach (JUGADORES_SEGUIDOS as $m) {
+                if ($m === $pid || $m === $uid || strcasecmp($m, $nom) === 0) {
+                    $seguidos[$pid] = true;
+                    break;
+                }
+            }
+        }
+    } else {
+        foreach ($todos as $p) {
+            if (stripos((string)($p['groupName'] ?? ''), GRUPO_FALLBACK) !== false
+                || stripos((string)($p['extendedGroupName'] ?? ''), GRUPO_FALLBACK) !== false) {
+                $seguidos[$p['id']] = true;
+            }
+        }
+    }
+
+    $datos = construirDatos($evento, $roster, $pairings, $seguidos);
+
+    // snapshot historico
+    $snapDir = __DIR__ . '/historial';
+    if (!is_dir($snapDir)) {
+        mkdir($snapDir, 0777, true);
+    }
+    $ts = date('Ymd_His');
+    file_put_contents($snapDir . "/snapshot_{$ts}.json",
+        json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+
+    file_put_contents($cacheFile, json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+}
+
+// index.html es estatico y se actualiza solo desde el navegador (API BCP con CORS abierto)
+file_put_contents(__DIR__ . '/index.html', generarHtml());
+
+if (PHP_SAPI !== 'cli') {
+    header('Content-Type: application/json; charset=utf-8');
+}
+echo json_encode($datos, JSON_UNESCAPED_UNICODE);

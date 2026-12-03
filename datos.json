@@ -1,0 +1,302 @@
+{
+    "evento": {
+        "id": "OCYmsVJfUvMj",
+        "nombre": "Kill Team - 2026 World Championships of Warhammer",
+        "rondaActual": 1,
+        "rondasTotal": 11,
+        "ubicacion": "Barcelona, Spain"
+    },
+    "actualizado": "2026-12-03T12:22:33+01:00",
+    "jugadores": [
+        {
+            "userId": "GT09t4Hd77",
+            "nombre": "Juampi Rodriguez",
+            "grupo": "Group 01: South America",
+            "pais": "South America",
+            "equipo": "LUF Argentina",
+            "faction": "Exaction Squad",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 3,
+                    "oponente": "Matt Dondiego",
+                    "opArmy": null,
+                    "army": "Exaction Squad",
+                    "pts": 18,
+                    "oppPts": 7,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 1,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 3,
+            "gamePts": 18,
+            "jugados": 1
+        },
+        {
+            "userId": "LahTVdZxlJ24",
+            "nombre": "Diego Linares Font",
+            "grupo": "Group 13: South America",
+            "pais": "South America",
+            "equipo": "LudusGS Team",
+            "faction": "Fellgor Ravagers",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 119,
+                    "oponente": "Rodrigo Akore",
+                    "opArmy": null,
+                    "army": "Fellgor Ravagers",
+                    "pts": 17,
+                    "oppPts": 15,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 1,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 3,
+            "gamePts": 17,
+            "jugados": 1
+        },
+        {
+            "userId": "y5izywFiCd9N",
+            "nombre": "Valentino Santoro",
+            "grupo": "Group 11: South America",
+            "pais": "South America",
+            "equipo": "BKT - Buenos Kill Teams",
+            "faction": "Wolf Scouts",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 96,
+                    "oponente": "remi durand",
+                    "opArmy": null,
+                    "army": "Wolf Scouts",
+                    "pts": 15,
+                    "oppPts": 14,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 1,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 3,
+            "gamePts": 15,
+            "jugados": 1
+        },
+        {
+            "userId": "562HVCX5QQ",
+            "nombre": "Franco Emiliozzi Regueira",
+            "grupo": "Group 06: South America",
+            "pais": "South America",
+            "equipo": "Oktoberol",
+            "faction": "Deathwatch",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 51,
+                    "oponente": "Dylan DePriest",
+                    "opArmy": null,
+                    "army": "Deathwatch",
+                    "pts": 15,
+                    "oppPts": 6,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 1,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 3,
+            "gamePts": 15,
+            "jugados": 1
+        },
+        {
+            "userId": "CYfSufrOvIR4",
+            "nombre": "Agustin Begorre",
+            "grupo": "Group 10: South America",
+            "pais": "South America",
+            "equipo": "Oktoberol",
+            "faction": "Tempestus Aquilons",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 87,
+                    "oponente": "Emma Hallinan",
+                    "opArmy": null,
+                    "army": "Tempestus Aquilons",
+                    "pts": 10,
+                    "oppPts": 15,
+                    "resultado": "L"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 0,
+                "L": 1
+            },
+            "tp": 0,
+            "gamePts": 10,
+            "jugados": 1
+        },
+        {
+            "userId": "0sF3kzWcxr",
+            "nombre": "Alejandro Sparano",
+            "grupo": "Group 14: South America",
+            "pais": "South America",
+            "equipo": "EL ALTILLO",
+            "faction": "Imperial Navy Breachers",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 121,
+                    "oponente": "Alexander Salazar",
+                    "opArmy": null,
+                    "army": "Imperial Navy Breachers",
+                    "pts": 6,
+                    "oppPts": 19,
+                    "resultado": "L"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 0,
+                "L": 1
+            },
+            "tp": 0,
+            "gamePts": 6,
+            "jugados": 1
+        },
+        {
+            "userId": "XM46YMDLP0",
+            "nombre": "Marcos Bandeo",
+            "grupo": "Group 09: South America",
+            "pais": "South America",
+            "equipo": "BKT - Buenos Kill Teams",
+            "faction": "Sanctifiers",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 80,
+                    "oponente": "Paul Weiner",
+                    "opArmy": null,
+                    "army": "Sanctifiers",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 0,
+            "gamePts": 0,
+            "jugados": 0
+        },
+        {
+            "userId": "141MGK84FK",
+            "nombre": "Luciano Ruben",
+            "grupo": "Group 12: South America",
+            "pais": "South America",
+            "equipo": "Kill Team Cordoba",
+            "faction": "Spectre Squad",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 109,
+                    "oponente": "Ben Schaefer",
+                    "opArmy": null,
+                    "army": "Spectre Squad",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 0,
+            "gamePts": 0,
+            "jugados": 0
+        },
+        {
+            "userId": "n16Jxo4sNI",
+            "nombre": "Sebastián del Castillo",
+            "grupo": "Group 16: South America",
+            "pais": "South America",
+            "equipo": "LUF Argentina",
+            "faction": "Wrecka Krew",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 144,
+                    "oponente": "Sam Mule",
+                    "opArmy": null,
+                    "army": "Wrecka Krew",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 0,
+            "gamePts": 0,
+            "jugados": 0
+        },
+        {
+            "userId": "0DURX1M10P",
+            "nombre": "Lucas Hrubisiuk",
+            "grupo": "Group 10: South America",
+            "pais": "South America",
+            "equipo": "Errantes del Oeste",
+            "faction": "Chaos Cult",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 90,
+                    "oponente": "Harper Thompson",
+                    "opArmy": null,
+                    "army": "Chaos Cult",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 0,
+            "gamePts": 0,
+            "jugados": 0
+        }
+    ]
+}
