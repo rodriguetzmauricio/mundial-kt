@@ -2,12 +2,116 @@
     "evento": {
         "id": "OCYmsVJfUvMj",
         "nombre": "Kill Team - 2026 World Championships of Warhammer",
-        "rondaActual": 2,
+        "rondaActual": 3,
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-03T16:06:44+01:00",
+    "actualizado": "2026-12-03T18:12:20+01:00",
     "jugadores": [
+        {
+            "userId": "LahTVdZxlJ24",
+            "nombre": "Diego Linares Font",
+            "grupo": "Group 13: South America",
+            "pais": "South America",
+            "equipo": "LudusGS Team",
+            "faction": "Fellgor Ravagers",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 119,
+                    "oponente": "Rodrigo Akore",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Deathwatch",
+                    "army": "Fellgor Ravagers",
+                    "pts": 17,
+                    "oppPts": 15,
+                    "resultado": "W"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 113,
+                    "oponente": "Ben Hall-Roberts",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Inquisitorial Agents",
+                    "army": "Fellgor Ravagers",
+                    "pts": 17,
+                    "oppPts": 14,
+                    "resultado": "W"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 116,
+                    "oponente": "Izaak Meyerovich",
+                    "opPais": "Northern America",
+                    "opArmy": "Chaos Cult",
+                    "army": "Fellgor Ravagers",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
+                }
+            },
+            "record": {
+                "W": 2,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 6,
+            "gamePts": 34,
+            "jugados": 2
+        },
+        {
+            "userId": "562HVCX5QQ",
+            "nombre": "Franco Emiliozzi Regueira",
+            "grupo": "Group 06: South America",
+            "pais": "South America",
+            "equipo": "Oktoberol",
+            "faction": "Deathwatch",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 51,
+                    "oponente": "Dylan DePriest",
+                    "opPais": "Northern America",
+                    "opArmy": "Murderwing",
+                    "army": "Deathwatch",
+                    "pts": 15,
+                    "oppPts": 6,
+                    "resultado": "W"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 54,
+                    "oponente": "mario hernandez",
+                    "opPais": "Northern America",
+                    "opArmy": "Raveners",
+                    "army": "Deathwatch",
+                    "pts": 11,
+                    "oppPts": 10,
+                    "resultado": "W"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 47,
+                    "oponente": "Joakim Fong",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Tempestus Aquilons",
+                    "army": "Deathwatch",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
+                }
+            },
+            "record": {
+                "W": 2,
+                "T": 0,
+                "L": 0
+            },
+            "tp": 6,
+            "gamePts": 26,
+            "jugados": 2
+        },
         {
             "userId": "n16Jxo4sNI",
             "nombre": "Sebastián del Castillo",
@@ -38,6 +142,17 @@
                     "pts": 18,
                     "oppPts": 3,
                     "resultado": "W"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 146,
+                    "oponente": "Clément Guihard",
+                    "opPais": "Western Europe",
+                    "opArmy": "Nemesis Claw",
+                    "army": "Wrecka Krew",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -79,6 +194,17 @@
                     "pts": 9,
                     "oppPts": 18,
                     "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 8,
+                    "oponente": "Robert Smith",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Angels of Death",
+                    "army": "Exaction Squad",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -89,47 +215,6 @@
             "tp": 3,
             "gamePts": 27,
             "jugados": 2
-        },
-        {
-            "userId": "LahTVdZxlJ24",
-            "nombre": "Diego Linares Font",
-            "grupo": "Group 13: South America",
-            "pais": "South America",
-            "equipo": "LudusGS Team",
-            "faction": "Fellgor Ravagers",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 119,
-                    "oponente": "Rodrigo Akore",
-                    "opPais": "Southern Europe",
-                    "opArmy": "Deathwatch",
-                    "army": "Fellgor Ravagers",
-                    "pts": 17,
-                    "oppPts": 15,
-                    "resultado": "W"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 113,
-                    "oponente": "Ben Hall-Roberts",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Inquisitorial Agents",
-                    "army": "Fellgor Ravagers",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 1,
-                "T": 0,
-                "L": 0
-            },
-            "tp": 3,
-            "gamePts": 17,
-            "jugados": 1
         },
         {
             "userId": "y5izywFiCd9N",
@@ -158,47 +243,17 @@
                     "opPais": "Northern Europe",
                     "opArmy": "Celestian Insidiants",
                     "army": "Wolf Scouts",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 1,
-                "T": 0,
-                "L": 0
-            },
-            "tp": 3,
-            "gamePts": 15,
-            "jugados": 1
-        },
-        {
-            "userId": "562HVCX5QQ",
-            "nombre": "Franco Emiliozzi Regueira",
-            "grupo": "Group 06: South America",
-            "pais": "South America",
-            "equipo": "Oktoberol",
-            "faction": "Deathwatch",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 51,
-                    "oponente": "Dylan DePriest",
-                    "opPais": "Northern America",
-                    "opArmy": "Murderwing",
-                    "army": "Deathwatch",
-                    "pts": 15,
-                    "oppPts": 6,
-                    "resultado": "W"
+                    "pts": 11,
+                    "oppPts": 16,
+                    "resultado": "L"
                 },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 54,
-                    "oponente": "mario hernandez",
-                    "opPais": "Northern America",
-                    "opArmy": "Raveners",
-                    "army": "Deathwatch",
+                "3": {
+                    "ronda": 3,
+                    "mesa": 100,
+                    "oponente": "Jose Haro",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Wolf Scouts",
                     "pts": null,
                     "oppPts": null,
                     "resultado": "PENDING"
@@ -207,11 +262,11 @@
             "record": {
                 "W": 1,
                 "T": 0,
-                "L": 0
+                "L": 1
             },
             "tp": 3,
-            "gamePts": 15,
-            "jugados": 1
+            "gamePts": 26,
+            "jugados": 2
         },
         {
             "userId": "0DURX1M10P",
@@ -240,6 +295,17 @@
                     "opPais": "Northern America",
                     "opArmy": "Vespid Stingwings",
                     "army": "Chaos Cult",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 90,
+                    "oponente": "Aaron Fleming",
+                    "opPais": "Northern America",
+                    "opArmy": "Goremongers",
+                    "army": "Chaos Cult",
                     "pts": null,
                     "oppPts": null,
                     "resultado": "PENDING"
@@ -248,134 +314,11 @@
             "record": {
                 "W": 0,
                 "T": 1,
-                "L": 0
+                "L": 1
             },
             "tp": 1,
-            "gamePts": 15,
-            "jugados": 1
-        },
-        {
-            "userId": "141MGK84FK",
-            "nombre": "Luciano Ruben",
-            "grupo": "Group 12: South America",
-            "pais": "South America",
-            "equipo": "Kill Team Cordoba",
-            "faction": "Spectre Squad",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 109,
-                    "oponente": "Ben Schaefer",
-                    "opPais": "Northern America",
-                    "opArmy": "Fellgor Ravagers",
-                    "army": "Spectre Squad",
-                    "pts": 12,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 105,
-                    "oponente": "James Loomis",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Goremongers",
-                    "army": "Spectre Squad",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 0,
-                "T": 0,
-                "L": 1
-            },
-            "tp": 0,
-            "gamePts": 12,
-            "jugados": 1
-        },
-        {
-            "userId": "CYfSufrOvIR4",
-            "nombre": "Agustin Begorre",
-            "grupo": "Group 10: South America",
-            "pais": "South America",
-            "equipo": "Oktoberol",
-            "faction": "Tempestus Aquilons",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 87,
-                    "oponente": "Emma Hallinan",
-                    "opPais": "Australia and New Zealand",
-                    "opArmy": "Chaos Cult",
-                    "army": "Tempestus Aquilons",
-                    "pts": 10,
-                    "oppPts": 15,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 90,
-                    "oponente": "Justin Lederman",
-                    "opPais": "Northern America",
-                    "opArmy": "Deathwatch",
-                    "army": "Tempestus Aquilons",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 0,
-                "T": 0,
-                "L": 1
-            },
-            "tp": 0,
-            "gamePts": 10,
-            "jugados": 1
-        },
-        {
-            "userId": "XM46YMDLP0",
-            "nombre": "Marcos Bandeo",
-            "grupo": "Group 09: South America",
-            "pais": "South America",
-            "equipo": "BKT - Buenos Kill Teams",
-            "faction": "Sanctifiers",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 80,
-                    "oponente": "Paul Weiner",
-                    "opPais": "Northern America",
-                    "opArmy": "Nemesis Claw",
-                    "army": "Sanctifiers",
-                    "pts": 9,
-                    "oppPts": 20,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 80,
-                    "oponente": "William Fitzmorris",
-                    "opPais": "Northern America",
-                    "opArmy": "Wolf Scouts",
-                    "army": "Sanctifiers",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 0,
-                "T": 0,
-                "L": 1
-            },
-            "tp": 0,
-            "gamePts": 9,
-            "jugados": 1
+            "gamePts": 27,
+            "jugados": 2
         },
         {
             "userId": "0sF3kzWcxr",
@@ -404,6 +347,69 @@
                     "opPais": "Australia and New Zealand",
                     "opArmy": "Sanctifiers",
                     "army": "Imperial Navy Breachers",
+                    "pts": 14,
+                    "oppPts": 14,
+                    "resultado": "T"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 130,
+                    "oponente": "Pedro \"Laposso\" Raposo",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Deathwatch",
+                    "army": "Imperial Navy Breachers",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 1,
+                "L": 1
+            },
+            "tp": 1,
+            "gamePts": 20,
+            "jugados": 2
+        },
+        {
+            "userId": "141MGK84FK",
+            "nombre": "Luciano Ruben",
+            "grupo": "Group 12: South America",
+            "pais": "South America",
+            "equipo": "Kill Team Cordoba",
+            "faction": "Spectre Squad",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 109,
+                    "oponente": "Ben Schaefer",
+                    "opPais": "Northern America",
+                    "opArmy": "Fellgor Ravagers",
+                    "army": "Spectre Squad",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 105,
+                    "oponente": "James Loomis",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Goremongers",
+                    "army": "Spectre Squad",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 106,
+                    "oponente": "Juan Ortega",
+                    "opPais": "Central America",
+                    "opArmy": "Murderwing",
+                    "army": "Spectre Squad",
                     "pts": null,
                     "oppPts": null,
                     "resultado": "PENDING"
@@ -412,11 +418,115 @@
             "record": {
                 "W": 0,
                 "T": 0,
-                "L": 1
+                "L": 2
             },
             "tp": 0,
-            "gamePts": 6,
-            "jugados": 1
+            "gamePts": 24,
+            "jugados": 2
+        },
+        {
+            "userId": "CYfSufrOvIR4",
+            "nombre": "Agustin Begorre",
+            "grupo": "Group 10: South America",
+            "pais": "South America",
+            "equipo": "Oktoberol",
+            "faction": "Tempestus Aquilons",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 87,
+                    "oponente": "Emma Hallinan",
+                    "opPais": "Australia and New Zealand",
+                    "opArmy": "Chaos Cult",
+                    "army": "Tempestus Aquilons",
+                    "pts": 10,
+                    "oppPts": 15,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 90,
+                    "oponente": "Justin Lederman",
+                    "opPais": "Northern America",
+                    "opArmy": "Deathwatch",
+                    "army": "Tempestus Aquilons",
+                    "pts": 12,
+                    "oppPts": 15,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 87,
+                    "oponente": "Harper Thompson",
+                    "opPais": "Northern America",
+                    "opArmy": "Celestian Insidiants",
+                    "army": "Tempestus Aquilons",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 0,
+                "L": 2
+            },
+            "tp": 0,
+            "gamePts": 22,
+            "jugados": 2
+        },
+        {
+            "userId": "XM46YMDLP0",
+            "nombre": "Marcos Bandeo",
+            "grupo": "Group 09: South America",
+            "pais": "South America",
+            "equipo": "BKT - Buenos Kill Teams",
+            "faction": "Sanctifiers",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 80,
+                    "oponente": "Paul Weiner",
+                    "opPais": "Northern America",
+                    "opArmy": "Nemesis Claw",
+                    "army": "Sanctifiers",
+                    "pts": 9,
+                    "oppPts": 20,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 80,
+                    "oponente": "William Fitzmorris",
+                    "opPais": "Northern America",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Sanctifiers",
+                    "pts": 9,
+                    "oppPts": 17,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 82,
+                    "oponente": "Patrick Lessard",
+                    "opPais": "Northern America",
+                    "opArmy": "Wrecka Krew",
+                    "army": "Sanctifiers",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 0,
+                "L": 2
+            },
+            "tp": 0,
+            "gamePts": 18,
+            "jugados": 2
         }
     ]
 }

@@ -62,6 +62,16 @@ const MANAGER_NOMBRE = 'El Pibe Tapia';
 /** Estadistica pelada: cuantos pelados hay en el evento (contados a mano). */
 const PELEADOS = 29;
 
+/**
+ * Noticias de ultimo momento (estilo portal). Frases que se deslizan en
+ * la barra roja de arriba. Vacio = no se muestra la barra.
+ */
+const NOTICIAS = [
+    'MISTERIO EN LA MESA 141: el rival de Sebas sospechado de jugar con miniaturas que no son suyas — los testigos afirman que tenia las ETIQUETAS del blister puestas 😱',
+    'ALTA TENSION: se encuentra discutiendo al tecnico Carlos Irala con El Pibe Tapia — fuentes cercanas aseguran que la discusion arranco por una mala inclusion 😤',
+    'SE ESPERA UN ACUERDO: los jugadores confian en que Irala y Tapia lleguen a un acuerdo antes de que arranque la proxima ronda 🤝',
+];
+
 /** Imagenes grupales para la pagina de figus. */
 const FIGUS_GRUPALES = [
     'figus/grupal-1.jpeg',
@@ -279,6 +289,13 @@ function generarHtml(bool $sudamerica = false): string
     $totalLbl = $sudamerica ? 'Total Sudam&eacute;rica' : 'Total selecci&oacute;n';
     $vota = $sudamerica ? 'false' : 'true';
     $pelados = PELEADOS;
+    if (NOTICIAS) {
+        $tickerHtml = '<div class="ticker"><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span><div class="tmov"><span>'
+            . implode(' &nbsp;&bull;&nbsp; ', array_map('htmlspecialchars', NOTICIAS))
+            . '</span></div></div>';
+    } else {
+        $tickerHtml = '';
+    }
     $horariosHtml = horariosHtml();
     return <<<HTML
 <!doctype html>
@@ -318,6 +335,11 @@ details.horario tbody tr.ahora{background:rgba(116,172,223,.15)}
 details.horario tbody tr.ahora td b{color:var(--celeste)}
 .hnota{color:var(--mut);font-size:11px;margin-top:6px}
 .resumen{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.ticker{display:flex;align-items:stretch;background:#7a1d1d;border:1px solid #a33;border-radius:9px;overflow:hidden;margin:-4px 0 14px}
+.ticker .tlbl{background:#4d0f0f;color:#ffd9d9;padding:7px 12px;font-weight:800;font-size:11px;white-space:nowrap;letter-spacing:.06em;display:flex;align-items:center}
+.ticker .tmov{flex:1;overflow:hidden;display:flex;align-items:center}
+.ticker .tmov span{display:inline-block;white-space:nowrap;padding-left:100%;animation:tick 28s linear infinite;color:#fff;font-size:12.5px;font-weight:600}
+@keyframes tick{to{transform:translateX(-100%)}}
 .chip{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--celeste);border-radius:9px;padding:8px 16px;text-align:center;min-width:86px}
 .chip b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 .chip span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
@@ -375,6 +397,7 @@ td.vota{min-width:118px}
   </div>
 </div>
 <div class="resumen" id="resumen"></div>
+$tickerHtml
 <div class="meta" id="meta">Cargando datos de Best Coast Pairings&hellip;</div>
 <div class="status" id="status"></div>
 $horariosHtml
