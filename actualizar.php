@@ -38,6 +38,9 @@ const JUGADORES_SEGUIDOS = [
 /** Grupo de respaldo cuando JUGADORES_SEGUIDOS esta vacio. */
 const GRUPO_FALLBACK = 'South America';
 
+/** Nombre que aparece bajo la foto del DT (dt.jpg). */
+const DT_NOMBRE = 'DT';
+
 /** Cada cuantos segundos expiran los datos cacheados en datos.json (por si se abre via web). */
 const CACHE_SEGUNDOS = 120;
 
@@ -215,6 +218,11 @@ function construirDatos(array $evento, array $roster, array $pairings, array $se
 function generarHtml(): string
 {
     $jugadores = json_encode(SEGUIDOS_HTML(), JSON_UNESCAPED_UNICODE);
+    $dtFoto = '';
+    if (is_file(__DIR__ . '/dt.jpg')) {
+        $dtFoto = 'data:image/jpeg;base64,' . base64_encode((string)file_get_contents(__DIR__ . '/dt.jpg'));
+    }
+    $dtNOMBRE = htmlspecialchars(DT_NOMBRE, ENT_QUOTES);
     return <<<HTML
 <!doctype html>
 <html lang="es">
@@ -234,6 +242,11 @@ body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,'Se
 .wrap{max-width:1150px;margin:0 auto;padding:20px 14px}
 h1{font-size:20px;margin:6px 0 2px}
 h1 .sol{color:var(--sol)}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dtbox{text-align:center;flex-shrink:0}
+.dtbox img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--celeste);box-shadow:0 0 0 2px var(--sol)}
+.dtbox .dtlbl{display:inline-block;margin-top:5px;background:var(--celeste);color:#0f1117;font-weight:800;font-size:10.5px;letter-spacing:.08em;border-radius:6px;padding:2px 9px}
+.dtbox .dtnombre{display:block;font-size:11px;color:var(--mut);margin-top:3px}
 .meta{color:var(--mut);font-size:12.5px;margin-bottom:14px}
 .resumen{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .chip{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--celeste);border-radius:9px;padding:8px 16px;text-align:center;min-width:86px}
@@ -268,7 +281,16 @@ footer{color:var(--mut);font-size:11.5px;margin-top:12px}
 <body>
 <div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
 <div class="wrap">
-<h1><span class="sol">&#127942;</span> Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span></h1>
+<div class="head">
+  <div>
+    <h1><span class="sol">&#127942;</span> Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span></h1>
+  </div>
+  <div class="dtbox">
+    <img src="$dtFoto" alt="DT">
+    <span class="dtlbl">DT</span>
+    <span class="dtnombre">$dtNOMBRE</span>
+  </div>
+</div>
 <div class="resumen" id="resumen"></div>
 <div class="meta" id="meta">Cargando datos de Best Coast Pairings&hellip;</div>
 <div id="err"></div>
