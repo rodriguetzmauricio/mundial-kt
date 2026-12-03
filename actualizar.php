@@ -323,8 +323,12 @@ const EVENTO='OCYmsVJfUvMj';
 const JUGADORES=$jugadores;
 
 async function api(path,params){
-  const qs=new URLSearchParams(params);
-  const r=await fetch('https://newprod-api.bestcoastpairings.com/v1'+path+(qs?'?'+qs:''),{headers:{'client-id':'web-app'}});
+  const qs=new URLSearchParams();
+  for(const [k,v] of Object.entries(params||{})){
+    if(Array.isArray(v)) v.forEach(x=>qs.append(k,x));
+    else if(v!==undefined&&v!==null) qs.append(k,v);
+  }
+  const r=await fetch('https://newprod-api.bestcoastpairings.com/v1'+path+(String(qs)?'?'+qs:''),{headers:{'client-id':'web-app'}});
   if(!r.ok) throw new Error('HTTP '+r.status+' en '+path);
   return r.json();
 }
@@ -335,14 +339,10 @@ async function cargar(){
     const ev=await api('/events/'+EVENTO);
     const rondasTotal=ev.numberOfRounds||11, hasta=ev.currentRound||1;
     let par=[];
-    const mapa={};
     for(let rd=1;rd<=hasta;rd++){
-      const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500,'expand[]':'player1'});
-      for(const p of (res.data||[])) mapa[p.id]=(mapa[p.id]||{})&&{...mapa[p.id],...p};
-      const res2=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500,'expand[]':'player2'});
-      for(const p of (res2.data||[])) mapa[p.id]={...mapa[p.id],...p};
+      const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500,'expand[]':['player1','player2']});
+      par=par.concat(res.data||[]);
     }
-    par=Object.values(mapa);
     pintar(ev,par,rondasTotal,hasta);
   }catch(e){
     const err=document.getElementById('err');
