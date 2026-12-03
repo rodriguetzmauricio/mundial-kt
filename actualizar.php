@@ -69,6 +69,26 @@ const FIGUS_GRUPALES = [
 /** Cada cuantos segundos expiran los datos cacheados en datos.json (por si se abre via web). */
 const CACHE_SEGUNDOS = 120;
 
+/**
+ * Cronograma oficial (player pack WCW 2026 - Kill Team).
+ * [ronda, dia, hora Barcelona (CET), ronda => marcada como actual]
+ * Hora Argentina = Barcelona - 4h (diciembre, CET sin DST).
+ */
+const HORARIOS = [
+    // dia => [etiqueta, ronda, hora inicio BCN]
+    ['Jueves 3/12',  1, '10:00'],
+    ['Jueves 3/12',  2, '14:00'],
+    ['Jueves 3/12',  3, '17:30'],
+    ['Viernes 4/12', 4, '09:00'],
+    ['Viernes 4/12', 5, '13:00'],
+    ['Viernes 4/12', 6, '16:30'],
+    ['Sábado 5/12',  7, '09:00'],
+    ['Sábado 5/12',  8, '13:00'],
+    ['Sábado 5/12',  9, '16:30'],
+    ['Domingo 6/12', 10, '10:00'],
+    ['Domingo 6/12', 11, '14:30'],
+];
+
 // ------------------------------------------------------------------
 
 function apiGet(string $path, array $query = []): array
@@ -254,6 +274,7 @@ function generarHtml(bool $sudamerica = false): string
         ? 'Mundial Kill Team 2026 &mdash; Sudam&eacute;rica &#127758;'
         : 'Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span>';
     $totalLbl = $sudamerica ? 'Total Sudam&eacute;rica' : 'Total selecci&oacute;n';
+    $horariosHtml = horariosHtml();
     return <<<HTML
 <!doctype html>
 <html lang="es">
@@ -284,6 +305,13 @@ h1 .sol{color:var(--sol)}
 .stchip .ronda{color:var(--celeste);font-weight:700}
 .stchip .pend{color:var(--sol);font-weight:700}
 .stchip.espera{color:var(--mut);border-style:dashed}
+details.horario{margin:-4px 0 14px;font-size:12.5px}
+details.horario summary{cursor:pointer;color:var(--mut);margin-bottom:6px}
+details.horario table{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:8px;max-width:520px}
+details.horario td,details.horario th{padding:4px 12px;text-align:left}
+details.horario tbody tr.ahora{background:rgba(116,172,223,.15)}
+details.horario tbody tr.ahora td b{color:var(--celeste)}
+.hnota{color:var(--mut);font-size:11px;margin-top:6px}
 .resumen{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .chip{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--celeste);border-radius:9px;padding:8px 16px;text-align:center;min-width:86px}
 .chip b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
@@ -334,6 +362,7 @@ footer{color:var(--mut);font-size:11.5px;margin-top:12px}
 <div class="resumen" id="resumen"></div>
 <div class="meta" id="meta">Cargando datos de Best Coast Pairings&hellip;</div>
 <div class="status" id="status"></div>
+$horariosHtml
 <div id="err"></div>
 <table id="tbl" style="display:none">
 <thead><tr id="trh"></tr></thead>
@@ -487,6 +516,9 @@ function pintar(ev,par,rondasTotal,hasta,pais){
   }
   document.getElementById('status').innerHTML=status;
   document.getElementById('tbl').style.display='';
+  document.querySelectorAll('.horario tbody tr').forEach(tr=>tr.classList.remove('ahora'));
+  const hrow=document.querySelector('.horario tbody tr[data-ronda="'+hasta+'"]');
+  if(hrow) hrow.classList.add('ahora');
 
   // Facciones del mundial: W/E/P por army entre TODOS los jugadores
   const fac={};
@@ -706,6 +738,23 @@ setInterval(cargar,60000);
 </body>
 </html>
 HTML;
+}
+
+/** Tabla de horarios del torneo; la ronda actual se resalta desde el JS. */
+function horariosHtml(): string
+{
+    $rows = '';
+    foreach (HORARIOS as [$dia, $ronda, $ini]) {
+        [$h, $m] = array_map('intval', explode(':', $ini));
+        $t = $h * 60 + $m - 240;
+        $arg = sprintf('%02d:%02d', intdiv($t, 60), $t % 60);
+        $etapa = $ronda <= 6 ? 'Grupos' : 'Bracket';
+        $rows .= "<tr data-ronda=\"$ronda\"><td><b>Ronda $ronda</b> · $etapa</td><td>$dia</td><td>$ini</td><td>$arg</td></tr>";
+    }
+    return '<details class="horario"><summary>&#128467; Horarios del torneo (Barcelona / Argentina)</summary>'
+        . '<table><thead><tr><th>Ronda</th><th>D&iacute;a</th><th>Barcelona</th><th>Argentina</th></tr></thead>'
+        . "<tbody>$rows</tbody></table>"
+        . '<div class="hnota">Tiempos oficiales del player pack. La ronda en juego se resalta sola.</div></details>';
 }
 
 // ------------------------------------------------------------------
