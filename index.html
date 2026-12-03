@@ -115,6 +115,7 @@ td.vota{min-width:118px}
 <script>
 const EVENTO='OCYmsVJfUvMj';
 const VOTA=true;
+const PELEADOS=29;
 const JUGADORES=[{"id":"bVP84uMQfxSd","nombre":"Marcos Bandeo","equipo":"BKT - Buenos Kill Teams","army":"Sanctifiers"},{"id":"6FehxTo90hX7","nombre":"Luciano Ruben","equipo":"Kill Team Cordoba","army":"Spectre Squad"},{"id":"2JCVUeUjgPRi","nombre":"Juampi Rodriguez","equipo":"LUF Argentina","army":"Exaction Squad"},{"id":"daVVFNcBdsLm","nombre":"Diego Linares Font","equipo":"LudusGS Team","army":"Fellgor Ravagers"},{"id":"hiWnFu0uwL4l","nombre":"Alejandro Sparano","equipo":"EL ALTILLO","army":"Imperial Navy Breachers"},{"id":"yJoSBHPKZ3vX","nombre":"Valentino Santoro","equipo":"BKT - Buenos Kill Teams","army":"Wolf Scouts"},{"id":"InJ6syZU7ILt","nombre":"Sebastián del Castillo","equipo":"LUF Argentina","army":"Wrecka Krew"},{"id":"1pKmB9fX6xja","nombre":"Lucas Hrubisiuk","equipo":"Errantes del Oeste","army":"Chaos Cult"},{"id":"5cZj1W04tc9K","nombre":"Agustin Begorre","equipo":"Oktoberol","army":"Tempestus Aquilons"},{"id":"3xZloHNXZPmG","nombre":"Franco Emiliozzi Regueira","equipo":"Oktoberol","army":"Deathwatch"}];
 
 async function api(path,params){
@@ -189,7 +190,8 @@ function pintar(ev,par,rondasTotal,hasta,pais){
     '<div class="chip"><b>'+(tot.W+tot.T+tot.L)+'</b><span>Partidos</span></div>'+
     '<div class="chip tp"><b>'+tot.tp+'</b><span>TP seleccion</span></div>'+
     '<div class="chip tp"><b>'+tot.gp+'</b><span>Pts juego</span></div>'+
-    '<div class="chip"><b>'+PELEADOS+' / '+(window.TOTALJUG||'-')+'</b><span>&#129692; Pelados del evento</span></div>';
+    '<div class="chip"><b>'+PELEADOS+' / '+(window.TOTALJUG||'-')+'</b><span>&#129692; Pelados del evento</span></div>'+
+    '<div class="chip"><b>'+(PELEADOS+1)+'</b><span>contando al DT de la selecci&oacute;n 😆</span></div>';
 
   const porRonda={};
   for(const j of filas) for(const [r,g] of Object.entries(j.rondas)){

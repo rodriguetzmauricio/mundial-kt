@@ -278,6 +278,7 @@ function generarHtml(bool $sudamerica = false): string
         : 'Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span>';
     $totalLbl = $sudamerica ? 'Total Sudam&eacute;rica' : 'Total selecci&oacute;n';
     $vota = $sudamerica ? 'false' : 'true';
+    $pelados = PELEADOS;
     $horariosHtml = horariosHtml();
     return <<<HTML
 <!doctype html>
@@ -397,6 +398,7 @@ $horariosHtml
 <script>
 const EVENTO='OCYmsVJfUvMj';
 const VOTA=$vota;
+const PELEADOS=$pelados;
 const JUGADORES=$jugadores;
 
 async function api(path,params){
@@ -471,7 +473,8 @@ function pintar(ev,par,rondasTotal,hasta,pais){
     '<div class="chip"><b>'+(tot.W+tot.T+tot.L)+'</b><span>Partidos</span></div>'+
     '<div class="chip tp"><b>'+tot.tp+'</b><span>TP seleccion</span></div>'+
     '<div class="chip tp"><b>'+tot.gp+'</b><span>Pts juego</span></div>'+
-    '<div class="chip"><b>'+PELEADOS+' / '+(window.TOTALJUG||'-')+'</b><span>&#129692; Pelados del evento</span></div>';
+    '<div class="chip"><b>'+PELEADOS+' / '+(window.TOTALJUG||'-')+'</b><span>&#129692; Pelados del evento</span></div>'+
+    '<div class="chip"><b>'+(PELEADOS+1)+'</b><span>contando al DT de la selecci&oacute;n 😆</span></div>';
 
   const porRonda={};
   for(const j of filas) for(const [r,g] of Object.entries(j.rondas)){
