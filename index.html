@@ -201,8 +201,7 @@ function pintar(ev,par,rondasTotal,hasta){
     const s=st[r]; if(!s) continue;
     status+='<span class="stchip"><span class="ronda">Ronda '+r+'</span> · '+s.d+'/'+s.t+' terminadas'+(s.d<s.t?' · <span class="pend">'+(s.t-s.d)+' en juego</span>':'')+'</span>';
   }
-  const ultima=st[hasta];
-  if(ultima&&ultima.d===ultima.t&&hasta<rondasTotal){
+  if(hasta<rondasTotal){
     status+='<span class="stchip espera">Ronda '+(hasta+1)+' · en espera de pairings (se publican cuando arranca la ronda)</span>';
   }
   document.getElementById('status').innerHTML=status;
