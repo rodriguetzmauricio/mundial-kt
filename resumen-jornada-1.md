@@ -34,7 +34,7 @@ La gran figura del día fue **Franco Emiliozzi Regueira (Oktoberol, Deathwatch)*
 
 ## Los argentinos en el Grupo 10
 
-Begorre, Hrubisiuk y Arnemann comparten el **Grupo 10** (con rivales de Northern America, UK, Europa y Oceanía). Estado tras 3 rondas:
+Begorre y Hrubisiuk son los dos argentinos del **Grupo 10** (con rivales de Northern America, UK, Europa y Oceanía; Jihad Arnemann, sudamericano de otra selección, comparte ese grupo). Estado tras 3 rondas:
 
 | # | Jugador | G-E-P | TP | Pts |
 |---|---|---|---|---|
@@ -45,9 +45,8 @@ Begorre, Hrubisiuk y Arnemann comparten el **Grupo 10** (con rivales de Northern
 | 5 | Orion Wilfong | 2-0-0 | 6 | 29 |
 | 6 | Sven Stickon2 | 2-0-0 | 6 | 35 |
 | 7 | Guy Barton | 2-0-0 | 6 | 35 |
+| — | **Lucas Hrubisiuk** 🇦🇷 | 1-1-1 | 4 | 47 |
 | 8 | **Agustin Begorre** 🇦🇷 | 1-0-2 | 3 | 38 |
-| 14 | **Lucas Hrubisiuk** 🇦🇷 | 1-1-1 | 4 | 47 |
-| — | **Jihad Arnemann** 🇦🇷 | 0-0-3 | 0 | 29 |
 
 *(la posición de Lucas se lista por TP: 4 TP lo ponen arriba de los de 3; la tabla oficial usa % de victorias de rivales como primer desempate)*
 
