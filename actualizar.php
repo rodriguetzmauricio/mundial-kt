@@ -115,7 +115,9 @@ function fetchEvento(): array
 function construirDatos(array $evento, array $roster, array $pairings, array $seguidos): array
 {
     $jugadores = [];
+    $paisMap = [];
     foreach ($roster['active'] ?? [] as $p) {
+        $paisMap[$p['id'] ?? ''] = $p['groupName'] ?? '';
         $uid = $p['id'] ?? null;
         if ($uid === null) {
             continue;
@@ -163,6 +165,7 @@ function construirDatos(array $evento, array $roster, array $pairings, array $se
                 'ronda'     => $round,
                 'mesa'      => $pr['table'] ?? null,
                 'oponente'  => $opp !== null ? nombreCompleto($opp) : null,
+                'opPais'    => $opp !== null ? ($paisMap[$opp['id']] ?? '') : '',
                 'opArmy'    => $opp['army']['name'] ?? null,
                 'army'      => $pr['player' . $slot]['army']['name'] ?? ($jugadores[$pid]['faction'] ?? null),
                 'pts'       => $gp !== null ? (int)$gp : null,
@@ -347,7 +350,10 @@ async function cargar(){
       const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500});
       par=par.concat(res.data||[]);
     }
-    pintar(ev,par,rondasTotal,hasta);
+    const ros=await api('/events/'+EVENTO+'/players');
+    const pais={};
+    for(const p of (ros.active||[])) pais[p.id]=p.groupName||'';
+    pintar(ev,par,rondasTotal,hasta,pais);
   }catch(e){
     const err=document.getElementById('err');
     err.style.display='block';
@@ -355,7 +361,7 @@ async function cargar(){
   }
 }
 
-function pintar(ev,par,rondasTotal,hasta){
+function pintar(ev,par,rondasTotal,hasta,pais){
   const jug={};
   for(const j of JUGADORES) jug[j.id]={...j,rondas:{}};
   for(const pr of par){
@@ -368,7 +374,7 @@ function pintar(ev,par,rondasTotal,hasta){
       jug[pid].rondas[rd]={
         res, mesa:pr.table,
         yo:m['p'+sl+'-gamePoints'], riv:m['p'+os+'-gamePoints'],
-        oponente:nom(op), opArmy:op&&((op.army&&op.army.name)||op.armyName)||''
+        oponente:nom(op), opArmy:op&&((op.army&&op.army.name)||op.armyName)||'', opPais:op&&(pais[op.id]||'')||''
       };
     });
   }
@@ -414,8 +420,8 @@ function pintar(ev,par,rondasTotal,hasta){
       if(g&&(g.res==='W'||g.res==='T'||g.res==='L')){
         c+='<td><span class="pill '+g.res+'" title="Mesa '+(g.mesa??'')+' · vs '+(g.oponente||'')+(g.opArmy?' ('+g.opArmy+')':'')+'">'+g.res+' '+(g.yo??'')+'–'+(g.riv??'')+'</span></td>';
       }else if(g){
-        const vs=g.opArmy||'';
-        c+='<td><span class="pill '+g.res+'" title="Mesa '+(g.mesa??'')+' · vs '+(g.oponente||'')+'">'+(vs?'vs '+vs:'&middot;')+'</span></td>';
+        const vs=(g.opArmy||'')+(g.opPais?' ('+g.opPais+')':'');
+        c+='<td><span class="pill '+g.res+'" title="Mesa '+(g.mesa??'')+' ? vs '+(g.oponente||'')+'">'+(vs?'vs '+vs:'&middot;')+'</span></td>';
       }else{
         c+='<td></td>';
       }
