@@ -12,16 +12,16 @@ La gran figura del día fue **Franco Emiliozzi Regueira (Oktoberol, Deathwatch)*
 
 | Jugador | Equipo · Army | R1 | R2 | R3 | Record |
 |---|---|---|---|---|---|
-| **Franco Emiliozzi Regueira** | Oktoberol · Deathwatch | ✅ 15–6 vs Dylan DePriest | ✅ 11–10 vs mario hernandez | ✅ 17–13 vs Joakim Fong | **3-0-0 · 9 TP** |
-| **Diego Linares Font** | LudusGS Team · Fellgor Ravagers | ✅ 17–15 vs Rodrigo Akore | ✅ 17–14 vs Ben Hall-Roberts | ❌ 12–16 vs Izaak Meyerovich | **2-0-1 · 6 TP** |
-| **Sebastián del Castillo** | LUF Argentina · Wrecka Krew | ❌ 11–14 vs Sam Mule | ✅ 18–3 vs Elliott Rushton | ✅ 14–7 vs Clément Guihard | **2-0-1 · 6 TP** |
-| **Valentino Santoro** | BKT Buenos Kill Teams · Wolf Scouts | ✅ 15–14 vs remi durand | ❌ 11–16 vs Christian Scharling | ✅ 12–9 vs Jose Haro | **2-0-1 · 6 TP** |
-| **Lucas Hrubisiuk** | Errantes del Oeste · Chaos Cult | ➖ 15–15 vs Harper Thompson | ❌ 12–16 vs Orion Wilfong | ✅ 20–9 vs Aaron Fleming | **1-1-1 · 4 TP** |
-| **Juampi Rodriguez** | LUF Argentina · Exaction Squad | ✅ 18–7 vs Matt Dondiego | ❌ 9–18 vs Michal Matejuk | ❌ 11–16 vs Robert Smith | **1-0-2 · 3 TP** |
-| **Agustin Begorre** | Oktoberol · Tempestus Aquilons | ❌ 10–15 vs Emma Hallinan | ❌ 12–15 vs Justin Lederman | ✅ 16–12 vs Harper Thompson | **1-0-2 · 3 TP** |
-| **Luciano Ruben** | Kill Team Cordoba · Spectre Squad | ❌ 12–16 vs Ben Schaefer | ❌ 12–16 vs James Loomis | ➖ 11–11 vs Juan Ortega | **0-1-2 · 1 TP** |
-| **Alejandro Sparano** | EL ALTILLO · Imperial Navy Breachers | ❌ 6–19 vs Alexander Salazar | ➖ 14–14 vs Rhys Salmon | ❌ 12–13 vs Pedro "Laposso" Raposo | **0-1-2 · 1 TP** |
-| **Marcos Bandeo** | BKT Buenos Kill Teams · Sanctifiers | ❌ 9–20 vs Paul Weiner | ❌ 9–17 vs William Fitzmorris | ❌ 11–14 vs Patrick Lessard | **0-0-3 · 0 TP** |
+| **Franco Emiliozzi Regueira** | Oktoberol · Deathwatch | ✅ 15–6 vs D. DePriest (Murderwing) | ✅ 11–10 vs m. hernandez (Raveners) | ✅ 17–13 vs J. Fong (Tempestus Aquilons) | **3-0-0 · 9 TP** |
+| **Diego Linares Font** | LudusGS Team · Fellgor Ravagers | ✅ 17–15 vs R. Akore (Deathwatch) | ✅ 17–14 vs B. Hall-Roberts (Inquisitorial Agents) | ❌ 12–16 vs I. Meyerovich (Chaos Cult) | **2-0-1 · 6 TP** |
+| **Sebastián del Castillo** | LUF Argentina · Wrecka Krew | ❌ 11–14 vs S. Mule (Mandrakes) | ✅ 18–3 vs E. Rushton (Wolf Scouts) | ✅ 14–7 vs C. Guihard (Nemesis Claw) | **2-0-1 · 6 TP** |
+| **Valentino Santoro** | BKT Buenos Kill Teams · Wolf Scouts | ✅ 15–14 vs remi durand (Murderwing) | ❌ 11–16 vs C. Scharling (Celestian Insidiants) | ✅ 12–9 vs J. Haro (Wolf Scouts) | **2-0-1 · 6 TP** |
+| **Lucas Hrubisiuk** | Errantes del Oeste · Chaos Cult | ➖ 15–15 vs H. Thompson (Celestian Insidiants) | ❌ 12–16 vs O. Wilfong (Vespid Stingwings) | ✅ 20–9 vs A. Fleming (Goremongers) | **1-1-1 · 4 TP** |
+| **Juampi Rodriguez** | LUF Argentina · Exaction Squad | ✅ 18–7 vs M. Dondiego (Murderwing) | ❌ 9–18 vs M. Matejuk (Battleclade) | ❌ 11–16 vs R. Smith (Angels of Death) | **1-0-2 · 3 TP** |
+| **Agustin Begorre** | Oktoberol · Tempestus Aquilons | ❌ 10–15 vs E. Hallinan (Chaos Cult) | ❌ 12–15 vs J. Lederman (Deathwatch) | ✅ 16–12 vs H. Thompson (Celestian Insidiants) | **1-0-2 · 3 TP** |
+| **Luciano Ruben** | Kill Team Cordoba · Spectre Squad | ❌ 12–16 vs B. Schaefer (Fellgor Ravagers) | ❌ 12–16 vs J. Loomis (Goremongers) | ➖ 11–11 vs J. Ortega (Murderwing) | **0-1-2 · 1 TP** |
+| **Alejandro Sparano** | EL ALTILLO · Imperial Navy Breachers | ❌ 6–19 vs A. Salazar (Farstalker Kinband) | ➖ 14–14 vs R. Salmon (Sanctifiers) | ❌ 12–13 vs P. "Laposso" Raposo (Deathwatch) | **0-1-2 · 1 TP** |
+| **Marcos Bandeo** | BKT Buenos Kill Teams · Sanctifiers | ❌ 9–20 vs P. Weiner (Nemesis Claw) | ❌ 9–17 vs W. Fitzmorris (Wolf Scouts) | ❌ 11–14 vs P. Lessard (Wrecka Krew) | **0-0-3 · 0 TP** |
 
 ## Momentos de la jornada
 
