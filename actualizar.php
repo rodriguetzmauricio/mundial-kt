@@ -35,7 +35,7 @@ const JUGADORES_SEGUIDOS = [
     'Franco Emiliozzi Regueira',  // Oktoberol - Deathwatch
 ];
 
-/** Grupo de respaldo cuando JUGADORES_SEGUIDOS esta vacio. */
+/** Grupo de respaldo cuando JUGADORES_SEGUIDOS esta vacio, y para sudamerica.html. */
 const GRUPO_FALLBACK = 'South America';
 
 /** Nombre que aparece bajo la foto del DT (dt.jpg). */
@@ -214,21 +214,25 @@ function construirDatos(array $evento, array $roster, array $pairings, array $se
  * de BCP en vivo (tiene CORS abierto). La lista de jugadores queda
  * embebida (los ids de jugador son estables).
  */
-function generarHtml(): string
+function generarHtml(bool $sudamerica = false): string
 {
-    $jugadores = json_encode(SEGUIDOS_HTML(), JSON_UNESCAPED_UNICODE);
+    $jugadores = json_encode(SEGUIDOS_HTML($sudamerica ? 'grupo' : 'lista'), JSON_UNESCAPED_UNICODE);
     $dtFoto = '';
     if (is_file(__DIR__ . '/dt.jpg')) {
         $dtFoto = 'data:image/jpeg;base64,' . base64_encode((string)file_get_contents(__DIR__ . '/dt.jpg'));
     }
     $dtNOMBRE = htmlspecialchars(DT_NOMBRE, ENT_QUOTES);
+    $titulo = $sudamerica
+        ? 'Mundial Kill Team 2026 &mdash; Sudam&eacute;rica &#127758;'
+        : 'Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span>';
+    $totalLbl = $sudamerica ? 'Total Sudam&eacute;rica' : 'Total selecci&oacute;n';
     return <<<HTML
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina</title>
+<title>$titulo</title>
 <style>
 :root{--bg:#0f1117;--panel:#161925;--line:#262a3c;--txt:#e8eaf2;--mut:#98a0b8;--win:#5dd39e;--loss:#e06c75;--tie:#e5c07b;--pend:#565d75;--celeste:#74acdf;--sol:#f6b40e}
 *{box-sizing:border-box}
@@ -290,7 +294,7 @@ footer{color:var(--mut);font-size:11.5px;margin-top:12px}
 <div class="wrap">
 <div class="head">
   <div>
-    <h1><span class="sol">&#127942;</span> Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span></h1>
+    <h1><span class="sol">&#127942;</span> $titulo</h1>
   </div>
   <div class="dtbox">
     <img src="$dtFoto" alt="DT">
@@ -421,7 +425,7 @@ function pintar(ev,par,rondasTotal,hasta){
 
   const tr=document.createElement('tr');
   tr.className='r1';
-  let tc='<td class="left"><span class="pname">&#127765; Total selecci&oacute;n</span></td>';
+  let tc='<td class="left"><span class="pname">&#127765; Total</span></td>';
   for(let r=1;r<=rondasTotal;r++){
     const s=porRonda[r];
     if(s){ tc+='<td><span class="pill '+(s.a>s.b?'W':(s.a<s.b?'L':'T'))+'" title="Suma de puntos de la seleccion">'+s.a+'–'+s.b+'</span></td>'; }
@@ -487,7 +491,7 @@ HTML;
 }
 
 /** Jugadores seguidos con sus datos estables para embeber en el HTML. */
-function SEGUIDOS_HTML(): array
+function SEGUIDOS_HTML(string $modo = 'lista'): array
 {
     $out = [];
     $roster = apiGet('/events/' . EVENT_ID . '/players');
@@ -495,16 +499,25 @@ function SEGUIDOS_HTML(): array
         $nom = nombreCompleto($p['user'] ?? []);
         $uid = $p['userId'] ?? ($p['user']['id'] ?? '');
         $pid = $p['id'] ?? '';
-        foreach (JUGADORES_SEGUIDOS as $m) {
-            if ($m === $pid || $m === $uid || strcasecmp($m, $nom) === 0) {
-                $out[] = [
-                    'id'     => $pid,
-                    'nombre' => $nom,
-                    'equipo' => $p['team']['name'] ?? '',
-                    'army'   => $p['faction']['name'] ?? '',
-                ];
-                break;
+        $match = false;
+        if ($modo === 'grupo') {
+            $match = stripos((string)($p['groupName'] ?? ''), GRUPO_FALLBACK) !== false
+                || stripos((string)($p['extendedGroupName'] ?? ''), GRUPO_FALLBACK) !== false;
+        } else {
+            foreach (JUGADORES_SEGUIDOS as $m) {
+                if ($m === $pid || $m === $uid || strcasecmp($m, $nom) === 0) {
+                    $match = true;
+                    break;
+                }
             }
+        }
+        if ($match) {
+            $out[] = [
+                'id'     => $pid,
+                'nombre' => $nom,
+                'equipo' => $p['team']['name'] ?? '',
+                'army'   => $p['faction']['name'] ?? '',
+            ];
         }
     }
     return $out;
@@ -566,7 +579,8 @@ if ($freshOk) {
 }
 
 // index.html es estatico y se actualiza solo desde el navegador (API BCP con CORS abierto)
-file_put_contents(__DIR__ . '/index.html', generarHtml());
+file_put_contents(__DIR__ . '/index.html', generarHtml(false));
+file_put_contents(__DIR__ . '/sudamerica.html', generarHtml(true));
 
 if (PHP_SAPI !== 'cli') {
     header('Content-Type: application/json; charset=utf-8');

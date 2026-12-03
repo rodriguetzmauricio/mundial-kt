@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina</title>
+<title>Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span></title>
 <style>
 :root{--bg:#0f1117;--panel:#161925;--line:#262a3c;--txt:#e8eaf2;--mut:#98a0b8;--win:#5dd39e;--loss:#e06c75;--tie:#e5c07b;--pend:#565d75;--celeste:#74acdf;--sol:#f6b40e}
 *{box-sizing:border-box}
@@ -196,7 +196,7 @@ function pintar(ev,par,rondasTotal,hasta){
 
   const tr=document.createElement('tr');
   tr.className='r1';
-  let tc='<td class="left"><span class="pname">&#127765; Total selecci&oacute;n</span></td>';
+  let tc='<td class="left"><span class="pname">&#127765; Total</span></td>';
   for(let r=1;r<=rondasTotal;r++){
     const s=porRonda[r];
     if(s){ tc+='<td><span class="pill '+(s.a>s.b?'W':(s.a<s.b?'L':'T'))+'" title="Suma de puntos de la seleccion">'+s.a+'–'+s.b+'</span></td>'; }
