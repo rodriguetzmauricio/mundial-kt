@@ -34,23 +34,34 @@ La gran figura del día fue **Franco Emiliozzi Regueira (Oktoberol, Deathwatch)*
 
 ## Los argentinos en el Grupo 10
 
-Begorre y Hrubisiuk son los dos argentinos del **Grupo 10** (con rivales de Northern America, UK, Europa y Oceanía; Jihad Arnemann, sudamericano de otra selección, comparte ese grupo). Estado tras 3 rondas:
+Begorre y Hrubisiuk son los dos argentinos del **Grupo 10** (20 jugadores; con rivales de Northern America, UK, Europa y Oceanía; Jihad Arnemann, sudamericano de otra selección, comparte ese grupo). Tabla completa tras 3 rondas, ordenada por TP y % de victorias de rivales (el desempate oficial):
 
-| # | Jugador | G-E-P | TP | Pts |
-|---|---|---|---|---|
-| 1 | David Hong | 3-0-0 | 9 | 55 |
-| 2 | Justin Lederman | 2-0-1 | 6 | 43 |
-| 3 | Emma Hallinan | 2-0-1 | 6 | 42 |
-| 4 | Emil Ovesen | 2-0-1 | 6 | 42 |
-| 5 | Orion Wilfong | 2-0-0 | 6 | 29 |
-| 6 | Sven Stickon2 | 2-0-0 | 6 | 35 |
-| 7 | Guy Barton | 2-0-0 | 6 | 35 |
-| — | **Lucas Hrubisiuk** 🇦🇷 | 1-1-1 | 4 | 47 |
-| 8 | **Agustin Begorre** 🇦🇷 | 1-0-2 | 3 | 38 |
+| # | Jugador | Zona | Army | G-E-P | TP | OW% | Pts |
+|---|---|---|---|---|---|---|---|
+| 1 | David Hong | N. America | Blades of Khaine | 3-0-0 | 9 | 55.4 | 55 |
+| 2 | Sven Stickon2 | W. Europe | Inquisitorial Agents | 3-0-0 | 9 | 44.4 | 52 |
+| 3 | Guy Barton | UK | Exaction Squad | 3-0-0 | 9 | 33.2 | 52 |
+| 4 | Emma Hallinan | AUS/NZ | Chaos Cult | 2-0-1 | 6 | 66.7 | 42 |
+| 5 | Josh Phillips | E. Asia | Deathwatch | 2-0-1 | 6 | 66.7 | 32 |
+| 6 | Orion Wilfong | N. America | Vespid Stingwings | 2-0-1 | 6 | 61.1 | 41 |
+| 7 | Markus "Malle" Peltonen | N. Europe | Brood Brothers | 2-0-1 | 6 | 44.4 | 45 |
+| 8 | Justin Lederman | N. America | Deathwatch | 2-0-1 | 6 | 44.4 | 43 |
+| 9 | Emil Ovesen | N. Europe | Sanctifiers | 2-0-1 | 6 | 33.2 | 42 |
+| 10 | **Lucas Hrubisiuk** 🇦🇷 | S. America | Chaos Cult | 1-1-1 | 4 | 44.2 | 47 |
+| 11 | Kyle Hoffhines | N. America | XV26 Stealth Battlesuits | 1-0-2 | 3 | 77.8 | 43 |
+| 12 | Wojciech Ogrodowczyk | E. Europe | Ratlings | 1-0-2 | 3 | 77.8 | 35 |
+| 13 | Alexander Nazarov | AUS/NZ | Nemesis Claw | 1-0-2 | 3 | 66.7 | 33 |
+| 14 | **Agustin Begorre** 🇦🇷 | S. America | Tempestus Aquilons | 1-0-2 | 3 | 55.4 | 38 |
+| 15 | Patrick Pink | UK | Goremongers | 1-0-2 | 3 | 55.4 | 37 |
+| 16 | Andrei Ramirez | C. America | Angels of Death | 1-0-2 | 3 | 44.3 | 39 |
+| 17 | Dirk Steinfort | N. America | Wolf Scouts | 1-0-2 | 3 | 44.3 | 33 |
+| 18 | Harper Thompson | N. America | Celestian Insidiants | 0-1-2 | 1 | 50.0 | 34 |
+| 19 | Aaron Fleming | N. America | Goremongers | 0-0-3 | 0 | 61.1 | 31 |
+| 20 | Jihad Arnemann | S. America | Wrecka Krew | 0-0-3 | 0 | 55.6 | 29 |
 
-*(la posición de Lucas se lista por TP: 4 TP lo ponen arriba de los de 3; la tabla oficial usa % de victorias de rivales como primer desempate)*
+*(el orden entre empatados en TP es aproximado: el OW% oficial de BCP solo se actualiza al armar la ronda siguiente)*
 
-David Hong (3-0) controla el grupo. El segundo puesto del Championship Bracket es una pelea abierta entre los de 6 TP — y Lucas, con 4 TP y 47 puntos de juego, sigue con ventana matemática.
+David Hong, Stickon2 y Barton lideran imbatidos (3-0). El **segundo puesto** del Championship Bracket se define entre los de 6 TP — y **Lucas Hrubisiuk está 10° con 4 TP y 47 puntos de juego**: necesita dos triunfos y quedar tapado en OW% para meterse entre los dos de arriba. Begorre, a 3 TP, la tiene más cuesta arriba pero matemáticamente vivo con 6 TP si gana todo y las combinaciones lo acompañan.
 
 ## Notas de metodología
 
