@@ -298,7 +298,7 @@ function generarHtml(bool $sudamerica = false): string
     $pelados = PELEADOS;
     if (NOTICIAS) {
         $txt = implode(' &nbsp;&bull;&nbsp; ', array_map('htmlspecialchars', NOTICIAS));
-        $dur = max(40, intdiv(mb_strlen(strip_tags($txt)), 12));
+        $dur = max(40, intdiv(mb_strlen(strip_tags($txt)), 16));
         $tickerHtml = '<div class="ticker"><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span><div class="tmov"><span style="animation-duration:' . $dur . 's">'
             . $txt
             . '</span></div></div>';
