@@ -49,7 +49,8 @@ tr.ni td{opacity:.55}
 .pill.W{background:rgba(93,211,158,.16);color:var(--win)}
 .pill.L{background:rgba(224,108,117,.16);color:var(--loss)}
 .pill.T{background:rgba(229,192,123,.18);color:var(--tie)}
-.pill.BYE,.pill.P{background:rgba(86,93,117,.25);color:var(--pend)}
+.pill.BYE{background:rgba(86,93,117,.25);color:var(--pend)}
+.pill.P{background:rgba(116,172,223,.14);color:var(--celeste)}
 td.tp{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
 td.rec{color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
 .btnfac{background:var(--panel);color:var(--celeste);border:1px solid var(--line);border-radius:9px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer}
@@ -184,7 +185,8 @@ function pintar(ev,par,rondasTotal,hasta){
       if(g&&(g.res==='W'||g.res==='T'||g.res==='L')){
         c+='<td><span class="pill '+g.res+'" title="Mesa '+(g.mesa??'')+' · vs '+(g.oponente||'')+(g.opArmy?' ('+g.opArmy+')':'')+'">'+g.res+' '+(g.yo??'')+'–'+(g.riv??'')+'</span></td>';
       }else if(g){
-        c+='<td><span class="pill '+g.res+'">·</span></td>';
+        const vs=g.opArmy||'';
+        c+='<td><span class="pill '+g.res+'" title="Mesa '+(g.mesa??'')+' · vs '+(g.oponente||'')+'">'+(vs?'vs '+vs:'&middot;')+'</span></td>';
       }else{
         c+='<td></td>';
       }
