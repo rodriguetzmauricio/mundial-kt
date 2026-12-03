@@ -612,7 +612,7 @@ function pintar(ev,par,rondasTotal,hasta,pais){
 function actualizarTicker(filas){
   const ts=document.querySelector('.tmov span');
   if(!ts) return;
-  const FLAVW=['tras una mala tirada de plasma del rival','con un final infartante','despachandolo con toda la clase','con el crit op cerrado en el turno 4','y sigue sumando para la celeste y blanca'];
+  const FLAVW=['tras una mala tirada de plasma del rival','tras un plasma sobrecalentado del rival','con un final infartante','despachandolo con toda la clase','con el crit op cerrado en el turno 4','y sigue sumando para la celeste y blanca'];
   const FLAVL=['la hinchada sigue confiando','con la cabeza puesta en la proxima ronda','el rival lo conto con un dadozaso que no se perdona','la caja todavia esta abierta'];
   const FLAVT=['reparto de puntos y suspiros','medio tanque para cada uno'];
   const pick=a=>a[Math.floor(Math.random()*a.length)];
