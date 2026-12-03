@@ -6,8 +6,60 @@
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-03T18:41:00+01:00",
+    "actualizado": "2026-12-03T19:20:18+01:00",
     "jugadores": [
+        {
+            "userId": "n16Jxo4sNI",
+            "nombre": "Sebastián del Castillo",
+            "grupo": "Group 16: South America",
+            "pais": "South America",
+            "equipo": "LUF Argentina",
+            "faction": "Wrecka Krew",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 144,
+                    "oponente": "Sam Mule",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Mandrakes",
+                    "army": "Wrecka Krew",
+                    "pts": 11,
+                    "oppPts": 14,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 141,
+                    "oponente": "Elliott Rushton",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Wrecka Krew",
+                    "pts": 18,
+                    "oppPts": 3,
+                    "resultado": "W"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 146,
+                    "oponente": "Clément Guihard",
+                    "opPais": "Western Europe",
+                    "opArmy": "Nemesis Claw",
+                    "army": "Wrecka Krew",
+                    "pts": 14,
+                    "oppPts": 7,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 2,
+                "T": 0,
+                "L": 1
+            },
+            "tp": 6,
+            "gamePts": 43,
+            "jugados": 3
+        },
         {
             "userId": "y5izywFiCd9N",
             "nombre": "Valentino Santoro",
@@ -165,58 +217,6 @@
             "jugados": 2
         },
         {
-            "userId": "n16Jxo4sNI",
-            "nombre": "Sebastián del Castillo",
-            "grupo": "Group 16: South America",
-            "pais": "South America",
-            "equipo": "LUF Argentina",
-            "faction": "Wrecka Krew",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 144,
-                    "oponente": "Sam Mule",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Mandrakes",
-                    "army": "Wrecka Krew",
-                    "pts": 11,
-                    "oppPts": 14,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 141,
-                    "oponente": "Elliott Rushton",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Wolf Scouts",
-                    "army": "Wrecka Krew",
-                    "pts": 18,
-                    "oppPts": 3,
-                    "resultado": "W"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 146,
-                    "oponente": "Clément Guihard",
-                    "opPais": "Western Europe",
-                    "opArmy": "Nemesis Claw",
-                    "army": "Wrecka Krew",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 1,
-                "T": 0,
-                "L": 1
-            },
-            "tp": 3,
-            "gamePts": 29,
-            "jugados": 2
-        },
-        {
             "userId": "GT09t4Hd77",
             "nombre": "Juampi Rodriguez",
             "grupo": "Group 01: South America",
@@ -254,19 +254,71 @@
                     "opPais": "United Kingdom",
                     "opArmy": "Angels of Death",
                     "army": "Exaction Squad",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
+                    "pts": 11,
+                    "oppPts": 16,
+                    "resultado": "L"
                 }
             },
             "record": {
                 "W": 1,
                 "T": 0,
-                "L": 1
+                "L": 2
             },
             "tp": 3,
-            "gamePts": 27,
-            "jugados": 2
+            "gamePts": 38,
+            "jugados": 3
+        },
+        {
+            "userId": "0sF3kzWcxr",
+            "nombre": "Alejandro Sparano",
+            "grupo": "Group 14: South America",
+            "pais": "South America",
+            "equipo": "EL ALTILLO",
+            "faction": "Imperial Navy Breachers",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 121,
+                    "oponente": "Alexander Salazar",
+                    "opPais": "Northern America",
+                    "opArmy": "Farstalker Kinband",
+                    "army": "Imperial Navy Breachers",
+                    "pts": 6,
+                    "oppPts": 19,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 124,
+                    "oponente": "Rhys Salmon",
+                    "opPais": "Australia and New Zealand",
+                    "opArmy": "Sanctifiers",
+                    "army": "Imperial Navy Breachers",
+                    "pts": 14,
+                    "oppPts": 14,
+                    "resultado": "T"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 130,
+                    "oponente": "Pedro \"Laposso\" Raposo",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Deathwatch",
+                    "army": "Imperial Navy Breachers",
+                    "pts": 12,
+                    "oppPts": 13,
+                    "resultado": "L"
+                }
+            },
+            "record": {
+                "W": 0,
+                "T": 1,
+                "L": 2
+            },
+            "tp": 1,
+            "gamePts": 32,
+            "jugados": 3
         },
         {
             "userId": "0DURX1M10P",
@@ -318,58 +370,6 @@
             },
             "tp": 1,
             "gamePts": 27,
-            "jugados": 2
-        },
-        {
-            "userId": "0sF3kzWcxr",
-            "nombre": "Alejandro Sparano",
-            "grupo": "Group 14: South America",
-            "pais": "South America",
-            "equipo": "EL ALTILLO",
-            "faction": "Imperial Navy Breachers",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 121,
-                    "oponente": "Alexander Salazar",
-                    "opPais": "Northern America",
-                    "opArmy": "Farstalker Kinband",
-                    "army": "Imperial Navy Breachers",
-                    "pts": 6,
-                    "oppPts": 19,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 124,
-                    "oponente": "Rhys Salmon",
-                    "opPais": "Australia and New Zealand",
-                    "opArmy": "Sanctifiers",
-                    "army": "Imperial Navy Breachers",
-                    "pts": 14,
-                    "oppPts": 14,
-                    "resultado": "T"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 130,
-                    "oponente": "Pedro \"Laposso\" Raposo",
-                    "opPais": "Southern Europe",
-                    "opArmy": "Deathwatch",
-                    "army": "Imperial Navy Breachers",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 0,
-                "T": 1,
-                "L": 1
-            },
-            "tp": 1,
-            "gamePts": 20,
             "jugados": 2
         },
         {

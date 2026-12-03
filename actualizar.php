@@ -77,6 +77,7 @@ const NOTICIAS = [
     'MERCADO DE PASES: El Pibe Tapia demando un jugador a cambio de "dos milongas y una cerveza" — la comision evaluara la oferta 📈',
     'ESCAPARATE: fans de Oktoberol convirtieron la tribuna en una sucursal mas — pedido de fernet por delivery aceptado por la seguridad 🍹',
     'POLÉMICA: un hincha declaro que "el empate tambien se baila" y la fisica aun no logra explicarlo 🕺',
+    'AVISTAMIENTO EXCLUSIVO: a Juampi Rodriguez se lo vio con 2 marroquies en las afueras del estadio — la comision antitrampas ya abrio el sumario y encuentra "cosas" 🐫🚨',
 ];
 
 /** Imagenes grupales para la pagina de figus. */
