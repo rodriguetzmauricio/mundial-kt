@@ -47,7 +47,7 @@ footer a{color:var(--celeste);text-decoration:none}
 </div>
 <script>
 const JUGADORES=[{"id":"bVP84uMQfxSd","nombre":"Marcos Bandeo","equipo":"BKT - Buenos Kill Teams","army":"Sanctifiers"},{"id":"6FehxTo90hX7","nombre":"Luciano Ruben","equipo":"Kill Team Cordoba","army":"Spectre Squad"},{"id":"2JCVUeUjgPRi","nombre":"Juampi Rodriguez","equipo":"LUF Argentina","army":"Exaction Squad"},{"id":"daVVFNcBdsLm","nombre":"Diego Linares Font","equipo":"LudusGS Team","army":"Fellgor Ravagers"},{"id":"hiWnFu0uwL4l","nombre":"Alejandro Sparano","equipo":"EL ALTILLO","army":"Imperial Navy Breachers"},{"id":"yJoSBHPKZ3vX","nombre":"Valentino Santoro","equipo":"BKT - Buenos Kill Teams","army":"Wolf Scouts"},{"id":"InJ6syZU7ILt","nombre":"Sebastián del Castillo","equipo":"LUF Argentina","army":"Wrecka Krew"},{"id":"1pKmB9fX6xja","nombre":"Lucas Hrubisiuk","equipo":"Errantes del Oeste","army":"Chaos Cult"},{"id":"5cZj1W04tc9K","nombre":"Agustin Begorre","equipo":"Oktoberol","army":"Tempestus Aquilons"},{"id":"3xZloHNXZPmG","nombre":"Franco Emiliozzi Regueira","equipo":"Oktoberol","army":"Deathwatch"}];
-const FIGUS={"Juampi Rodriguez":"figus\/juampi-rodriguez.jpeg","Sebastián del Castillo":"figus\/sebastian-del-castillo.jpeg","Luciano Ruben":"figus\/luciano-ruben.jpeg","Lucas Hrubisiuk":"figus\/lucas-hrubisiuk.jpeg","Diego Linares Font":"figus\/diego-linares-font.jpeg","Alejandro Sparano":"figus\/alejandro-sparano.jpeg","Agustin Begorre":"figus\/agustin-begorre.jpeg"};
+const FIGUS={"Juampi Rodriguez":"figus\/juampi-rodriguez.jpeg","Sebastián del Castillo":"figus\/sebastian-del-castillo.jpeg","Luciano Ruben":"figus\/luciano-ruben.jpeg","Lucas Hrubisiuk":"figus\/lucas-hrubisiuk.jpeg","Diego Linares Font":"figus\/diego-linares-font.jpeg","Alejandro Sparano":"figus\/alejandro-sparano.jpeg","Agustin Begorre":"figus\/agustin-begorre.jpeg","Valentino Santoro":"figus\/valentino-santoro.jpeg","Marcos Bandeo":"figus\/marcos-bandeo.jpeg","Franco Emiliozzi Regueira":"figus\/franco-emiliozzi-regueira.jpeg"};
 const GRUPALES=["figus\/grupal-1.jpeg","figus\/grupal-2.jpeg","figus\/grupal-percepcion.jpeg"];
 const EVENTO='OCYmsVJfUvMj';
 
@@ -108,6 +108,15 @@ async function cargar(){
         '</div></div>';
       grid.appendChild(card);
     }
+    const man=document.createElement('div');
+    man.className='figu';
+    man.style.borderTopColor='var(--sol)';
+    man.innerHTML='<div class="head"><span>&#128081;</span><b>MANAGER</b></div>'+
+      '<img src="figus/manager-tapia.jpeg" alt="Manager">'+
+      '<div class="info"><div class="nombre">El Pibe Tapia</div>'+
+      '<div class="sub">DT Carlos Irala · Selecci&oacute;n Argentina</div></div>';
+    grid.appendChild(man);
+
     const gal=document.getElementById('galeria');
     for(const g of GRUPALES){
       const img=document.createElement('img');

@@ -50,7 +50,14 @@ const FIGUS = [
     'Diego Linares Font'        => 'figus/diego-linares-font.jpeg',
     'Alejandro Sparano'         => 'figus/alejandro-sparano.jpeg',
     'Agustin Begorre'           => 'figus/agustin-begorre.jpeg',
+    'Valentino Santoro'         => 'figus/valentino-santoro.jpeg',
+    'Marcos Bandeo'             => 'figus/marcos-bandeo.jpeg',
+    'Franco Emiliozzi Regueira' => 'figus/franco-emiliozzi-regueira.jpeg',
 ];
+
+/** Figu del manager (se muestra como tarjeta especial). */
+const FIGU_MANAGER = 'figus/manager-tapia.jpeg';
+const MANAGER_NOMBRE = 'El Pibe Tapia';
 
 /** Imagenes grupales para la pagina de figus. */
 const FIGUS_GRUPALES = [
@@ -560,6 +567,8 @@ function generarFigusHtml(): string
     $jugadores = json_encode(SEGUIDOS_HTML('lista'), JSON_UNESCAPED_UNICODE);
     $figus = json_encode(FIGUS, JSON_UNESCAPED_UNICODE);
     $grupales = json_encode(FIGUS_GRUPALES, JSON_UNESCAPED_UNICODE);
+    $manager = htmlspecialchars(MANAGER_NOMBRE, ENT_QUOTES);
+    $figuManager = FIGU_MANAGER;
     return <<<HTML
 <!doctype html>
 <html lang="es">
@@ -671,6 +680,15 @@ async function cargar(){
         '</div></div>';
       grid.appendChild(card);
     }
+    const man=document.createElement('div');
+    man.className='figu';
+    man.style.borderTopColor='var(--sol)';
+    man.innerHTML='<div class="head"><span>&#128081;</span><b>MANAGER</b></div>'+
+      '<img src="$figuManager" alt="Manager">'+
+      '<div class="info"><div class="nombre">$manager</div>'+
+      '<div class="sub">DT Carlos Irala · Selecci&oacute;n Argentina</div></div>';
+    grid.appendChild(man);
+
     const gal=document.getElementById('galeria');
     for(const g of GRUPALES){
       const img=document.createElement('img');
