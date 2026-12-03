@@ -298,11 +298,10 @@ function generarHtml(bool $sudamerica = false): string
     $vota = $sudamerica ? 'false' : 'true';
     $pelados = PELEADOS;
     if (NOTICIAS) {
-        $txt = implode(' &nbsp;&bull;&nbsp; ', array_map('htmlspecialchars', NOTICIAS));
-        $dur = max(40, intdiv(mb_strlen(strip_tags($txt)), 16));
-        $tickerHtml = '<div class="ticker"><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span><div class="tmov"><span style="animation-duration:' . $dur . 's" data-base="'
-            . $txt
-            . '"></span></div></div>';
+        $notasJson = json_encode(array_values(NOTICIAS), JSON_UNESCAPED_UNICODE);
+        $tickerHtml = '<div class="ticker" data-notas=\'' . $notasJson . '\'><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span>'
+            . '<span class="tnota" id="tnota"></span>'
+            . '<span class="tnav"><b class="tbtn" onclick="nextNota(-1)">&#9664;</b><b class="tcont" id="tcont"></b><b class="tbtn" onclick="nextNota(1)">&#9654;</b></span></div>';
     } else {
         $tickerHtml = '';
     }
@@ -347,10 +346,11 @@ details.horario tbody tr.ahora td b{color:var(--celeste)}
 .resumen{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .ticker{display:flex;align-items:stretch;background:#7a1d1d;border:1px solid #a33;border-radius:9px;overflow:hidden;margin:-4px 0 14px}
 .ticker .tlbl{background:#4d0f0f;color:#ffd9d9;padding:7px 12px;font-weight:800;font-size:11px;white-space:nowrap;letter-spacing:.06em;display:flex;align-items:center}
-.ticker .tmov{flex:1;overflow:hidden;display:flex;align-items:center}
-.ticker .tmov span{display:inline-block;white-space:nowrap;padding-left:100%;animation:tick 40s linear infinite;animation-duration:40s;color:#fff;font-size:12.5px;font-weight:600}
-.ticker:hover .tmov span{animation-play-state:paused}
-@keyframes tick{to{transform:translateX(-100%)}}
+.ticker .tnota{flex:1;display:flex;align-items:center;padding:7px 12px;color:#fff;font-size:12.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ticker .tnav{display:flex;align-items:center;gap:4px;padding:0 10px;background:#4d0f0f}
+.ticker .tbtn{cursor:pointer;color:#fff;font-size:12px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.12);user-select:none}
+.ticker .tbtn:hover{background:rgba(255,255,255,.28)}
+.ticker .tcont{color:#ffd9d9;font-size:10.5px;font-weight:700;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
 .chip{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--celeste);border-radius:9px;padding:8px 16px;text-align:center;min-width:86px}
 .chip b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 .chip span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
@@ -610,9 +610,26 @@ function pintar(ev,par,rondasTotal,hasta,pais){
 }
 
 // Notas automaticas: resultados de la ultima ronda terminada van primero
+const NOTER=[];
+let idxNota=0, timerNota=null;
+
+function mostrarNota(i){
+  if(!NOTER.length) return;
+  idxNota=(i+NOTER.length)%NOTER.length;
+  const el=document.getElementById('tnota');
+  if(!el) return;
+  el.textContent=NOTER[idxNota];
+  el.title=NOTER[idxNota];
+  const c=document.getElementById('tcont');
+  if(c) c.textContent=(idxNota+1)+'/'+NOTER.length;
+  clearTimeout(timerNota);
+  timerNota=setTimeout(()=>mostrarNota(idxNota+1),9000);
+}
+function nextNota(d){ mostrarNota(idxNota+d); }
+
 function actualizarTicker(filas){
-  const ts=document.querySelector('.tmov span');
-  if(!ts) return;
+  const bar=document.querySelector('.ticker');
+  if(!bar) return;
   const FLAVW=['tras una mala tirada de plasma del rival','tras un plasma sobrecalentado del rival','tras la mala tirada del rival en el decisivo','con un final infartante','despachandolo con toda la clase','con el crit op cerrado en el turno 4','y sigue sumando para la celeste y blanca','y sigue sumando para la celeste y blanca','y sigue sumando para la celeste y blanca'];
   const FLAVL=['la hinchada sigue confiando','con la cabeza puesta en la proxima ronda','el rival lo conto con un dadozaso que no se perdona','la caja todavia esta abierta'];
   const FLAVT=['reparto de puntos y suspiros','medio tanque para cada uno'];
@@ -637,10 +654,14 @@ function actualizarTicker(filas){
       else auto.push('💔 CAÍDA: '+j.nombre+' perdió la ronda '+rondaMax+' '+marcador+' '+pick(FLAVL));
     }
   }
-  const base=ts.getAttribute('data-base')||'';
-  const nuevo=auto.join(' • ')+(auto&&base?' • ':'')+base;
-  ts.textContent=nuevo;
-  ts.style.animationDuration=Math.max(40,Math.floor(nuevo.length/16))+'s';
+  let base=[];
+  try{ base=JSON.parse(bar.getAttribute('data-notas')||'[]'); }catch(e){}
+  const nuevas=[...auto,...base];
+  const cambia=JSON.stringify(nuevas)!==JSON.stringify(NOTER);
+  NOTER.length=0;
+  NOTER.push(...nuevas);
+  if(cambia||idxNota>=NOTER.length){ mostrarNota(0); }
+  else { const p=idxNota; mostrarNota(p); }
 }
 
 // ---------- Votacion de la hinchada (G/E/P, anonima y acumulada) ----------
