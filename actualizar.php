@@ -39,7 +39,7 @@ const JUGADORES_SEGUIDOS = [
 const GRUPO_FALLBACK = 'South America';
 
 /** Nombre que aparece bajo la foto del DT (dt.jpg). */
-const DT_NOMBRE = 'DT';
+const DT_NOMBRE = 'DT Carlos Irala';
 
 /** Cada cuantos segundos expiran los datos cacheados en datos.json (por si se abre via web). */
 const CACHE_SEGUNDOS = 120;
