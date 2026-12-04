@@ -332,6 +332,19 @@ function actualizarTicker(filas){
   }));
   const auto=[];
   if(rondaMax){
+    const rs=[];
+    filas.forEach(j=>{
+      const g=j.rondas[rondaMax];
+      if(g&&(g.res==='W'||g.res==='T'||g.res==='L')) rs.push({j,g});
+    });
+    rs.sort((a,b)=>((b.g.res==='W')-(a.g.res==='W'))||((b.g.yo||0)-(a.g.yo||0)));
+    for(const {j,g} of rs){
+      const marcador=(g.yo??'')+'-'+(g.riv??'');
+      if(g.res==='W') auto.push('🚨 BOMBAZO: '+j.nombre+' GANÓ la ronda '+rondaMax+' '+marcador+' '+pick(FLAVW));
+      else if(g.res==='T') auto.push('⚖️ REPARTO: '+j.nombre+' empató la ronda '+rondaMax+' '+marcador+' '+pick(FLAVT));
+      else auto.push('💔 CAÍDA: '+j.nombre+' perdió la ronda '+rondaMax+' '+marcador+' '+pick(FLAVL));
+    }
+  }
   let base=[];
   try{ base=JSON.parse(bar.getAttribute('data-notas')||'[]'); }catch(e){}
   const nuevas=[...auto,...base];
@@ -339,7 +352,7 @@ function actualizarTicker(filas){
   NOTER.length=0;
   NOTER.push(...nuevas);
   if(cambia||idxNota>=NOTER.length){ mostrarNota(0); }
-  else { const p=idxNota; mostrarNota(p); }
+  else { mostrarNota(idxNota); }
 }
 
 // ---------- Votacion de la hinchada (G/E/P, anonima y acumulada) ----------
