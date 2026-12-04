@@ -111,6 +111,7 @@ td.vota{min-width:118px}
 <div style="margin:22px 0 10px;display:flex;gap:10px;flex-wrap:wrap">
 <button id="btnfac" class="btnfac" onclick="var f=document.getElementById('facsec');f.style.display=f.style.display==='none'?'':'none';this.textContent=f.style.display==='none'?'&#9876; Facciones del mundial':'&#128070; Ocultar facciones'">&#9876; Facciones del mundial</button>
 <button class="btnfac" onclick="var f=document.getElementById('ranksec');f.style.display=f.style.display==='none'?'':'none';this.textContent=f.style.display==='none'?'&#127758; Ranking de zonas':'&#128070; Ocultar ranking'">&#127758; Ranking de zonas</button>
+<button class="btnfac" onclick="var f=document.getElementById('tiersec');f.style.display=f.style.display==='none'?'':'none';this.textContent=f.style.display==='none'?'&#129351; Tiers jornada 1':'&#128070; Ocultar tiers'">&#129351; Tiers jornada 1</button>
 <a class="btnfac" href="figus.html" style="display:inline-block;text-decoration:none">&#129513; Figus de la Selecci&oacute;n</a>
 </div>
 <div id="facsec" style="display:none">
@@ -124,6 +125,13 @@ td.vota{min-width:118px}
 <table>
 <thead id="rankth"></thead>
 <tbody id="ranktb"></tbody>
+</table>
+</div>
+<div id="tiersec" style="display:none">
+<div id="tiernota" style="color:var(--mut);font-size:11.5px;margin-bottom:8px"></div>
+<table>
+<thead><tr><th style="width:46px">Tier</th><th class="left">Facciones (W-E-P · win%)</th></tr></thead>
+<tbody id="tiertb"></tbody>
 </table>
 </div>
 <footer>Datos en vivo: Best Coast Pairings (bcp.gg) &middot; se actualiza solo cada minuto</footer>
@@ -355,6 +363,40 @@ function pintar(ev,par,rondasTotal,hasta,pais){
   } else {
     rn.innerHTML='Suma de TP de todos los jugadores de cada zona sobre partidas terminadas. Ordenado por TP promedio por jugador.';
   }
+
+  // Tiers de facciones: jornada 1 (rondas 1-3)
+  const SELARM={};
+  JUGADORES.forEach(j=>{SELARM[j.army]=1});
+  const tfac={};
+  for(const pr of par){
+    if(!pr.isDone||(pr.round||0)>3) continue;
+    const m=pr.metaData||{};
+    [[1,2],[2,1]].forEach(([a,b])=>{
+      const pl=pr['player'+a];
+      const arm=pl&&((pl.army&&pl.army.name)||pl.armyName);
+      if(!arm) return;
+      const r=m['p'+a+'-gameResult'];
+      if(r===undefined||r===null) return;
+      tfac[arm]=tfac[arm]||{army:arm,W:0,T:0,L:0};
+      if(r===2)tfac[arm].W++;else if(r===1)tfac[arm].T++;else tfac[arm].L++;
+    });
+  }
+  const tarr=Object.values(tfac).map(f=>{
+    const n=f.W+f.T+f.L;
+    return {...f,n,wr:(f.W+0.5*f.T)/n};
+  }).sort((a,b)=>b.wr-a.wr||b.W-a.W);
+  const TIERS=[['S',.75],['A',.625],['B',.5],['C',.375],['D',.25],['E',-1]];
+  const tcol={S:'var(--win)',A:'var(--celeste)',B:'var(--tie)',C:'#d19a66',D:'var(--loss)',E:'var(--mut)'};
+  let th2='';
+  for(const [nom,umbral] of TIERS){
+    const lst=tarr.filter(f=>f.wr>=umbral);
+    if(!lst.length) continue;
+    th2+='<tr><td><span style="font-weight:800;color:'+tcol[nom]+'">'+nom+'</span></td><td class="left">'+
+      lst.map(f=>'<span style="display:inline-block;margin:2px 8px 2px 0">'+(SELARM[f.army]?'&#11088; ':'')+'<b>'+f.army+'</b> ('+f.W+'-'+f.T+'-'+f.L+' · '+Math.round(100*f.wr)+'%)</span>').join('')+'</td></tr>';
+    for(let k=0;k<lst.length;k++) tarr.shift();
+  }
+  document.getElementById('tiertb').innerHTML=th2;
+  document.getElementById('tiernota').innerHTML='Jornada 1 (rondas 1 a 3, '+tarr.length+' facciones). Win% con empates valiendo medio punto. &#11088; = facci&oacute;n usada por la selecci&oacute;n argentina.';
 }
 
 // Notas automaticas: resultados de la ultima ronda terminada van primero
