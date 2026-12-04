@@ -6,7 +6,7 @@
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-04T12:02:20+01:00",
+    "actualizado": "2026-12-04T12:21:46+01:00",
     "jugadores": [
         {
             "userId": "562HVCX5QQ",
@@ -57,19 +57,19 @@
                     "opPais": "Eastern Asia",
                     "opArmy": "Mandrakes",
                     "army": "Deathwatch",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
+                    "pts": 7,
+                    "oppPts": 9,
+                    "resultado": "L"
                 }
             },
             "record": {
                 "W": 3,
                 "T": 0,
-                "L": 0
+                "L": 1
             },
             "tp": 9,
-            "gamePts": 43,
-            "jugados": 3
+            "gamePts": 50,
+            "jugados": 4
         },
         {
             "userId": "LahTVdZxlJ24",
@@ -387,6 +387,69 @@
             "jugados": 4
         },
         {
+            "userId": "141MGK84FK",
+            "nombre": "Luciano Ruben",
+            "grupo": "Group 12: South America",
+            "pais": "South America",
+            "equipo": "Kill Team Cordoba",
+            "faction": "Spectre Squad",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 109,
+                    "oponente": "Ben Schaefer",
+                    "opPais": "Northern America",
+                    "opArmy": "Fellgor Ravagers",
+                    "army": "Spectre Squad",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 105,
+                    "oponente": "James Loomis",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Goremongers",
+                    "army": "Spectre Squad",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 106,
+                    "oponente": "Juan Ortega",
+                    "opPais": "Central America",
+                    "opArmy": "Murderwing",
+                    "army": "Spectre Squad",
+                    "pts": 11,
+                    "oppPts": 11,
+                    "resultado": "T"
+                },
+                "4": {
+                    "ronda": 4,
+                    "mesa": 107,
+                    "oponente": "Ola Widell",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Battleclade",
+                    "army": "Spectre Squad",
+                    "pts": 13,
+                    "oppPts": 7,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 1,
+                "T": 1,
+                "L": 2
+            },
+            "tp": 4,
+            "gamePts": 48,
+            "jugados": 4
+        },
+        {
             "userId": "0sF3kzWcxr",
             "nombre": "Alejandro Sparano",
             "grupo": "Group 14: South America",
@@ -511,69 +574,6 @@
             "tp": 3,
             "gamePts": 52,
             "jugados": 4
-        },
-        {
-            "userId": "141MGK84FK",
-            "nombre": "Luciano Ruben",
-            "grupo": "Group 12: South America",
-            "pais": "South America",
-            "equipo": "Kill Team Cordoba",
-            "faction": "Spectre Squad",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 109,
-                    "oponente": "Ben Schaefer",
-                    "opPais": "Northern America",
-                    "opArmy": "Fellgor Ravagers",
-                    "army": "Spectre Squad",
-                    "pts": 12,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 105,
-                    "oponente": "James Loomis",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Goremongers",
-                    "army": "Spectre Squad",
-                    "pts": 12,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 106,
-                    "oponente": "Juan Ortega",
-                    "opPais": "Central America",
-                    "opArmy": "Murderwing",
-                    "army": "Spectre Squad",
-                    "pts": 11,
-                    "oppPts": 11,
-                    "resultado": "T"
-                },
-                "4": {
-                    "ronda": 4,
-                    "mesa": 107,
-                    "oponente": "Ola Widell",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Battleclade",
-                    "army": "Spectre Squad",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 0,
-                "T": 1,
-                "L": 2
-            },
-            "tp": 1,
-            "gamePts": 35,
-            "jugados": 3
         },
         {
             "userId": "XM46YMDLP0",
