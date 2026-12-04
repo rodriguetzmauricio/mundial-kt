@@ -905,8 +905,12 @@ h1 .sol{color:var(--sol)}
 .chip b{font-weight:700}
 .chip .pct{color:var(--mut);font-size:11px}
 .chip.sel{border-color:var(--celeste)}
-.chip.sel::after{content:' &#11088;'}
+.chip.sel::after{content:' \2B50'}
 footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.acciones{text-align:center;margin-top:12px}
+.btnimg{background:var(--celeste);color:#0f1117;border:none;border-radius:9px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer}
+.btnimg:hover{filter:brightness(1.1)}
+#dlmsg{color:var(--mut);font-size:11.5px;margin-top:6px;display:none}
 </style>
 </head>
 <body>
@@ -916,7 +920,12 @@ footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(
 <div class="sub" id="sub">Cargando&hellip;</div>
 <div id="tiers"></div>
 <footer>Best Coast Pairings (bcp.gg) &middot; rondas 1-3 &middot; empates = &#189; victoria &middot; &#11088; facci&oacute;n de la selecci&oacute;n argentina &#127463;&#127474;</footer>
+<div class="acciones">
+<button class="btnimg" id="btnimg">&#11015; Descargar imagen PNG</button>
+<div id="dlmsg"></div>
 </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const JUGADORES=$jugadores;
 const EVENTO='OCYmsVJfUvMj';
@@ -975,6 +984,26 @@ async function cargar(){
 }
 cargar();
 setInterval(cargar,60000);
+
+document.getElementById('btnimg').addEventListener('click',async function(){
+  const btn=this,msg=document.getElementById('dlmsg');
+  btn.disabled=true; btn.textContent='Generando imagen...'; msg.style.display='block'; msg.textContent='un momento...';
+  try{
+    const canvas=await html2canvas(document.querySelector('.poster'),{scale:2,backgroundColor:'#08090d',useCORS:true});
+    canvas.toBlob(function(blob){
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='kt-worlds-meta-jornada1.png';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      msg.textContent='listo, revisa tus descargas';
+      btn.disabled=false; btn.textContent='\u2B07 Descargar imagen PNG';
+    },'image/png');
+  }catch(e){
+    msg.textContent='error: '+e.message;
+    btn.disabled=false; btn.textContent='\u2B07 Descargar imagen PNG';
+  }
+});
 </script>
 </body>
 </html>
