@@ -2,11 +2,11 @@
     "evento": {
         "id": "OCYmsVJfUvMj",
         "nombre": "Kill Team - 2026 World Championships of Warhammer",
-        "rondaActual": 4,
+        "rondaActual": 5,
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-04T12:34:32+01:00",
+    "actualizado": "2026-12-04T13:57:22+01:00",
     "jugadores": [
         {
             "userId": "562HVCX5QQ",
@@ -60,6 +60,17 @@
                     "pts": 7,
                     "oppPts": 9,
                     "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 50,
+                    "oponente": "Konrad “Fasol” Sotniczuk",
+                    "opPais": "Eastern Europe",
+                    "opArmy": "Murderwing",
+                    "army": "Deathwatch",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -123,6 +134,17 @@
                     "pts": 14,
                     "oppPts": 17,
                     "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 120,
+                    "oponente": "Kieran Leeks",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Wrecka Krew",
+                    "army": "Fellgor Ravagers",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -186,6 +208,17 @@
                     "pts": 17,
                     "oppPts": 6,
                     "resultado": "W"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 3,
+                    "oponente": "Miguel Angel Castañera",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Deathwatch",
+                    "army": "Exaction Squad",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -249,6 +282,17 @@
                     "pts": 4,
                     "oppPts": 19,
                     "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 146,
+                    "oponente": "ryan hagedorn",
+                    "opPais": "Northern America",
+                    "opArmy": "Inquisitorial Agents",
+                    "army": "Wrecka Krew",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -312,6 +356,17 @@
                     "pts": 8,
                     "oppPts": 15,
                     "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 96,
+                    "oponente": "Michał Żywczyk",
+                    "opPais": "Eastern Europe",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Wolf Scouts",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -375,6 +430,17 @@
                     "pts": 8,
                     "oppPts": 15,
                     "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 86,
+                    "oponente": "Kyle Hoffhines",
+                    "opPais": "Northern America",
+                    "opArmy": "XV26 Stealth Battlesuits",
+                    "army": "Chaos Cult",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -438,6 +504,17 @@
                     "pts": 13,
                     "oppPts": 7,
                     "resultado": "W"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 105,
+                    "oponente": "Chase Starnes",
+                    "opPais": "Northern America",
+                    "opArmy": "Exodite Dragon Masters",
+                    "army": "Spectre Squad",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -501,6 +578,17 @@
                     "pts": 11,
                     "oppPts": 6,
                     "resultado": "W"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 127,
+                    "oponente": "Simone Bottecchia",
+                    "opPais": "Northern America",
+                    "opArmy": "Exodite Dragon Masters",
+                    "army": "Imperial Navy Breachers",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -564,6 +652,17 @@
                     "pts": 14,
                     "oppPts": 16,
                     "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 92,
+                    "oponente": "Dirk Steinfort",
+                    "opPais": "Northern America",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Tempestus Aquilons",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {
@@ -627,6 +726,17 @@
                     "pts": 2,
                     "oppPts": 21,
                     "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 80,
+                    "oponente": "Łukasz Wojtalewicz",
+                    "opPais": "Eastern Europe",
+                    "opArmy": "Hierotek Circle",
+                    "army": "Sanctifiers",
+                    "pts": null,
+                    "oppPts": null,
+                    "resultado": "PENDING"
                 }
             },
             "record": {

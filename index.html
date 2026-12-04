@@ -110,6 +110,7 @@ td.vota{min-width:118px}
 </table>
 <div style="margin:22px 0 10px;display:flex;gap:10px;flex-wrap:wrap">
 <button id="btnfac" class="btnfac" onclick="var f=document.getElementById('facsec');f.style.display=f.style.display==='none'?'':'none';this.textContent=f.style.display==='none'?'&#9876; Facciones del mundial':'&#128070; Ocultar facciones'">&#9876; Facciones del mundial</button>
+<button class="btnfac" onclick="var f=document.getElementById('ranksec');f.style.display=f.style.display==='none'?'':'none';this.textContent=f.style.display==='none'?'&#127758; Ranking de zonas':'&#128070; Ocultar ranking'">&#127758; Ranking de zonas</button>
 <a class="btnfac" href="figus.html" style="display:inline-block;text-decoration:none">&#129513; Figus de la Selecci&oacute;n</a>
 </div>
 <div id="facsec" style="display:none">
@@ -118,11 +119,19 @@ td.vota{min-width:118px}
 <tbody id="factb"></tbody>
 </table>
 </div>
+<div id="ranksec" style="display:none">
+<div id="ranknota" style="color:var(--mut);font-size:11.5px;margin-bottom:8px"></div>
+<table>
+<thead id="rankth"></thead>
+<tbody id="ranktb"></tbody>
+</table>
+</div>
 <footer>Datos en vivo: Best Coast Pairings (bcp.gg) &middot; se actualiza solo cada minuto</footer>
 </div>
 <script>
 const EVENTO='OCYmsVJfUvMj';
 const VOTA=true;
+const ESARG=true;
 const PELEADOS=29;
 const JUGADORES=[{"id":"bVP84uMQfxSd","nombre":"Marcos Bandeo","equipo":"BKT - Buenos Kill Teams","army":"Sanctifiers"},{"id":"6FehxTo90hX7","nombre":"Luciano Ruben","equipo":"Kill Team Cordoba","army":"Spectre Squad"},{"id":"2JCVUeUjgPRi","nombre":"Juampi Rodriguez","equipo":"LUF Argentina","army":"Exaction Squad"},{"id":"daVVFNcBdsLm","nombre":"Diego Linares Font","equipo":"LudusGS Team","army":"Fellgor Ravagers"},{"id":"hiWnFu0uwL4l","nombre":"Alejandro Sparano","equipo":"EL ALTILLO","army":"Imperial Navy Breachers"},{"id":"yJoSBHPKZ3vX","nombre":"Valentino Santoro","equipo":"BKT - Buenos Kill Teams","army":"Wolf Scouts"},{"id":"InJ6syZU7ILt","nombre":"Sebastián del Castillo","equipo":"LUF Argentina","army":"Wrecka Krew"},{"id":"1pKmB9fX6xja","nombre":"Lucas Hrubisiuk","equipo":"Errantes del Oeste","army":"Chaos Cult"},{"id":"5cZj1W04tc9K","nombre":"Agustin Begorre","equipo":"Oktoberol","army":"Tempestus Aquilons"},{"id":"3xZloHNXZPmG","nombre":"Franco Emiliozzi Regueira","equipo":"Oktoberol","army":"Deathwatch"}];
 
@@ -149,6 +158,7 @@ async function cargar(){
     }
     const ros=await api('/events/'+EVENTO+'/players');
 window.TOTALJUG=(ros.active||[]).length;
+    window.__ROSTER=ros.active||[];
     const pais={};
     for(const p of (ros.active||[])) pais[p.id]=p.groupName||'';
     pintar(ev,par,rondasTotal,hasta,pais);
@@ -298,6 +308,53 @@ function pintar(ev,par,rondasTotal,hasta,pais){
     fh+='<tr><td class="left" style="font-weight:600">'+f.army+'</td><td>'+f.pj+'</td><td style="color:var(--win)">'+f.W+'</td><td style="color:var(--tie)">'+f.T+'</td><td style="color:var(--loss)">'+f.L+'</td><td><b>'+f.wr+'%</b></td></tr>';
   }
   ftb.innerHTML=fh;
+
+  // Ranking de zonas/paises (TP acumulado de sus jugadores)
+  const ros2=window.__ROSTER||[];
+  const ARGSET={};
+  filas.forEach(j=>{ARGSET[j.id]=1});
+  const zon={},zon2={};
+  for(const p of ros2){
+    let z=p.groupName||'?';
+    if(ESARG&&ARGSET[p.id]) z='ARGENTINA';
+    zon[p.id]=z;
+    zon2[z]=zon2[z]||{zona:z,jugs:{},W:0,T:0,L:0,TP:0};
+    zon2[z].jugs[p.id]=1;
+  }
+  for(const pr of par){
+    if(!pr.isDone) continue;
+    const m=pr.metaData||{};
+    [[1,2],[2,1]].forEach(([a,b])=>{
+      const pid=pr['player'+a+'Id'];
+      const z=zon[pid];
+      if(!z) return;
+      const r=m['p'+a+'-gameResult'];
+      if(r===undefined||r===null) return;
+      const zz=zon2[z];
+      if(r===2){zz.W++;zz.TP+=3}
+      else if(r===1){zz.T++;zz.TP++}
+      else zz.L++;
+    });
+  }
+  const zl=Object.values(zon2).map(z=>{
+    z.n=Object.keys(z.jugs).length;
+    z.g=z.W+z.T+z.L;
+    z.prom=z.n?Math.round(10*(z.TP/z.n))/10:0;
+    return z;
+  }).filter(z=>z.g>0).sort((a,b)=>b.prom-a.prom||b.TP-a.TP);
+  const rtb=document.getElementById('ranktb');
+  let rh='';
+  zl.forEach((z,zi)=>{
+    const arg=z.zona==='ARGENTINA';
+    rh+='<tr'+(arg?' style="background:rgba(116,172,223,.15)"':'')+'><td>'+(zi+1)+'</td><td class="left" style="font-weight:'+(arg?800:600)+'">'+z.zona+(arg?' &#127765;':'')+'</td><td>'+z.n+'</td><td>'+z.W+'-'+z.T+'-'+z.L+'</td><td><b>'+z.TP+'</b></td><td>'+z.prom+'</td></tr>';
+  });
+  rtb.innerHTML='<tr><th>#</th><th class="left">Zona / Pa&iacute;s</th><th>Jug.</th><th>W-E-P</th><th>TP</th><th>TP prom.</th></tr>'+rh;
+  const rn=document.getElementById('ranknota');
+  if(ESARG){
+    rn.innerHTML='Suma de TP de todos los jugadores de cada zona sobre partidas terminadas. Los 10 de la selecci&oacute;n van contados como <b>ARGENTINA</b> (BCP los etiqueta "South America"). Ordenado por TP promedio por jugador.';
+  } else {
+    rn.innerHTML='Suma de TP de todos los jugadores de cada zona sobre partidas terminadas. Ordenado por TP promedio por jugador.';
+  }
 }
 
 // Notas automaticas: resultados de la ultima ronda terminada van primero
