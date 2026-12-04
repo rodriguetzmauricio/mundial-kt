@@ -905,7 +905,7 @@ h1 .sol{color:var(--sol)}
 .chip b{font-weight:700}
 .chip .pct{color:var(--mut);font-size:11px}
 .chip.sel{border-color:var(--celeste)}
-.chip.sel::after{content:' \2B50'}
+.chip.sel::after{content:' ⭐'}
 footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
 .acciones{text-align:center;margin-top:12px}
 .btnimg{background:var(--celeste);color:#0f1117;border:none;border-radius:9px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer}

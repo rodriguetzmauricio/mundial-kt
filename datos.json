@@ -6,7 +6,7 @@
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-04T14:11:00+01:00",
+    "actualizado": "2026-12-04T14:12:01+01:00",
     "jugadores": [
         {
             "userId": "562HVCX5QQ",
@@ -231,6 +231,80 @@
             "jugados": 4
         },
         {
+            "userId": "y5izywFiCd9N",
+            "nombre": "Valentino Santoro",
+            "grupo": "Group 11: South America",
+            "pais": "South America",
+            "equipo": "BKT - Buenos Kill Teams",
+            "faction": "Wolf Scouts",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 96,
+                    "oponente": "remi durand",
+                    "opPais": "Western Europe",
+                    "opArmy": "Murderwing",
+                    "army": "Wolf Scouts",
+                    "pts": 15,
+                    "oppPts": 14,
+                    "resultado": "W"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 102,
+                    "oponente": "Christian Scharling",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Celestian Insidiants",
+                    "army": "Wolf Scouts",
+                    "pts": 11,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 100,
+                    "oponente": "Jose Haro",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Wolf Scouts",
+                    "pts": 12,
+                    "oppPts": 9,
+                    "resultado": "W"
+                },
+                "4": {
+                    "ronda": 4,
+                    "mesa": 99,
+                    "oponente": "Federico Fasullo",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Canoptek Circle",
+                    "army": "Wolf Scouts",
+                    "pts": 8,
+                    "oppPts": 15,
+                    "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 96,
+                    "oponente": "Michał Żywczyk",
+                    "opPais": "Eastern Europe",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Wolf Scouts",
+                    "pts": 9,
+                    "oppPts": 19,
+                    "resultado": "L"
+                }
+            },
+            "record": {
+                "W": 2,
+                "T": 0,
+                "L": 3
+            },
+            "tp": 6,
+            "gamePts": 55,
+            "jugados": 5
+        },
+        {
             "userId": "n16Jxo4sNI",
             "nombre": "Sebastián del Castillo",
             "grupo": "Group 16: South America",
@@ -302,80 +376,6 @@
             },
             "tp": 6,
             "gamePts": 47,
-            "jugados": 4
-        },
-        {
-            "userId": "y5izywFiCd9N",
-            "nombre": "Valentino Santoro",
-            "grupo": "Group 11: South America",
-            "pais": "South America",
-            "equipo": "BKT - Buenos Kill Teams",
-            "faction": "Wolf Scouts",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 96,
-                    "oponente": "remi durand",
-                    "opPais": "Western Europe",
-                    "opArmy": "Murderwing",
-                    "army": "Wolf Scouts",
-                    "pts": 15,
-                    "oppPts": 14,
-                    "resultado": "W"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 102,
-                    "oponente": "Christian Scharling",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Celestian Insidiants",
-                    "army": "Wolf Scouts",
-                    "pts": 11,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 100,
-                    "oponente": "Jose Haro",
-                    "opPais": "Southern Europe",
-                    "opArmy": "Wolf Scouts",
-                    "army": "Wolf Scouts",
-                    "pts": 12,
-                    "oppPts": 9,
-                    "resultado": "W"
-                },
-                "4": {
-                    "ronda": 4,
-                    "mesa": 99,
-                    "oponente": "Federico Fasullo",
-                    "opPais": "Southern Europe",
-                    "opArmy": "Canoptek Circle",
-                    "army": "Wolf Scouts",
-                    "pts": 8,
-                    "oppPts": 15,
-                    "resultado": "L"
-                },
-                "5": {
-                    "ronda": 5,
-                    "mesa": 96,
-                    "oponente": "Michał Żywczyk",
-                    "opPais": "Eastern Europe",
-                    "opArmy": "Wolf Scouts",
-                    "army": "Wolf Scouts",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 2,
-                "T": 0,
-                "L": 2
-            },
-            "tp": 6,
-            "gamePts": 46,
             "jugados": 4
         },
         {
