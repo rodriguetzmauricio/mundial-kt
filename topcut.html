@@ -8,7 +8,7 @@
 :root{--bg:#0f1117;--panel:#161925;--line:#262a3c;--txt:#e8eaf2;--mut:#98a0b8;--win:#5dd39e;--loss:#e06c75;--tie:#e5c07b;--celeste:#74acdf;--sol:#f6b40e}
 *{box-sizing:border-box}
 body{margin:0;background:#08090d;color:var(--txt);font:15px/1.4 system-ui,'Segoe UI',Arial}
-.poster{width:760px;max-width:96vw;margin:16px auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
+.poster{width:780px;max-width:96vw;margin:16px auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
 .flag{display:flex;height:9px;border-radius:8px 8px 0 0;overflow:hidden;margin:-18px -18px 14px}
 .flag span{flex:1}
 .flag .f1,.flag .f3{background:var(--celeste)}
@@ -16,15 +16,15 @@ body{margin:0;background:#08090d;color:var(--txt);font:15px/1.4 system-ui,'Segoe
 h1{font-size:21px;margin:2px 0 0}
 h1 .sol{color:var(--sol)}
 .sub{color:var(--mut);font-size:12.5px;margin:2px 0 14px}
-.tier{display:flex;gap:10px;margin-bottom:9px;align-items:stretch}
-.tier .badge{width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;font-weight:900;border-radius:10px;flex-shrink:0}
-.tier .badge small{font-size:9.5px;font-weight:700;color:inherit;opacity:.75}
-.chips{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-content:center}
-.chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;white-space:nowrap}
-.chip b{font-weight:700}
-.chip .pct{color:var(--mut);font-size:11px}
-.chip.inv{border-color:var(--sol)}
-.chip.inv .pct{color:var(--sol)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td.g{font-weight:800;color:var(--celeste);text-align:center;width:34px}
+td.nom{font-weight:600}
+td .zn{display:block;font-size:10.5px;color:var(--mut);font-weight:400}
+td.num{text-align:center;font-variant-numeric:tabular-nums}
+td .tp{font-weight:800;color:var(--sol)}
+tr.inv td{background:rgba(246,180,14,.07)}
 footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
 .acciones{text-align:center;margin-top:12px}
 .btnimg{background:var(--celeste);color:#0f1117;border:none;border-radius:9px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer}
@@ -37,8 +37,11 @@ footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(
 <div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
 <h1><span class="sol">&#127942;</span> KT WORLDS 2026 &mdash; TOP CUT</h1>
 <div class="sub" id="sub">Cargando&hellip;</div>
-<div id="tiers"></div>
-<footer>Los 2 primeros de cada uno de los 16 grupos pasan al Championship Bracket (y clasifican al Mundial 2027). Calculado con pairings de Best Coast Pairings; en empates de TP el orden oficial puede variar por OW%.</footer>
+<table>
+<thead><tr><th>Gr</th><th>1&ordm; clasificado</th><th>2&ordm; clasificado</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<footer>Los 2 primeros de cada uno de los 16 grupos pasan al Championship Bracket (y clasifican al Mundial 2027). Calculado con pairings de Best Coast Pairings; en empates de TP el orden oficial puede variar por OW%. Sombreado = grupo con invicto.</footer>
 <div class="acciones">
 <button class="btnimg" id="btnimg">&#11015; Descargar imagen PNG</button>
 <div id="dlmsg"></div>
@@ -90,24 +93,16 @@ async function cargar(){
     }
     const grupos={};
     for(const k in info){ const st=info[k]; (grupos[st.g]=grupos[st.g]||[]).push({id:k,...st}) }
-    const cut=[];
-    for(const g in grupos){
+    let filas='';
+    const gids=Object.keys(grupos).map(Number).sort((a,b)=>a-b);
+    for(const g of gids){
       const tbl=grupos[g].sort((a,b)=>b.TP-a.TP||b.ow-a.ow||b.GP-a.GP);
-      cut.push(tbl[0],tbl[1]);
+      const c1=tbl[0],c2=tbl[1];
+      const celda=f=>'<td class="nom">'+f.nom+'<span class="zn">'+f.zn+'</span></td><td class="num">'+f.W+'-'+f.T+'-'+f.L+'</td><td class="num"><span class="tp">'+f.TP+'</span></td>';
+      filas+='<tr'+((c1.L===0||c2.L===0)?' class="inv"':'')+'><td class="g">'+g+'</td>'+celda(c1)+celda(c2)+'</tr>';
     }
-    cut.sort((a,b)=>b.TP-a.TP||b.ow-a.ow||b.GP-a.GP);
-    const TIERS=[['S',18],['A',16],['B',15],['C',12]];
-    let html='';
-    for(const [nomt,umbral] of TIERS){
-      const lst=cut.filter(f=>f.TP>=umbral);
-      if(!lst.length) continue;
-      html+='<div class="tier"><div class="badge" style="color:'+TCOL[nomt]+';background:'+TBG[nomt]+'">'+nomt+'<small>'+umbral+'+ TP</small></div><div class="chips">'+
-        lst.map(f=>'<span class="chip'+(f.L===0?' inv':'')+'" title="Grupo '+f.g+' · '+f.zn+'"><b>'+f.nom+'</b> <span class="pct">G'+f.g+' · '+f.W+'-'+f.T+'-'+f.L+' · '+f.TP+' TP</span></span>').join('')+
-        '</div></div>';
-      for(let k=0;k<lst.length;k++) cut.shift();
-    }
-    document.getElementById('tiers').innerHTML=html;
-    document.getElementById('sub').innerHTML='32 clasificados al Championship Bracket &middot; 6 rondas de grupos &middot; actualizado '+new Date().toLocaleTimeString('es-AR')+' <span style="color:var(--win)">●</span>';
+    document.getElementById('tb').innerHTML=filas;
+    document.getElementById('sub').innerHTML='32 clasificados al Championship Bracket &middot; 6 rondas de grupos &middot; actualizado '+new Date().toLocaleTimeString('es-AR')+' <span style="color:var(--win)">&#9679;</span>';
   }catch(e){
     document.getElementById('sub').textContent='Error: '+e.message;
   }
