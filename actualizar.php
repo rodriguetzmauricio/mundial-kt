@@ -423,6 +423,7 @@ $horariosHtml
 <button class="btnfac" onclick="var f=document.getElementById('ranksec');f.style.display=f.style.display==='none'?'':'none';this.textContent=f.style.display==='none'?'&#127758; Ranking de zonas':'&#128070; Ocultar ranking'">&#127758; Ranking de zonas</button>
 <button class="btnfac" onclick="var f=document.getElementById('tiersec');f.style.display=f.style.display==='none'?'':'none';this.textContent=f.style.display==='none'?'&#129351; Tiers jornada 1':'&#128070; Ocultar tiers'">&#129351; Tiers jornada 1</button>
 <a class="btnfac" href="figus.html" style="display:inline-block;text-decoration:none">&#129513; Figus de la Selecci&oacute;n</a>
+<a class="btnfac" href="tiers.html" style="display:inline-block;text-decoration:none">&#128248; Poster de tiers (para IG)</a>
 </div>
 <div id="facsec" style="display:none">
 <table>
@@ -872,6 +873,113 @@ function SEGUIDOS_HTML(string $modo = 'lista'): array
  * cada jugador + datos en vivo (record, TP). Las 3 imagenes grupales
  * abajo. Los jugadores sin figu muestran placeholder.
  */
+/**
+ * Poster vertical de tiers de facciones (jornada 1) para captura en redes.
+ */
+function generarTiersHtml(): string
+{
+    $jugadores = json_encode(SEGUIDOS_HTML('lista'), JSON_UNESCAPED_UNICODE);
+    return <<<HTML
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiers Jornada 1 &mdash; Mundial Kill Team 2026</title>
+<style>
+:root{--bg:#0f1117;--panel:#161925;--line:#262a3c;--txt:#e8eaf2;--mut:#98a0b8;--win:#5dd39e;--loss:#e06c75;--tie:#e5c07b;--celeste:#74acdf;--sol:#f6b40e}
+*{box-sizing:border-box}
+body{margin:0;background:#08090d;color:var(--txt);font:15px/1.4 system-ui,'Segoe UI',Arial}
+.poster{width:760px;max-width:96vw;margin:16px auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
+.flag{display:flex;height:9px;border-radius:8px 8px 0 0;overflow:hidden;margin:-18px -18px 14px}
+.flag span{flex:1}
+.flag .f1,.flag .f3{background:var(--celeste)}
+.flag .f2{background:#fff}
+h1{font-size:21px;margin:2px 0 0}
+h1 .sol{color:var(--sol)}
+.sub{color:var(--mut);font-size:12.5px;margin:2px 0 14px}
+.tier{display:flex;gap:10px;margin-bottom:9px;align-items:stretch}
+.tier .badge{width:52px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;border-radius:10px;flex-shrink:0}
+.chips{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-content:center}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;white-space:nowrap}
+.chip b{font-weight:700}
+.chip .pct{color:var(--mut);font-size:11px}
+.chip.sel{border-color:var(--celeste)}
+.chip.sel::after{content:' &#11088;'}
+footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+</style>
+</head>
+<body>
+<div class="poster">
+<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+<h1><span class="sol">&#127942;</span> KT WORLDS 2026 &mdash; META JORNADA 1</h1>
+<div class="sub" id="sub">Cargando&hellip;</div>
+<div id="tiers"></div>
+<footer>Best Coast Pairings (bcp.gg) &middot; rondas 1-3 &middot; empates = &#189; victoria &middot; &#11088; facci&oacute;n de la selecci&oacute;n argentina &#127463;&#127474;</footer>
+</div>
+<script>
+const JUGADORES=$jugadores;
+const EVENTO='OCYmsVJfUvMj';
+async function api(path,params){
+  const qs=new URLSearchParams(params);
+  const r=await fetch('https://newprod-api.bestcoastpairings.com/v1'+path+(String(qs)?'?'+qs:''),{headers:{'client-id':'web-app'}});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+const SELARM={};
+JUGADORES.forEach(j=>{SELARM[j.army]=1});
+const TCOL={S:'#5dd39e',A:'#74acdf',B:'#e5c07b',C:'#d19a66',D:'#e06c75',E:'#565d75'};
+const TBG={S:'rgba(93,211,158,.18)',A:'rgba(116,172,223,.18)',B:'rgba(229,192,123,.18)',C:'rgba(209,154,102,.18)',D:'rgba(224,108,117,.18)',E:'rgba(86,93,117,.25)'};
+
+async function cargar(){
+  try{
+    let par=[];
+    for(let rd=1;rd<=3;rd++){
+      const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500});
+      par=par.concat(res.data||[]);
+    }
+    const fac={};
+    for(const pr of par){
+      if(!pr.isDone) continue;
+      const m=pr.metaData||{};
+      [[1,2],[2,1]].forEach(([a,b])=>{
+        const pl=pr['player'+a];
+        const arm=pl&&((pl.army&&pl.army.name)||pl.armyName);
+        if(!arm) return;
+        const r=m['p'+a+'-gameResult'];
+        if(r===undefined||r===null) return;
+        fac[arm]=fac[arm]||{army:arm,W:0,T:0,L:0};
+        if(r===2)fac[arm].W++;else if(r===1)fac[arm].T++;else fac[arm].L++;
+      });
+    }
+    const arr=Object.values(fac).map(f=>{
+      const n=f.W+f.T+f.L;
+      return {...f,n,wr:(f.W+0.5*f.T)/n};
+    }).sort((a,b)=>b.wr-a.wr||b.W-a.W);
+    const TIERS=[['S',.75],['A',.625],['B',.5],['C',.375],['D',.25],['E',-1]];
+    let html='';
+    for(const [nomt,umbral] of TIERS){
+      const lst=arr.filter(f=>f.wr>=umbral);
+      if(!lst.length) continue;
+      html+='<div class="tier"><div class="badge" style="color:'+TCOL[nomt]+';background:'+TBG[nomt]+'">'+nomt+'</div><div class="chips">'+
+        lst.map(f=>'<span class="chip'+(SELARM[f.army]?' sel':'')+'"><b>'+f.army+'</b> <span class="pct">'+f.W+'-'+f.T+'-'+f.L+' · '+Math.round(100*f.wr)+'%</span></span>').join('')+
+        '</div></div>';
+      for(let k=0;k<lst.length;k++) arr.shift();
+    }
+    document.getElementById('tiers').innerHTML=html;
+    const partidas=par.filter(p=>p.isDone).length;
+    document.getElementById('sub').innerHTML='Rondas 1-3 &middot; '+partidas+' partidas &middot; '+Object.keys(fac).length+' facciones &middot; actualizado '+new Date().toLocaleTimeString('es-AR');
+  }catch(e){
+    document.getElementById('sub').textContent='Error: '+e.message;
+  }
+}
+cargar();
+setInterval(cargar,60000);
+</script>
+</body>
+</html>
+HTML;
+}
 function generarFigusHtml(): string
 {
     $jugadores = json_encode(SEGUIDOS_HTML('lista'), JSON_UNESCAPED_UNICODE);
@@ -1094,6 +1202,7 @@ if ($freshOk) {
 file_put_contents(__DIR__ . '/index.html', generarHtml(false));
 file_put_contents(__DIR__ . '/sudamerica.html', generarHtml(true));
 file_put_contents(__DIR__ . '/figus.html', generarFigusHtml());
+file_put_contents(__DIR__ . '/tiers.html', generarTiersHtml());
 
 if (PHP_SAPI !== 'cli') {
     header('Content-Type: application/json; charset=utf-8');
