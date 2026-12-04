@@ -25,6 +25,13 @@ td .zn{display:block;font-size:10.5px;color:var(--mut);font-weight:400}
 td.num{text-align:center;font-variant-numeric:tabular-nums}
 td .tp{font-weight:800;color:var(--sol)}
 tr.inv td{background:rgba(246,180,14,.07)}
+h2{font-size:16px;margin:18px 0 8px;color:var(--celeste)}
+.tier{display:flex;gap:10px;margin-bottom:8px;align-items:stretch}
+.tier .badge{width:48px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;border-radius:10px;flex-shrink:0}
+.chips{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-content:center}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;white-space:nowrap}
+.chip b{font-weight:700}
+.chip .pct{color:var(--mut);font-size:11px}
 footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
 .acciones{text-align:center;margin-top:12px}
 .btnimg{background:var(--celeste);color:#0f1117;border:none;border-radius:9px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer}
@@ -41,9 +48,21 @@ footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(
 <thead><tr><th>Gr</th><th>1&ordm; clasificado</th><th>2&ordm; clasificado</th></tr></thead>
 <tbody id="tb"></tbody>
 </table>
-<footer>Los 2 primeros de cada uno de los 16 grupos pasan al Championship Bracket (y clasifican al Mundial 2027). Calculado con pairings de Best Coast Pairings; en empates de TP el orden oficial puede variar por OW%. Sombreado = grupo con invicto.</footer>
+<div id="facWrap">
+<h2>&#9876; Facciones tras 6 rondas</h2>
+<table>
+<thead><tr><th>#</th><th>Facci&oacute;n</th><th>Jug.</th><th>W-E-P</th><th>Win%</th></tr></thead>
+<tbody id="factb"></tbody>
+</table>
+</div>
+<div id="ztlWrap">
+<h2>&#127758; Zonas por tier (jornada completa)</h2>
+<div id="ztl"></div>
+</div>
+<footer>Los 2 primeros de cada uno de los 16 grupos pasan al Championship Bracket (y clasifican al Mundial 2027). Calculado con pairings de Best Coast Pairings; en empates de TP el orden oficial puede variar por OW%. Sombreado = grupo con invicto. Tiers de zonas por win% con empates = &#189; victoria.</footer>
 <div class="acciones">
 <button class="btnimg" id="btnimg">&#11015; Descargar imagen PNG</button>
+<button class="btnimg" id="btnfac" style="background:var(--sol)">&#128247; Poster de facciones (IG)</button>
 <div id="dlmsg"></div>
 </div>
 </div>
@@ -63,7 +82,7 @@ async function cargar(){
   try{
     const ros=await api('/events/'+EVENTO+'/players');
     const info={};
-    for(const p of (ros.active||[])) info[p.id]={nom:(p.user.firstName||'')+' '+(p.user.lastName||''),g:p.groupID,zn:p.groupName||'',W:0,T:0,L:0,TP:0,GP:0,opp:[]};
+    for(const p of (ros.active||[])) info[p.id]={nom:(p.user.firstName||'')+' '+(p.user.lastName||''),g:p.groupID,zn:p.groupName||'',army:(p.faction&&p.faction.name)||'',W:0,T:0,L:0,TP:0,GP:0,opp:[]};
     let par=[];
     for(let rd=1;rd<=6;rd++){
       const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500});
@@ -98,11 +117,55 @@ async function cargar(){
     for(const g of gids){
       const tbl=grupos[g].sort((a,b)=>b.TP-a.TP||b.ow-a.ow||b.GP-a.GP);
       const c1=tbl[0],c2=tbl[1];
-      const celda=f=>'<td class="nom">'+f.nom+'<span class="zn">'+f.zn+'</span></td><td class="num">'+f.W+'-'+f.T+'-'+f.L+'</td><td class="num"><span class="tp">'+f.TP+'</span></td>';
+      const celda=f=>'<td class="nom">'+f.nom+'<span class="zn">'+f.zn+' · '+f.army+'</span></td><td class="num">'+f.W+'-'+f.T+'-'+f.L+'</td><td class="num"><span class="tp">'+f.TP+'</span></td>';
       filas+='<tr'+((c1.L===0||c2.L===0)?' class="inv"':'')+'><td class="g">'+g+'</td>'+celda(c1)+celda(c2)+'</tr>';
     }
     document.getElementById('tb').innerHTML=filas;
     document.getElementById('sub').innerHTML='32 clasificados al Championship Bracket &middot; 6 rondas de grupos &middot; actualizado '+new Date().toLocaleTimeString('es-AR')+' <span style="color:var(--win)">&#9679;</span>';
+
+    // Facciones tras 6 rondas (todas las partidas terminadas)
+    const fac={};
+    for(const pr of par){
+      if(!pr.isDone) continue;
+      const m=pr.metaData||{};
+      [1,2].forEach(sl=>{
+        const pl=pr['player'+sl];
+        const arm=pl&&((pl.army&&pl.army.name)||pl.armyName);
+        if(!arm) return;
+        const r=m['p'+sl+'-gameResult'];
+        if(r===undefined||r===null) return;
+        fac[arm]=fac[arm]||{army:arm,W:0,T:0,L:0,jugs:{}};
+        if(r===2)fac[arm].W++;else if(r===1)fac[arm].T++;else fac[arm].L++;
+        fac[arm].jugs[pr['player'+sl+'Id']]=1;
+      });
+    }
+    const fl=Object.values(fac).map(f=>{
+      const n=f.W+f.T+f.L;
+      return {...f,n,wr:(f.W+0.5*f.T)/n,pj:Object.keys(f.jugs).length};
+    }).sort((a,b)=>b.wr-a.wr||b.n-a.n);
+    let frows='';
+    fl.forEach((f,fi)=>{
+      frows+='<tr><td class="num">'+(fi+1)+'</td><td class="nom" style="font-weight:600">'+f.army+'</td><td class="num">'+f.pj+'</td><td class="num">'+f.W+'-'+f.T+'-'+f.L+'</td><td class="num"><b>'+Math.round(100*f.wr)+'%</b></td></tr>';
+    });
+    document.getElementById('factb').innerHTML=frows;
+
+    // Tier list de zonas (promedio TP de sus jugadores)
+    const zon={};
+    for(const k in info){ const st=info[k]; zon[st.zn]=zon[st.zn]||{zona:st.zn,W:0,T:0,L:0,TP:0,n:0}; zon[st.zn].n++; zon[st.zn].W+=st.W; zon[st.zn].T+=st.T; zon[st.zn].L+=st.L; zon[st.zn].TP+=st.TP; }
+    const zl=Object.values(zon).map(z=>({...z,wr:(z.W+0.5*z.T)/(z.W+z.T+z.L),prom:z.TP/z.n})).sort((a,b)=>b.wr-a.wr||b.TP-a.TP);
+    const TIERS=[['S',.75],['A',.625],['B',.5],['C',.375],['D',.25],['E',-1]];
+    const TCOL={S:'#5dd39e',A:'#74acdf',B:'#e5c07b',C:'#d19a66',D:'#e06c75',E:'#565d75'};
+    const TBG={S:'rgba(93,211,158,.16)',A:'rgba(116,172,223,.16)',B:'rgba(229,192,123,.16)',C:'rgba(209,154,102,.16)',D:'rgba(224,108,117,.16)',E:'rgba(86,93,117,.2)'};
+    let zhtml='';
+    for(const [nomt,umbral] of TIERS){
+      const lst=zl.filter(z=>z.wr>=umbral);
+      if(!lst.length) continue;
+      zhtml+='<div class="tier"><div class="badge" style="color:'+TCOL[nomt]+';background:'+TBG[nomt]+'">'+nomt+'</div><div class="chips">'+
+        lst.map(z=>'<span class="chip"><b>'+z.zona+'</b> <span class="pct">'+z.n+' jug. · '+z.W+'-'+z.T+'-'+z.L+' · prom '+z.prom.toFixed(1)+' TP</span></span>').join('')+
+        '</div></div>';
+      for(let k=0;k<lst.length;k++) zl.shift();
+    }
+    document.getElementById('ztl').innerHTML=zhtml;
   }catch(e){
     document.getElementById('sub').textContent='Error: '+e.message;
   }
@@ -127,6 +190,41 @@ document.getElementById('btnimg').addEventListener('click',async function(){
   }catch(e){
     msg.textContent='error: '+e.message;
     btn.disabled=false; btn.textContent='\u2B07 Descargar imagen PNG';
+  }
+});
+
+document.getElementById('btnfac').addEventListener('click',async function(){
+  const btn=this,msg=document.getElementById('dlmsg');
+  const poster=document.querySelector('.poster');
+  const bloques=['#tbWrap','#facWrap','#ztlWrap'];
+  btn.disabled=true; msg.style.display='block'; msg.textContent='generando poster de facciones...';
+  const poster2=document.createElement('div');
+  poster2.className='poster';
+  poster2.style.width=poster.offsetWidth+'px';
+  poster2.style.position='absolute';
+  poster2.style.left='-9999px';
+  poster2.innerHTML='<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>'+
+    '<h1><span class="sol">&#9876;</span> KT WORLDS 2026 &mdash; META FACCIONES</h1>'+
+    '<div class="sub">6 rondas de grupos &middot; Barcelona &middot; '+new Date().toLocaleDateString('es-AR')+'</div>'+
+    document.getElementById('facWrap').innerHTML+
+    '<footer>Win% con empates = &#189; victoria &middot; Best Coast Pairings (bcp.gg) &middot; seleccion argentina &#127463;&#127474;</footer>';
+  document.body.appendChild(poster2);
+  try{
+    const canvas=await html2canvas(poster2,{scale:2,backgroundColor:'#08090d',useCORS:true});
+    canvas.toBlob(function(blob){
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='kt-worlds-meta-facciones.png';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      msg.textContent='listo, revisa tus descargas';
+      btn.disabled=false;
+    },'image/png');
+    poster2.remove();
+  }catch(e){
+    msg.textContent='error: '+e.message;
+    btn.disabled=false;
+    poster2.remove();
   }
 });
 </script>
