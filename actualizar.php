@@ -70,7 +70,7 @@ const NOTICIAS = [
     'DIA 2 AL ROJO VIVO: la seleccion entra a la ronda 5 con Franco Emiliozzi 3-0-1 como bandera y el 2do puesto del grupo 6 en la mesa 🇦🇷🔥',
     'SE CUMPLIO EL PRESAGIO: Paul Brumby, el ponja de las etiquetas ajenas, derrota a Franco 9-7 en la ronda 4 — el grupo 6 queda en vilo 😤',
     'PARTIDAZO EN LA MESA 120: Diego Linares (6 TP, el mejor OW% del grupo 13) contra Kieran Leeks (9 TP) — el boleto al Championship se juega AHÍ 💥',
-    'GOLPE DURO: Valentino Santoro queda eliminado matematicamente tras la ronda 5 — la hinchada lo despidio con aplausos y un abrazo 🫡🇦🇷',
+    'DE FIESTA A FIESTA: Valentino Santoro sigue divirtiendose y sumando experiencia para la seleccion — lo que queda del mundial es puro amor por el hobby 🎉🇦🇷',
     'REPASO DEL MISTERIO: se confirmo que el rival de la mesa 141 jugo TODA la jornada 1 con etiquetas de papel — la UEFA antitrampas sigue sumando evidencia 😱',
     'ORDEN Y PROGRESO: Irala y Tapia llegaron por fin a un acuerdo — la inclusion problematica se canjea por una caja de Quilmes y dos milongas 🤝🍺',
     'LA MAQUINA DE LUF: Sebastian del Castillo responde al 0-1 inicial con 32 puntos en dos rondas y pelea hasta el final en el grupo 16 💪',
