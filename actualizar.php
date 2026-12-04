@@ -81,14 +81,6 @@ const NOTICIAS = [
     'COMPORTAMIENTO DUDOSO DEL PONJA vs FRANCO: la balanza se inclina para el lado oriental — se acerca El Pibe Tapia a sobornar 👀💸',
 ];
 
-/**
- * Jugadores vigilados: cuando el vigiado PIERDE una partida, sale como
- * alerta en el banner. [playerId, nombre, apodo]
- */
-const VIGILADOS = [
-    ['6vGVEJHiFqph', 'Paul Brumby', 'el que le ganó a Franco'],
-];
-
 /** Imagenes grupales para la pagina de figus. */
 const FIGUS_GRUPALES = [
     'figus/grupal-1.jpeg',
@@ -306,7 +298,6 @@ function generarHtml(bool $sudamerica = false): string
     $totalLbl = $sudamerica ? 'Total Sudam&eacute;rica' : 'Total selecci&oacute;n';
     $vota = $sudamerica ? 'false' : 'true';
     $pelados = PELEADOS;
-    $vigilados = json_encode(VIGILADOS, JSON_UNESCAPED_UNICODE);
     if (NOTICIAS) {
         $notasJson = json_encode(array_values(NOTICIAS), JSON_UNESCAPED_UNICODE);
         $tickerHtml = '<div class="ticker" data-notas=\'' . $notasJson . '\'><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span>'
@@ -443,7 +434,6 @@ $horariosHtml
 const EVENTO='OCYmsVJfUvMj';
 const VOTA=$vota;
 const PELEADOS=$pelados;
-const VIGILADOS=$vigilados;
 const JUGADORES=$jugadores;
 
 async function api(path,params){
@@ -584,7 +574,7 @@ function pintar(ev,par,rondasTotal,hasta,pais){
   const hrow=document.querySelector('.horario tbody tr[data-ronda="'+hasta+'"]');
   if(hrow) hrow.classList.add('ahora');
 
-  actualizarTicker(filas,par);
+  actualizarTicker(filas);
 
   if(VOTA){
     window.HASTA=hasta;
@@ -638,7 +628,7 @@ function mostrarNota(i){
 }
 function nextNota(d){ mostrarNota(idxNota+d); }
 
-function actualizarTicker(filas,par){
+function actualizarTicker(filas){
   const bar=document.querySelector('.ticker');
   if(!bar) return;
   const FLAVW=['tras una mala tirada de plasma del rival','tras un plasma sobrecalentado del rival','tras la mala tirada del rival en el decisivo','con un final infartante','despachandolo con toda la clase','con el crit op cerrado en el turno 4','y sigue sumando para la celeste y blanca','y sigue sumando para la celeste y blanca','y sigue sumando para la celeste y blanca'];
@@ -651,24 +641,6 @@ function actualizarTicker(filas,par){
     if(g&&(g.res==='W'||g.res==='T'||g.res==='L')) rondaMax=Math.max(rondaMax,+r);
   }));
   const auto=[];
-  // radar de vigilados: si el vigiado pierde, alerta al frente
-  for(const [vid,vnom,vapodo] of VIGILADOS){
-    const jugadas=[];
-    for(const p of par){
-      if(p.player1Id!==vid&&p.player2Id!==vid) continue;
-      const sl=p.player1Id===vid?1:2;
-      const gr=p.metaData? p.metaData['p'+sl+'-gameResult'] : undefined;
-      if(p.isDone&&gr!==undefined&&gr!==null){
-        jugadas.push({r:+p.round, gr:+gr, oponente:sl===1?p.metaData['lbl-player2']:p.metaData['lbl-player1'], marcador:(p.metaData['p'+sl+'-gamePoints']??'')+'-'+(p.metaData['p'+(3-sl)+'-gamePoints']??'')});
-      }
-    }
-    if(!jugadas.length) continue;
-    jugadas.sort((a,b)=>a.r-b.r);
-    const ult=jugadas[jugadas.length-1];
-    if(ult.gr===0){
-      auto.push('🚨 JUSTICIA DIVINA: '+vnom+' ('+vapodo+') acaba de PERDER la ronda '+ult.r+' '+ult.marcador+' contra '+ult.oponente+' — la hinchada celebra 🇦🇷');
-    }
-  }
   if(rondaMax){
   let base=[];
   try{ base=JSON.parse(bar.getAttribute('data-notas')||'[]'); }catch(e){}
@@ -795,7 +767,6 @@ function generarFigusHtml(): string
     $grupales = json_encode(FIGUS_GRUPALES, JSON_UNESCAPED_UNICODE);
     $manager = htmlspecialchars(MANAGER_NOMBRE, ENT_QUOTES);
     $figuManager = FIGU_MANAGER;
-    $vigilados = json_encode(VIGILADOS, JSON_UNESCAPED_UNICODE);
     return <<<HTML
 <!doctype html>
 <html lang="es">
