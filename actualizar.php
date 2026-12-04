@@ -67,18 +67,16 @@ const PELEADOS = 29;
  * la barra roja de arriba. Vacio = no se muestra la barra.
  */
 const NOTICIAS = [
-    'MISTERIO EN LA MESA 141: le ROBARON las miniaturas al rival de Sebas y esta jugando igual — con ETIQUETAS de papel reemplazando las minis 😱',
-    'ALTA TENSION: se encuentra discutiendo al tecnico Carlos Irala con El Pibe Tapia — fuentes cercanas aseguran que la discusion arranco por una mala inclusion 😤',
-    'SE ESPERA UN ACUERDO: los jugadores confian en que Irala y Tapia lleguen a un acuerdo antes de que arranque la proxima ronda 🤝',
-    'URGENTE: la hinchada argentina rompio el record del evento — Quilmes servidos a las 10:00 AM antes de la ronda 2 🍺',
-    'PELADO AVISTADO EN EL STAND DE UNDERWORLDS: lo confundieron con jugador de otra categoria y le ofrecieron 3 listas — sigue en negociaciones 🥚',
-    'EXCLUSIVA: el contador oficial de pelados subio a 29 tras confirmarse el segundo avistamiento de la manana — la Fira va a racionar el aceite 🥚🥚',
-    'SIN VERGUENZA: la barra de la seleccion canto el himno completo en la fila del baño y recibio ovacion de 4 nacionalidades 🇦🇷',
-    'MERCADO DE PASES: El Pibe Tapia demando un jugador a cambio de "dos milongas y una cerveza" — la comision evaluara la oferta 📈',
-    'ESCAPARATE: fans de Oktoberol convirtieron la tribuna en una sucursal mas — pedido de fernet por delivery aceptado por la seguridad 🍹',
-    'POLÉMICA: un hincha declaro que "el empate tambien se baila" y la fisica aun no logra explicarlo 🕺',
-    'AVISTAMIENTO EXCLUSIVO: a Juampi Rodriguez se lo vio con 2 marroquies en las afueras del estadio — la comision antitrampas ya abrio el sumario y encuentra "cosas" 🐫🚨',
-    'COMPORTAMIENTO DUDOSO DEL PONJA vs FRANCO: la balanza se inclina para el lado oriental — se acerca El Pibe Tapia a sobornar 👀💸',
+    'DIA 2 AL ROJO VIVO: la seleccion entra a la ronda 5 con Franco Emiliozzi 3-0-1 como bandera y el 2do puesto del grupo 6 en la mesa 🇦🇷🔥',
+    'SE CUMPLIO EL PRESAGIO: Paul Brumby, el ponja de las etiquetas ajenas, derrota a Franco 9-7 en la ronda 4 — el grupo 6 queda en vilo 😤',
+    'PARTIDAZO EN LA MESA 120: Diego Linares (6 TP, el mejor OW% del grupo 13) contra Kieran Leeks (9 TP) — el boleto al Championship se juega AHÍ 💥',
+    'GOLPE DURO: Valentino Santoro queda eliminado matematicamente tras la ronda 5 — la hinchada lo despidio con aplausos y un abrazo 🫡🇦🇷',
+    'REPASO DEL MISTERIO: se confirmo que el rival de la mesa 141 jugo TODA la jornada 1 con etiquetas de papel — la UEFA antitrampas sigue sumando evidencia 😱',
+    'ORDEN Y PROGRESO: Irala y Tapia llegaron por fin a un acuerdo — la inclusion problematica se canjea por una caja de Quilmes y dos milongas 🤝🍺',
+    'LA MAQUINA DE LUF: Sebastian del Castillo responde al 0-1 inicial con 32 puntos en dos rondas y pelea hasta el final en el grupo 16 💪',
+    'CONTEO OFICIAL DE PELADOS: se mantiene en 29 pese a dos avistamientos no confirmados cerca del stand de pinturas 🥚🕵️',
+    'JUAMPI Y LA VENGANZA: tras el marroqui no confirmado de las afueras, Juampi promete "cerrar el mundial con dignidad" — el grupo 1 mira 👀',
+    'RECUERDO DORADO: el 20-9 de Lucas Hrubisiuk a Aaron Fleming sigue siendo el arrastre de la seleccion en lo que va del torneo 💥🇦🇷',
 ];
 
 /** Imagenes grupales para la pagina de figus. */
