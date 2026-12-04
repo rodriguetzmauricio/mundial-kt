@@ -78,6 +78,7 @@ const NOTICIAS = [
     'ESCAPARATE: fans de Oktoberol convirtieron la tribuna en una sucursal mas — pedido de fernet por delivery aceptado por la seguridad 🍹',
     'POLÉMICA: un hincha declaro que "el empate tambien se baila" y la fisica aun no logra explicarlo 🕺',
     'AVISTAMIENTO EXCLUSIVO: a Juampi Rodriguez se lo vio con 2 marroquies en las afueras del estadio — la comision antitrampas ya abrio el sumario y encuentra "cosas" 🐫🚨',
+    'COMPORTAMIENTO DUDOSO DEL PONJA vs FRANCO: la balanza se inclina para el lado oriental — se acerca El Pibe Tapia a sobornar 👀💸',
 ];
 
 /** Imagenes grupales para la pagina de figus. */
