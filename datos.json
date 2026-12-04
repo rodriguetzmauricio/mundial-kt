@@ -2,12 +2,97 @@
     "evento": {
         "id": "OCYmsVJfUvMj",
         "nombre": "Kill Team - 2026 World Championships of Warhammer",
-        "rondaActual": 5,
+        "rondaActual": 6,
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-04T14:37:11+01:00",
+    "actualizado": "2026-12-04T20:04:05+01:00",
     "jugadores": [
+        {
+            "userId": "141MGK84FK",
+            "nombre": "Luciano Ruben",
+            "grupo": "Group 12: South America",
+            "pais": "South America",
+            "equipo": "Kill Team Cordoba",
+            "faction": "Spectre Squad",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 109,
+                    "oponente": "Ben Schaefer",
+                    "opPais": "Northern America",
+                    "opArmy": "Fellgor Ravagers",
+                    "army": "Spectre Squad",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 105,
+                    "oponente": "James Loomis",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Goremongers",
+                    "army": "Spectre Squad",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 106,
+                    "oponente": "Juan Ortega",
+                    "opPais": "Central America",
+                    "opArmy": "Murderwing",
+                    "army": "Spectre Squad",
+                    "pts": 11,
+                    "oppPts": 11,
+                    "resultado": "T"
+                },
+                "4": {
+                    "ronda": 4,
+                    "mesa": 107,
+                    "oponente": "Ola Widell",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Battleclade",
+                    "army": "Spectre Squad",
+                    "pts": 13,
+                    "oppPts": 7,
+                    "resultado": "W"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 105,
+                    "oponente": "Chase Starnes",
+                    "opPais": "Northern America",
+                    "opArmy": "Exodite Dragon Masters",
+                    "army": "Spectre Squad",
+                    "pts": 18,
+                    "oppPts": 10,
+                    "resultado": "W"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 109,
+                    "oponente": "Ben Oles",
+                    "opPais": "Northern America",
+                    "opArmy": "Murderwing",
+                    "army": "Spectre Squad",
+                    "pts": 15,
+                    "oppPts": 12,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 3,
+                "T": 1,
+                "L": 2
+            },
+            "tp": 10,
+            "gamePts": 81,
+            "jugados": 6
+        },
         {
             "userId": "562HVCX5QQ",
             "nombre": "Franco Emiliozzi Regueira",
@@ -68,19 +153,30 @@
                     "opPais": "Eastern Europe",
                     "opArmy": "Murderwing",
                     "army": "Deathwatch",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
+                    "pts": 7,
+                    "oppPts": 14,
+                    "resultado": "L"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 49,
+                    "oponente": "Dídac 🤖",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Canoptek Circle",
+                    "army": "Deathwatch",
+                    "pts": 12,
+                    "oppPts": 12,
+                    "resultado": "T"
                 }
             },
             "record": {
                 "W": 3,
-                "T": 0,
-                "L": 1
+                "T": 1,
+                "L": 2
             },
-            "tp": 9,
-            "gamePts": 50,
-            "jugados": 4
+            "tp": 10,
+            "gamePts": 69,
+            "jugados": 6
         },
         {
             "userId": "LahTVdZxlJ24",
@@ -142,19 +238,30 @@
                     "opPais": "United Kingdom",
                     "opArmy": "Wrecka Krew",
                     "army": "Fellgor Ravagers",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
+                    "pts": 7,
+                    "oppPts": 14,
+                    "resultado": "L"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 117,
+                    "oponente": "Jonny Balkwill",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Wrecka Krew",
+                    "army": "Fellgor Ravagers",
+                    "pts": 19,
+                    "oppPts": 7,
+                    "resultado": "W"
                 }
             },
             "record": {
-                "W": 2,
+                "W": 3,
                 "T": 0,
-                "L": 2
+                "L": 3
             },
-            "tp": 6,
-            "gamePts": 60,
-            "jugados": 4
+            "tp": 9,
+            "gamePts": 86,
+            "jugados": 6
         },
         {
             "userId": "GT09t4Hd77",
@@ -216,19 +323,285 @@
                     "opPais": "Southern Europe",
                     "opArmy": "Deathwatch",
                     "army": "Exaction Squad",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
+                    "pts": 11,
+                    "oppPts": 17,
+                    "resultado": "L"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 3,
+                    "oponente": "Sebastian Gamarra",
+                    "opPais": "Eastern Asia",
+                    "opArmy": "Celestian Insidiants",
+                    "army": "Exaction Squad",
+                    "pts": 14,
+                    "oppPts": 4,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 3,
+                "T": 0,
+                "L": 3
+            },
+            "tp": 9,
+            "gamePts": 80,
+            "jugados": 6
+        },
+        {
+            "userId": "0DURX1M10P",
+            "nombre": "Lucas Hrubisiuk",
+            "grupo": "Group 10: South America",
+            "pais": "South America",
+            "equipo": "Errantes del Oeste",
+            "faction": "Chaos Cult",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 90,
+                    "oponente": "Harper Thompson",
+                    "opPais": "Northern America",
+                    "opArmy": "Celestian Insidiants",
+                    "army": "Chaos Cult",
+                    "pts": 15,
+                    "oppPts": 15,
+                    "resultado": "T"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 93,
+                    "oponente": "Orion Wilfong",
+                    "opPais": "Northern America",
+                    "opArmy": "Vespid Stingwings",
+                    "army": "Chaos Cult",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 90,
+                    "oponente": "Aaron Fleming",
+                    "opPais": "Northern America",
+                    "opArmy": "Goremongers",
+                    "army": "Chaos Cult",
+                    "pts": 20,
+                    "oppPts": 9,
+                    "resultado": "W"
+                },
+                "4": {
+                    "ronda": 4,
+                    "mesa": 87,
+                    "oponente": "Emil Ovesen",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Sanctifiers",
+                    "army": "Chaos Cult",
+                    "pts": 8,
+                    "oppPts": 15,
+                    "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 86,
+                    "oponente": "Kyle Hoffhines",
+                    "opPais": "Northern America",
+                    "opArmy": "XV26 Stealth Battlesuits",
+                    "army": "Chaos Cult",
+                    "pts": 10,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 92,
+                    "oponente": "Andrei Ramirez",
+                    "opPais": "Central America",
+                    "opArmy": "Angels of Death",
+                    "army": "Chaos Cult",
+                    "pts": 14,
+                    "oppPts": 8,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 2,
+                "T": 1,
+                "L": 3
+            },
+            "tp": 7,
+            "gamePts": 79,
+            "jugados": 6
+        },
+        {
+            "userId": "n16Jxo4sNI",
+            "nombre": "Sebastián del Castillo",
+            "grupo": "Group 16: South America",
+            "pais": "South America",
+            "equipo": "LUF Argentina",
+            "faction": "Wrecka Krew",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 144,
+                    "oponente": "Sam Mule",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Mandrakes",
+                    "army": "Wrecka Krew",
+                    "pts": 11,
+                    "oppPts": 14,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 141,
+                    "oponente": "Elliott Rushton",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Wrecka Krew",
+                    "pts": 18,
+                    "oppPts": 3,
+                    "resultado": "W"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 146,
+                    "oponente": "Clément Guihard",
+                    "opPais": "Western Europe",
+                    "opArmy": "Nemesis Claw",
+                    "army": "Wrecka Krew",
+                    "pts": 14,
+                    "oppPts": 7,
+                    "resultado": "W"
+                },
+                "4": {
+                    "ronda": 4,
+                    "mesa": 143,
+                    "oponente": "Matija Mandurov",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Exaction Squad",
+                    "army": "Wrecka Krew",
+                    "pts": 4,
+                    "oppPts": 19,
+                    "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 146,
+                    "oponente": "ryan hagedorn",
+                    "opPais": "Northern America",
+                    "opArmy": "Inquisitorial Agents",
+                    "army": "Wrecka Krew",
+                    "pts": 9,
+                    "oppPts": 15,
+                    "resultado": "L"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 146,
+                    "oponente": "Connor Meecham",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Blades of Khaine",
+                    "army": "Wrecka Krew",
+                    "pts": 12,
+                    "oppPts": 12,
+                    "resultado": "T"
+                }
+            },
+            "record": {
+                "W": 2,
+                "T": 1,
+                "L": 3
+            },
+            "tp": 7,
+            "gamePts": 68,
+            "jugados": 6
+        },
+        {
+            "userId": "CYfSufrOvIR4",
+            "nombre": "Agustin Begorre",
+            "grupo": "Group 10: South America",
+            "pais": "South America",
+            "equipo": "Oktoberol",
+            "faction": "Tempestus Aquilons",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 87,
+                    "oponente": "Emma Hallinan",
+                    "opPais": "Australia and New Zealand",
+                    "opArmy": "Chaos Cult",
+                    "army": "Tempestus Aquilons",
+                    "pts": 10,
+                    "oppPts": 15,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 90,
+                    "oponente": "Justin Lederman",
+                    "opPais": "Northern America",
+                    "opArmy": "Deathwatch",
+                    "army": "Tempestus Aquilons",
+                    "pts": 12,
+                    "oppPts": 15,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 87,
+                    "oponente": "Harper Thompson",
+                    "opPais": "Northern America",
+                    "opArmy": "Celestian Insidiants",
+                    "army": "Tempestus Aquilons",
+                    "pts": 16,
+                    "oppPts": 12,
+                    "resultado": "W"
+                },
+                "4": {
+                    "ronda": 4,
+                    "mesa": 86,
+                    "oponente": "Patrick Pink",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Goremongers",
+                    "army": "Tempestus Aquilons",
+                    "pts": 14,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 92,
+                    "oponente": "Dirk Steinfort",
+                    "opPais": "Northern America",
+                    "opArmy": "Wolf Scouts",
+                    "army": "Tempestus Aquilons",
+                    "pts": 15,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 87,
+                    "oponente": "Jihad Arnemann",
+                    "opPais": "South America",
+                    "opArmy": "Wrecka Krew",
+                    "army": "Tempestus Aquilons",
+                    "pts": 14,
+                    "oppPts": 13,
+                    "resultado": "W"
                 }
             },
             "record": {
                 "W": 2,
                 "T": 0,
-                "L": 2
+                "L": 4
             },
             "tp": 6,
-            "gamePts": 55,
-            "jugados": 4
+            "gamePts": 81,
+            "jugados": 6
         },
         {
             "userId": "y5izywFiCd9N",
@@ -293,238 +666,27 @@
                     "pts": 9,
                     "oppPts": 19,
                     "resultado": "L"
-                }
-            },
-            "record": {
-                "W": 2,
-                "T": 0,
-                "L": 3
-            },
-            "tp": 6,
-            "gamePts": 55,
-            "jugados": 5
-        },
-        {
-            "userId": "n16Jxo4sNI",
-            "nombre": "Sebastián del Castillo",
-            "grupo": "Group 16: South America",
-            "pais": "South America",
-            "equipo": "LUF Argentina",
-            "faction": "Wrecka Krew",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 144,
-                    "oponente": "Sam Mule",
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 99,
+                    "oponente": "Harrison Law",
                     "opPais": "United Kingdom",
-                    "opArmy": "Mandrakes",
-                    "army": "Wrecka Krew",
-                    "pts": 11,
-                    "oppPts": 14,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 141,
-                    "oponente": "Elliott Rushton",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Wolf Scouts",
-                    "army": "Wrecka Krew",
-                    "pts": 18,
-                    "oppPts": 3,
-                    "resultado": "W"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 146,
-                    "oponente": "Clément Guihard",
-                    "opPais": "Western Europe",
-                    "opArmy": "Nemesis Claw",
-                    "army": "Wrecka Krew",
-                    "pts": 14,
-                    "oppPts": 7,
-                    "resultado": "W"
-                },
-                "4": {
-                    "ronda": 4,
-                    "mesa": 143,
-                    "oponente": "Matija Mandurov",
-                    "opPais": "Southern Europe",
-                    "opArmy": "Exaction Squad",
-                    "army": "Wrecka Krew",
+                    "opArmy": "Goremongers",
+                    "army": "Wolf Scouts",
                     "pts": 4,
-                    "oppPts": 19,
+                    "oppPts": 17,
                     "resultado": "L"
-                },
-                "5": {
-                    "ronda": 5,
-                    "mesa": 146,
-                    "oponente": "ryan hagedorn",
-                    "opPais": "Northern America",
-                    "opArmy": "Inquisitorial Agents",
-                    "army": "Wrecka Krew",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
                 }
             },
             "record": {
                 "W": 2,
                 "T": 0,
-                "L": 2
+                "L": 4
             },
             "tp": 6,
-            "gamePts": 47,
-            "jugados": 4
-        },
-        {
-            "userId": "0DURX1M10P",
-            "nombre": "Lucas Hrubisiuk",
-            "grupo": "Group 10: South America",
-            "pais": "South America",
-            "equipo": "Errantes del Oeste",
-            "faction": "Chaos Cult",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 90,
-                    "oponente": "Harper Thompson",
-                    "opPais": "Northern America",
-                    "opArmy": "Celestian Insidiants",
-                    "army": "Chaos Cult",
-                    "pts": 15,
-                    "oppPts": 15,
-                    "resultado": "T"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 93,
-                    "oponente": "Orion Wilfong",
-                    "opPais": "Northern America",
-                    "opArmy": "Vespid Stingwings",
-                    "army": "Chaos Cult",
-                    "pts": 12,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 90,
-                    "oponente": "Aaron Fleming",
-                    "opPais": "Northern America",
-                    "opArmy": "Goremongers",
-                    "army": "Chaos Cult",
-                    "pts": 20,
-                    "oppPts": 9,
-                    "resultado": "W"
-                },
-                "4": {
-                    "ronda": 4,
-                    "mesa": 87,
-                    "oponente": "Emil Ovesen",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Sanctifiers",
-                    "army": "Chaos Cult",
-                    "pts": 8,
-                    "oppPts": 15,
-                    "resultado": "L"
-                },
-                "5": {
-                    "ronda": 5,
-                    "mesa": 86,
-                    "oponente": "Kyle Hoffhines",
-                    "opPais": "Northern America",
-                    "opArmy": "XV26 Stealth Battlesuits",
-                    "army": "Chaos Cult",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 1,
-                "T": 1,
-                "L": 2
-            },
-            "tp": 4,
-            "gamePts": 55,
-            "jugados": 4
-        },
-        {
-            "userId": "141MGK84FK",
-            "nombre": "Luciano Ruben",
-            "grupo": "Group 12: South America",
-            "pais": "South America",
-            "equipo": "Kill Team Cordoba",
-            "faction": "Spectre Squad",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 109,
-                    "oponente": "Ben Schaefer",
-                    "opPais": "Northern America",
-                    "opArmy": "Fellgor Ravagers",
-                    "army": "Spectre Squad",
-                    "pts": 12,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 105,
-                    "oponente": "James Loomis",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Goremongers",
-                    "army": "Spectre Squad",
-                    "pts": 12,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 106,
-                    "oponente": "Juan Ortega",
-                    "opPais": "Central America",
-                    "opArmy": "Murderwing",
-                    "army": "Spectre Squad",
-                    "pts": 11,
-                    "oppPts": 11,
-                    "resultado": "T"
-                },
-                "4": {
-                    "ronda": 4,
-                    "mesa": 107,
-                    "oponente": "Ola Widell",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Battleclade",
-                    "army": "Spectre Squad",
-                    "pts": 13,
-                    "oppPts": 7,
-                    "resultado": "W"
-                },
-                "5": {
-                    "ronda": 5,
-                    "mesa": 105,
-                    "oponente": "Chase Starnes",
-                    "opPais": "Northern America",
-                    "opArmy": "Exodite Dragon Masters",
-                    "army": "Spectre Squad",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 1,
-                "T": 1,
-                "L": 2
-            },
-            "tp": 4,
-            "gamePts": 48,
-            "jugados": 4
+            "gamePts": 59,
+            "jugados": 6
         },
         {
             "userId": "0sF3kzWcxr",
@@ -586,93 +748,30 @@
                     "opPais": "Northern America",
                     "opArmy": "Exodite Dragon Masters",
                     "army": "Imperial Navy Breachers",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
+                    "pts": 10,
+                    "oppPts": 18,
+                    "resultado": "L"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 123,
+                    "oponente": "Lukas Lehmann",
+                    "opPais": "Western Europe",
+                    "opArmy": "Hand of the Archon",
+                    "army": "Imperial Navy Breachers",
+                    "pts": 7,
+                    "oppPts": 14,
+                    "resultado": "L"
                 }
             },
             "record": {
                 "W": 1,
                 "T": 1,
-                "L": 2
+                "L": 4
             },
             "tp": 4,
-            "gamePts": 43,
-            "jugados": 4
-        },
-        {
-            "userId": "CYfSufrOvIR4",
-            "nombre": "Agustin Begorre",
-            "grupo": "Group 10: South America",
-            "pais": "South America",
-            "equipo": "Oktoberol",
-            "faction": "Tempestus Aquilons",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 87,
-                    "oponente": "Emma Hallinan",
-                    "opPais": "Australia and New Zealand",
-                    "opArmy": "Chaos Cult",
-                    "army": "Tempestus Aquilons",
-                    "pts": 10,
-                    "oppPts": 15,
-                    "resultado": "L"
-                },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 90,
-                    "oponente": "Justin Lederman",
-                    "opPais": "Northern America",
-                    "opArmy": "Deathwatch",
-                    "army": "Tempestus Aquilons",
-                    "pts": 12,
-                    "oppPts": 15,
-                    "resultado": "L"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 87,
-                    "oponente": "Harper Thompson",
-                    "opPais": "Northern America",
-                    "opArmy": "Celestian Insidiants",
-                    "army": "Tempestus Aquilons",
-                    "pts": 16,
-                    "oppPts": 12,
-                    "resultado": "W"
-                },
-                "4": {
-                    "ronda": 4,
-                    "mesa": 86,
-                    "oponente": "Patrick Pink",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Goremongers",
-                    "army": "Tempestus Aquilons",
-                    "pts": 14,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "5": {
-                    "ronda": 5,
-                    "mesa": 92,
-                    "oponente": "Dirk Steinfort",
-                    "opPais": "Northern America",
-                    "opArmy": "Wolf Scouts",
-                    "army": "Tempestus Aquilons",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
-                }
-            },
-            "record": {
-                "W": 1,
-                "T": 0,
-                "L": 3
-            },
-            "tp": 3,
-            "gamePts": 52,
-            "jugados": 4
+            "gamePts": 60,
+            "jugados": 6
         },
         {
             "userId": "XM46YMDLP0",
@@ -734,19 +833,30 @@
                     "opPais": "Eastern Europe",
                     "opArmy": "Hierotek Circle",
                     "army": "Sanctifiers",
-                    "pts": null,
-                    "oppPts": null,
-                    "resultado": "PENDING"
+                    "pts": 13,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 82,
+                    "oponente": "Erwan Guegan",
+                    "opPais": "Melanesia",
+                    "opArmy": "Hand of the Archon",
+                    "army": "Sanctifiers",
+                    "pts": 13,
+                    "oppPts": 7,
+                    "resultado": "W"
                 }
             },
             "record": {
-                "W": 0,
+                "W": 1,
                 "T": 0,
-                "L": 4
+                "L": 5
             },
-            "tp": 0,
-            "gamePts": 31,
-            "jugados": 4
+            "tp": 3,
+            "gamePts": 57,
+            "jugados": 6
         }
     ]
 }

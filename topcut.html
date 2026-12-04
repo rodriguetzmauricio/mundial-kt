@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Cut &mdash; Mundial Kill Team 2026</title>
+<style>
+:root{--bg:#0f1117;--panel:#161925;--line:#262a3c;--txt:#e8eaf2;--mut:#98a0b8;--win:#5dd39e;--loss:#e06c75;--tie:#e5c07b;--celeste:#74acdf;--sol:#f6b40e}
+*{box-sizing:border-box}
+body{margin:0;background:#08090d;color:var(--txt);font:15px/1.4 system-ui,'Segoe UI',Arial}
+.poster{width:760px;max-width:96vw;margin:16px auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
+.flag{display:flex;height:9px;border-radius:8px 8px 0 0;overflow:hidden;margin:-18px -18px 14px}
+.flag span{flex:1}
+.flag .f1,.flag .f3{background:var(--celeste)}
+.flag .f2{background:#fff}
+h1{font-size:21px;margin:2px 0 0}
+h1 .sol{color:var(--sol)}
+.sub{color:var(--mut);font-size:12.5px;margin:2px 0 14px}
+.tier{display:flex;gap:10px;margin-bottom:9px;align-items:stretch}
+.tier .badge{width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;font-weight:900;border-radius:10px;flex-shrink:0}
+.tier .badge small{font-size:9.5px;font-weight:700;color:inherit;opacity:.75}
+.chips{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-content:center}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;white-space:nowrap}
+.chip b{font-weight:700}
+.chip .pct{color:var(--mut);font-size:11px}
+.chip.inv{border-color:var(--sol)}
+.chip.inv .pct{color:var(--sol)}
+footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.acciones{text-align:center;margin-top:12px}
+.btnimg{background:var(--celeste);color:#0f1117;border:none;border-radius:9px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer}
+.btnimg:hover{filter:brightness(1.1)}
+#dlmsg{color:var(--mut);font-size:11.5px;margin-top:6px;display:none}
+</style>
+</head>
+<body>
+<div class="poster">
+<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+<h1><span class="sol">&#127942;</span> KT WORLDS 2026 &mdash; TOP CUT</h1>
+<div class="sub" id="sub">Cargando&hellip;</div>
+<div id="tiers"></div>
+<footer>Los 2 primeros de cada uno de los 16 grupos pasan al Championship Bracket (y clasifican al Mundial 2027). Calculado con pairings de Best Coast Pairings; en empates de TP el orden oficial puede variar por OW%.</footer>
+<div class="acciones">
+<button class="btnimg" id="btnimg">&#11015; Descargar imagen PNG</button>
+<div id="dlmsg"></div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const EVENTO='OCYmsVJfUvMj';
+async function api(path,params){
+  const qs=new URLSearchParams(params);
+  const r=await fetch('https://newprod-api.bestcoastpairings.com/v1'+path+(String(qs)?'?'+qs:''),{headers:{'client-id':'web-app'}});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+const TCOL={S:'#f6b40e',A:'#5dd39e',B:'#74acdf',C:'#98a0b8'};
+const TBG={S:'rgba(246,180,14,.16)',A:'rgba(93,211,158,.16)',B:'rgba(116,172,223,.16)',C:'rgba(152,160,184,.14)'};
+
+async function cargar(){
+  try{
+    const ros=await api('/events/'+EVENTO+'/players');
+    const info={};
+    for(const p of (ros.active||[])) info[p.id]={nom:(p.user.firstName||'')+' '+(p.user.lastName||''),g:p.groupID,zn:p.groupName||'',W:0,T:0,L:0,TP:0,GP:0,opp:[]};
+    let par=[];
+    for(let rd=1;rd<=6;rd++){
+      const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500});
+      par=par.concat(res.data||[]);
+    }
+    for(const pr of par){
+      if(!pr.isDone) continue;
+      const m=pr.metaData||{};
+      [1,2].forEach(sl=>{
+        const k=pr['player'+sl+'Id'];
+        if(!k||!info[k]) return;
+        const st=info[k]; st.opp.push(pr['player'+(3-sl)+'Id']);
+        const r=m['p'+sl+'-gameResult'];
+        if(r===undefined||r===null) return;
+        st.GP+=+(m['p'+sl+'-gamePoints']||0);
+        if(r===2){st.W++;st.TP+=3}else if(r===1){st.T++;st.TP++}else st.L++;
+      });
+    }
+    for(const k in info){
+      const st=info[k]; let ow=0,n=0;
+      for(const o of st.opp){
+        if(!o||!info[o]) continue;
+        const o2=info[o], j2=o2.W+o2.T+o2.L;
+        if(j2>0){ let p=(o2.W+0.5*o2.T)/j2; if(p<0.33)p=0.33; ow+=p; n++ }
+      }
+      st.ow=n>0?ow/n:0;
+    }
+    const grupos={};
+    for(const k in info){ const st=info[k]; (grupos[st.g]=grupos[st.g]||[]).push({id:k,...st}) }
+    const cut=[];
+    for(const g in grupos){
+      const tbl=grupos[g].sort((a,b)=>b.TP-a.TP||b.ow-a.ow||b.GP-a.GP);
+      cut.push(tbl[0],tbl[1]);
+    }
+    cut.sort((a,b)=>b.TP-a.TP||b.ow-a.ow||b.GP-a.GP);
+    const TIERS=[['S',18],['A',16],['B',15],['C',12]];
+    let html='';
+    for(const [nomt,umbral] of TIERS){
+      const lst=cut.filter(f=>f.TP>=umbral);
+      if(!lst.length) continue;
+      html+='<div class="tier"><div class="badge" style="color:'+TCOL[nomt]+';background:'+TBG[nomt]+'">'+nomt+'<small>'+umbral+'+ TP</small></div><div class="chips">'+
+        lst.map(f=>'<span class="chip'+(f.L===0?' inv':'')+'" title="Grupo '+f.g+' · '+f.zn+'"><b>'+f.nom+'</b> <span class="pct">G'+f.g+' · '+f.W+'-'+f.T+'-'+f.L+' · '+f.TP+' TP</span></span>').join('')+
+        '</div></div>';
+      for(let k=0;k<lst.length;k++) cut.shift();
+    }
+    document.getElementById('tiers').innerHTML=html;
+    document.getElementById('sub').innerHTML='32 clasificados al Championship Bracket &middot; 6 rondas de grupos &middot; actualizado '+new Date().toLocaleTimeString('es-AR')+' <span style="color:var(--win)">●</span>';
+  }catch(e){
+    document.getElementById('sub').textContent='Error: '+e.message;
+  }
+}
+cargar();
+setInterval(cargar,60000);
+
+document.getElementById('btnimg').addEventListener('click',async function(){
+  const btn=this,msg=document.getElementById('dlmsg');
+  btn.disabled=true; btn.textContent='Generando imagen...'; msg.style.display='block'; msg.textContent='un momento...';
+  try{
+    const canvas=await html2canvas(document.querySelector('.poster'),{scale:2,backgroundColor:'#08090d',useCORS:true});
+    canvas.toBlob(function(blob){
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='kt-worlds-topcut.png';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      msg.textContent='listo, revisa tus descargas';
+      btn.disabled=false; btn.textContent='\u2B07 Descargar imagen PNG';
+    },'image/png');
+  }catch(e){
+    msg.textContent='error: '+e.message;
+    btn.disabled=false; btn.textContent='\u2B07 Descargar imagen PNG';
+  }
+});
+</script>
+</body>
+</html>
