@@ -306,6 +306,7 @@ function generarHtml(bool $sudamerica = false): string
     $totalLbl = $sudamerica ? 'Total Sudam&eacute;rica' : 'Total selecci&oacute;n';
     $vota = $sudamerica ? 'false' : 'true';
     $pelados = PELEADOS;
+    $vigilados = json_encode(VIGILADOS, JSON_UNESCAPED_UNICODE);
     if (NOTICIAS) {
         $notasJson = json_encode(array_values(NOTICIAS), JSON_UNESCAPED_UNICODE);
         $tickerHtml = '<div class="ticker" data-notas=\'' . $notasJson . '\'><span class="tlbl">&#128680; &Uacute;LTIMO MOMENTO</span>'
