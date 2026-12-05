@@ -219,7 +219,7 @@ document.getElementById('btnimg').addEventListener('click',async function(){
 
 document.getElementById('btnfac').addEventListener('click',async function(){
   const btn=this,msg=document.getElementById('dlmsg');
-  btn.disabled=true; msg.style.display='block'; msg.textContent='generando poster de facciones...';
+  btn.disabled=true; msg.style.display='block'; msg.textContent='preparando poster...';
   const wrap=document.getElementById('igwrap');
   wrap.innerHTML='<div class="poster" id="igposter" style="margin:12px auto">'+
     '<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>'+
@@ -230,22 +230,25 @@ document.getElementById('btnfac').addEventListener('click',async function(){
     '</div>';
   wrap.style.display='block';
   window.scrollTo(0,0);
+  msg.textContent='generando imagen (puede tardar 30-60 seg)...';
   try{
-    const canvas=await html2canvas(document.getElementById('igposter'),{scale:2,backgroundColor:'#08090d',useCORS:true});
-    canvas.toBlob(function(blob){
+    const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout: usa captura de pantalla')),90000));
+    const canvas=await Promise.race([html2canvas(document.getElementById('igposter'),{scale:1.5,backgroundColor:'#08090d',useCORS:true,logging:false}),timeout]);
+    await new Promise((res,rej)=>canvas.toBlob(function(blob){
+      if(!blob){rej(new Error('blob vacio'));return}
       const a=document.createElement('a');
       a.href=URL.createObjectURL(blob);
       a.download='kt-worlds-meta-facciones.png';
       a.click();
       URL.revokeObjectURL(a.href);
-      msg.textContent='listo, revisa tus descargas';
-      btn.disabled=false;
-    },'image/png');
+      res();
+    },'image/png'));
+    msg.textContent='listo, revisa tus descargas';
   }catch(e){
-    msg.textContent='error: '+e.message;
-    btn.disabled=false;
+    msg.textContent='error: '+e.message+' — alternativa: captura de pantalla';
   }
   wrap.style.display='none';
+  btn.disabled=false;
 });
 </script>
 </body>
