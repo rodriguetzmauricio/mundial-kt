@@ -1088,6 +1088,7 @@ footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(
 <div id="dlmsg"></div>
 </div>
 </div>
+<div id="igwrap" style="display:none;position:fixed;inset:0;background:#08090d;overflow:auto;z-index:999"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const EVENTO='OCYmsVJfUvMj';
@@ -1236,22 +1237,19 @@ document.getElementById('btnimg').addEventListener('click',async function(){
 
 document.getElementById('btnfac').addEventListener('click',async function(){
   const btn=this,msg=document.getElementById('dlmsg');
-  const poster=document.querySelector('.poster');
-  const bloques=['#tbWrap','#facWrap','#ztlWrap'];
   btn.disabled=true; msg.style.display='block'; msg.textContent='generando poster de facciones...';
-  const poster2=document.createElement('div');
-  poster2.className='poster';
-  poster2.style.width=poster.offsetWidth+'px';
-  poster2.style.position='absolute';
-  poster2.style.left='-9999px';
-  poster2.innerHTML='<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>'+
+  const wrap=document.getElementById('igwrap');
+  wrap.innerHTML='<div class="poster" id="igposter" style="margin:12px auto">'+
+    '<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>'+
     '<h1><span class="sol">&#9876;</span> KT WORLDS 2026 &mdash; META FACCIONES</h1>'+
-    '<div class="sub">6 rondas de grupos &middot; Barcelona &middot; '+new Date().toLocaleDateString('es-AR')+'</div>'+
+    '<div class="sub">9 rondas &middot; Barcelona &middot; '+new Date().toLocaleDateString('es-AR')+'</div>'+
     document.getElementById('facWrap').innerHTML+
-    '<footer>Win% con empates = &#189; victoria &middot; Best Coast Pairings (bcp.gg) &middot; seleccion argentina &#127463;&#127474;</footer>';
-  document.body.appendChild(poster2);
+    '<footer>Win% con empates = &#189; victoria &middot; Best Coast Pairings (bcp.gg) &middot; seleccion argentina &#127463;&#127474;</footer>'+
+    '</div>';
+  wrap.style.display='block';
+  window.scrollTo(0,0);
   try{
-    const canvas=await html2canvas(poster2,{scale:2,backgroundColor:'#08090d',useCORS:true});
+    const canvas=await html2canvas(document.getElementById('igposter'),{scale:2,backgroundColor:'#08090d',useCORS:true});
     canvas.toBlob(function(blob){
       const a=document.createElement('a');
       a.href=URL.createObjectURL(blob);
@@ -1261,12 +1259,11 @@ document.getElementById('btnfac').addEventListener('click',async function(){
       msg.textContent='listo, revisa tus descargas';
       btn.disabled=false;
     },'image/png');
-    poster2.remove();
   }catch(e){
     msg.textContent='error: '+e.message;
     btn.disabled=false;
-    poster2.remove();
   }
+  wrap.style.display='none';
 });
 </script>
 </body>
