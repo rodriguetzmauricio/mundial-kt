@@ -1191,9 +1191,10 @@ async function cargar(){
     });
     document.getElementById('factb').innerHTML=frows;
 
-    // Tier list de zonas (promedio TP de sus jugadores)
+    // Tier list de zonas (promedio TP de sus jugadores, 9 rondas)
     const zon={};
-    for(const k in info){ const st=info[k]; zon[st.zn]=zon[st.zn]||{zona:st.zn,W:0,T:0,L:0,TP:0,n:0}; zon[st.zn].n++; zon[st.zn].W+=st.W; zon[st.zn].T+=st.T; zon[st.zn].L+=st.L; zon[st.zn].TP+=st.TP; }
+    for(const k in info){ const st=info[k]; zon[st.zn]=zon[st.zn]||{zona:st.zn,W:0,T:0,L:0,TP:0,n:0}; zon[st.zn].n++; }
+    for(const k in stAll){ const st=stAll[k]; const z=zon[st.zn]; if(!z) continue; z.W+=st.W; z.T+=st.T; z.L+=st.L; z.TP+=st.TP; }
     const zl=Object.values(zon).map(z=>({...z,wr:(z.W+0.5*z.T)/(z.W+z.T+z.L),prom:z.TP/z.n})).sort((a,b)=>b.wr-a.wr||b.TP-a.TP);
     const TIERS=[['S',.75],['A',.625],['B',.5],['C',.375],['D',.25],['E',-1]];
     const TCOL={S:'#5dd39e',A:'#74acdf',B:'#e5c07b',C:'#d19a66',D:'#e06c75',E:'#565d75'};
