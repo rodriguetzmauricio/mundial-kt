@@ -915,10 +915,10 @@ footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(
 <body>
 <div class="poster">
 <div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
-<h1><span class="sol">&#127942;</span> KT WORLDS 2026 &mdash; META JORNADA 1</h1>
+<h1><span class="sol">&#127942;</span> KT WORLDS 2026 &mdash; META (RONDAS 1-9)</h1>
 <div class="sub" id="sub">Cargando&hellip;</div>
 <div id="tiers"></div>
-<footer>Best Coast Pairings (bcp.gg) &middot; rondas 1-3 &middot; empates = &#189; victoria &middot; &#11088; facci&oacute;n de la selecci&oacute;n argentina &#127463;&#127474;</footer>
+<footer>Best Coast Pairings (bcp.gg) &middot; rondas 1-9 (grupos + bracket) &middot; empates = &#189; victoria &middot; &#11088; facci&oacute;n de la selecci&oacute;n argentina &#127463;&#127474;</footer>
 <div class="acciones">
 <button class="btnimg" id="btnimg">&#11015; Descargar imagen PNG</button>
 <div id="dlmsg"></div>
@@ -942,8 +942,9 @@ const TBG={S:'rgba(93,211,158,.18)',A:'rgba(116,172,223,.18)',B:'rgba(229,192,12
 async function cargar(){
   try{
     let par=[];
-    for(let rd=1;rd<=3;rd++){
+    for(let rd=1;rd<=11;rd++){
       const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500});
+      if(!res.data||!res.data.length) break;
       par=par.concat(res.data||[]);
     }
     const fac={};
@@ -976,7 +977,7 @@ async function cargar(){
     }
     document.getElementById('tiers').innerHTML=html;
     const partidas=par.filter(p=>p.isDone).length;
-    document.getElementById('sub').innerHTML='Rondas 1-3 &middot; '+partidas+' partidas &middot; '+Object.keys(fac).length+' facciones &middot; actualizado '+new Date().toLocaleTimeString('es-AR');
+    document.getElementById('sub').innerHTML='Rondas 1-'+Math.max(...par.map(p=>p.round||0))+' &middot; '+partidas+' partidas &middot; '+Object.keys(fac).length+' facciones &middot; actualizado '+new Date().toLocaleTimeString('es-AR');
   }catch(e){
     document.getElementById('sub').textContent='Error: '+e.message;
   }
@@ -1065,8 +1066,12 @@ footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(
 <thead><tr><th>Gr</th><th>1&ordm; clasificado</th><th>2&ordm; clasificado</th></tr></thead>
 <tbody id="tb"></tbody>
 </table>
-<div id="facWrap">
-<h2>&#9876; Facciones tras 6 rondas</h2>
+<h2>&#127942; Championship Bracket (records de las 9 rondas)</h2>
+<table>
+<thead><tr><th>#</th><th>Jugador</th><th>W-E-P</th><th>TP</th></tr></thead>
+<tbody id="brktb"></tbody>
+</table>
+<h2>&#9876; Facciones de la jornada completa</h2>
 <table>
 <thead><tr><th>#</th><th>Facci&oacute;n</th><th>Jug.</th><th>W-E-P</th><th>Win%</th></tr></thead>
 <tbody id="factb"></tbody>
@@ -1076,7 +1081,7 @@ footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(
 <h2>&#127758; Zonas por tier (jornada completa)</h2>
 <div id="ztl"></div>
 </div>
-<footer>Los 2 primeros de cada uno de los 16 grupos pasan al Championship Bracket (y clasifican al Mundial 2027). Calculado con pairings de Best Coast Pairings; en empates de TP el orden oficial puede variar por OW%. Sombreado = grupo con invicto. Tiers de zonas por win% con empates = &#189; victoria.</footer>
+<footer>Corte: top 2 de cada grupo tras 6 rondas (Championship Bracket, clasifican al Mundial 2027). Records del bracket calculados con pairings de Best Coast Pairings; en empates de TP el orden oficial puede variar por OW%. Tiers de zonas por win% con empates = &#189; victoria.</footer>
 <div class="acciones">
 <button class="btnimg" id="btnimg">&#11015; Descargar imagen PNG</button>
 <button class="btnimg" id="btnfac" style="background:var(--sol)">&#128247; Poster de facciones (IG)</button>
@@ -1097,50 +1102,69 @@ const TBG={S:'rgba(246,180,14,.16)',A:'rgba(93,211,158,.16)',B:'rgba(116,172,223
 
 async function cargar(){
   try{
+    const ev=await api('/events/'+EVENTO);
+    const hasta=ev.currentRound||9;
     const ros=await api('/events/'+EVENTO+'/players');
     const info={};
     for(const p of (ros.active||[])) info[p.id]={nom:(p.user.firstName||'')+' '+(p.user.lastName||''),g:p.groupID,zn:p.groupName||'',army:(p.faction&&p.faction.name)||'',W:0,T:0,L:0,TP:0,GP:0,opp:[]};
     let par=[];
-    for(let rd=1;rd<=6;rd++){
+    for(let rd=1;rd<=hasta;rd++){
       const res=await api('/pairings',{eventId:EVENTO,pairingType:'Pairing',round:rd,limit:500});
       par=par.concat(res.data||[]);
     }
-    for(const pr of par){
-      if(!pr.isDone) continue;
-      const m=pr.metaData||{};
-      [1,2].forEach(sl=>{
-        const k=pr['player'+sl+'Id'];
-        if(!k||!info[k]) return;
-        const st=info[k]; st.opp.push(pr['player'+(3-sl)+'Id']);
-        const r=m['p'+sl+'-gameResult'];
-        if(r===undefined||r===null) return;
-        st.GP+=+(m['p'+sl+'-gamePoints']||0);
-        if(r===2){st.W++;st.TP+=3}else if(r===1){st.T++;st.TP++}else st.L++;
-      });
-    }
-    for(const k in info){
-      const st=info[k]; let ow=0,n=0;
-      for(const o of st.opp){
-        if(!o||!info[o]) continue;
-        const o2=info[o], j2=o2.W+o2.T+o2.L;
-        if(j2>0){ let p=(o2.W+0.5*o2.T)/j2; if(p<0.33)p=0.33; ow+=p; n++ }
+    const par6=par.filter(p=>(p.round||0)<=6);
+    const calc=arr=>{
+      const st2={};
+      for(const k in info) st2[k]={...info[k],W:0,T:0,L:0,TP:0,GP:0,opp:[]};
+      for(const pr of arr){
+        if(!pr.isDone) continue;
+        const m=pr.metaData||{};
+        [1,2].forEach(sl=>{
+          const k=pr['player'+sl+'Id'];
+          if(!k||!st2[k]) return;
+          st2[k].opp.push(pr['player'+(3-sl)+'Id']);
+          const r=m['p'+sl+'-gameResult'];
+          if(r===undefined||r===null) return;
+          st2[k].GP+=+(m['p'+sl+'-gamePoints']||0);
+          if(r===2){st2[k].W++;st2[k].TP+=3}else if(r===1){st2[k].T++;st2[k].TP++}else st2[k].L++;
+        });
       }
-      st.ow=n>0?ow/n:0;
-    }
+      for(const k in st2){
+        const st=st2[k]; let ow=0,n=0;
+        for(const o of st.opp){
+          if(!o||!st2[o]) continue;
+          const o2=st2[o], j2=o2.W+o2.T+o2.L;
+          if(j2>0){ let p=(o2.W+0.5*o2.T)/j2; if(p<0.33)p=0.33; ow+=p; n++ }
+        }
+        st.ow=n>0?ow/n:0;
+      }
+      return st2;
+    };
+    const st6=calc(par6);
     const grupos={};
-    for(const k in info){ const st=info[k]; (grupos[st.g]=grupos[st.g]||[]).push({id:k,...st}) }
+    for(const k in st6){ const st=st6[k]; (grupos[st.g]=grupos[st.g]||[]).push({id:k,...st}) }
     let filas='';
     const gids=Object.keys(grupos).map(Number).sort((a,b)=>a-b);
+    const cutIds={};
     for(const g of gids){
       const tbl=grupos[g].sort((a,b)=>b.TP-a.TP||b.ow-a.ow||b.GP-a.GP);
       const c1=tbl[0],c2=tbl[1];
+      cutIds[c1.id]=1; cutIds[c2.id]=1;
       const celda=f=>'<td class="nom">'+f.nom+'<span class="zn">'+f.zn+' · '+f.army+'</span></td><td class="num">'+f.W+'-'+f.T+'-'+f.L+'</td><td class="num"><span class="tp">'+f.TP+'</span></td>';
       filas+='<tr'+((c1.L===0||c2.L===0)?' class="inv"':'')+'><td class="g">'+g+'</td>'+celda(c1)+celda(c2)+'</tr>';
     }
     document.getElementById('tb').innerHTML=filas;
-    document.getElementById('sub').innerHTML='32 clasificados al Championship Bracket &middot; 6 rondas de grupos &middot; actualizado '+new Date().toLocaleTimeString('es-AR')+' <span style="color:var(--win)">&#9679;</span>';
+    // Championship Bracket: records de las 9 rondas de los 32
+    const stAll=calc(par);
+    const brk=Object.keys(cutIds).map(k=>({id:k,...stAll[k]})).sort((a,b)=>b.TP-a.TP||b.ow-a.ow||b.GP-a.GP);
+    let brows='';
+    brk.forEach((f,i)=>{
+      brows+='<tr><td class="num">'+(i+1)+'</td><td class="nom">'+f.nom+'<span class="zn">G'+f.g+' · '+f.zn+' · '+f.army+'</span></td><td class="num">'+f.W+'-'+f.T+'-'+f.L+'</td><td class="num"><span class="tp">'+f.TP+'</span></td></tr>';
+    });
+    document.getElementById('brktb').innerHTML=brows;
+    document.getElementById('sub').innerHTML='32 clasificados &middot; Championship tras '+hasta+' rondas &middot; actualizado '+new Date().toLocaleTimeString('es-AR')+' <span style="color:var(--win)">&#9679;</span>';
 
-    // Facciones tras 6 rondas (todas las partidas terminadas)
+    // Facciones de la jornada completa (todas las partidas terminadas)
     const fac={};
     for(const pr of par){
       if(!pr.isDone) continue;
