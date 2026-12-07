@@ -2,11 +2,11 @@
     "evento": {
         "id": "OCYmsVJfUvMj",
         "nombre": "Kill Team - 2026 World Championships of Warhammer",
-        "rondaActual": 9,
+        "rondaActual": 11,
         "rondasTotal": 11,
         "ubicacion": "Barcelona, Spain"
     },
-    "actualizado": "2026-12-05T23:24:43+01:00",
+    "actualizado": "2026-12-07T11:49:23+01:00",
     "jugadores": [
         {
             "userId": "562HVCX5QQ",
@@ -115,16 +115,38 @@
                     "pts": 14,
                     "oppPts": 10,
                     "resultado": "W"
+                },
+                "10": {
+                    "ronda": 10,
+                    "mesa": 49,
+                    "oponente": "Olex \"sp3c\" Burdukovskii",
+                    "opPais": "Eastern Europe",
+                    "opArmy": "Spectre Squad",
+                    "army": "Deathwatch",
+                    "pts": 15,
+                    "oppPts": 12,
+                    "resultado": "W"
+                },
+                "11": {
+                    "ronda": 11,
+                    "mesa": 45,
+                    "oponente": "Huevón Gordo",
+                    "opPais": "Northern America",
+                    "opArmy": "Battleclade",
+                    "army": "Deathwatch",
+                    "pts": 4,
+                    "oppPts": 12,
+                    "resultado": "L"
                 }
             },
             "record": {
-                "W": 5,
+                "W": 6,
                 "T": 2,
-                "L": 2
+                "L": 3
             },
-            "tp": 17,
-            "gamePts": 108,
-            "jugados": 9
+            "tp": 20,
+            "gamePts": 127,
+            "jugados": 11
         },
         {
             "userId": "0DURX1M10P",
@@ -233,134 +255,38 @@
                     "pts": 7,
                     "oppPts": 9,
                     "resultado": "L"
-                }
-            },
-            "record": {
-                "W": 4,
-                "T": 1,
-                "L": 4
-            },
-            "tp": 13,
-            "gamePts": 112,
-            "jugados": 9
-        },
-        {
-            "userId": "141MGK84FK",
-            "nombre": "Luciano Ruben",
-            "grupo": "Group 12: South America",
-            "pais": "South America",
-            "equipo": "Kill Team Cordoba",
-            "faction": "Spectre Squad",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 109,
-                    "oponente": "Ben Schaefer",
-                    "opPais": "Northern America",
-                    "opArmy": "Fellgor Ravagers",
-                    "army": "Spectre Squad",
-                    "pts": 12,
-                    "oppPts": 16,
-                    "resultado": "L"
                 },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 105,
-                    "oponente": "James Loomis",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Goremongers",
-                    "army": "Spectre Squad",
-                    "pts": 12,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 106,
-                    "oponente": "Juan Ortega",
-                    "opPais": "Central America",
-                    "opArmy": "Murderwing",
-                    "army": "Spectre Squad",
-                    "pts": 11,
-                    "oppPts": 11,
-                    "resultado": "T"
-                },
-                "4": {
-                    "ronda": 4,
-                    "mesa": 107,
-                    "oponente": "Ola Widell",
-                    "opPais": "Northern Europe",
-                    "opArmy": "Battleclade",
-                    "army": "Spectre Squad",
-                    "pts": 13,
-                    "oppPts": 7,
-                    "resultado": "W"
-                },
-                "5": {
-                    "ronda": 5,
-                    "mesa": 105,
-                    "oponente": "Chase Starnes",
-                    "opPais": "Northern America",
-                    "opArmy": "Exodite Dragon Masters",
-                    "army": "Spectre Squad",
-                    "pts": 18,
-                    "oppPts": 10,
-                    "resultado": "W"
-                },
-                "6": {
-                    "ronda": 6,
-                    "mesa": 109,
-                    "oponente": "Ben Oles",
-                    "opPais": "Northern America",
-                    "opArmy": "Murderwing",
-                    "army": "Spectre Squad",
-                    "pts": 15,
-                    "oppPts": 12,
-                    "resultado": "W"
-                },
-                "7": {
-                    "ronda": 7,
-                    "mesa": 59,
-                    "oponente": "Braden Tennill",
-                    "opPais": "Northern America",
-                    "opArmy": "Hernkyn Yaegir",
-                    "army": "Spectre Squad",
-                    "pts": 12,
+                "10": {
+                    "ronda": 10,
+                    "mesa": 104,
+                    "oponente": "Fraser Hogg",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Sanctifiers",
+                    "army": "Chaos Cult",
+                    "pts": 17,
                     "oppPts": 13,
-                    "resultado": "L"
+                    "resultado": "W"
                 },
-                "8": {
-                    "ronda": 8,
-                    "mesa": 82,
-                    "oponente": "Matt Dondiego",
+                "11": {
+                    "ronda": 11,
+                    "mesa": 98,
+                    "oponente": "Nick Katchmer",
                     "opPais": "Northern America",
-                    "opArmy": "Murderwing",
-                    "army": "Spectre Squad",
-                    "pts": 4,
-                    "oppPts": 7,
-                    "resultado": "L"
-                },
-                "9": {
-                    "ronda": 9,
-                    "mesa": 86,
-                    "oponente": "Kacper Janik",
-                    "opPais": "Eastern Europe",
-                    "opArmy": "Raveners",
-                    "army": "Spectre Squad",
-                    "pts": 14,
+                    "opArmy": "Plague Marines",
+                    "army": "Chaos Cult",
+                    "pts": 18,
                     "oppPts": 11,
                     "resultado": "W"
                 }
             },
             "record": {
-                "W": 4,
+                "W": 6,
                 "T": 1,
                 "L": 4
             },
-            "tp": 13,
-            "gamePts": 111,
-            "jugados": 9
+            "tp": 19,
+            "gamePts": 147,
+            "jugados": 11
         },
         {
             "userId": "n16Jxo4sNI",
@@ -469,134 +395,38 @@
                     "pts": 9,
                     "oppPts": 12,
                     "resultado": "L"
-                }
-            },
-            "record": {
-                "W": 4,
-                "T": 1,
-                "L": 4
-            },
-            "tp": 13,
-            "gamePts": 108,
-            "jugados": 9
-        },
-        {
-            "userId": "LahTVdZxlJ24",
-            "nombre": "Diego Linares Font",
-            "grupo": "Group 13: South America",
-            "pais": "South America",
-            "equipo": "LudusGS Team",
-            "faction": "Fellgor Ravagers",
-            "dropped": false,
-            "rondas": {
-                "1": {
-                    "ronda": 1,
-                    "mesa": 119,
-                    "oponente": "Rodrigo Akore",
-                    "opPais": "Southern Europe",
-                    "opArmy": "Deathwatch",
-                    "army": "Fellgor Ravagers",
-                    "pts": 17,
-                    "oppPts": 15,
-                    "resultado": "W"
                 },
-                "2": {
-                    "ronda": 2,
-                    "mesa": 113,
-                    "oponente": "Ben Hall-Roberts",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Inquisitorial Agents",
-                    "army": "Fellgor Ravagers",
-                    "pts": 17,
-                    "oppPts": 14,
-                    "resultado": "W"
-                },
-                "3": {
-                    "ronda": 3,
-                    "mesa": 116,
-                    "oponente": "Izaak Meyerovich",
+                "10": {
+                    "ronda": 10,
+                    "mesa": 102,
+                    "oponente": "Zeke “The Freak” Kelly",
                     "opPais": "Northern America",
-                    "opArmy": "Chaos Cult",
-                    "army": "Fellgor Ravagers",
-                    "pts": 12,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "4": {
-                    "ronda": 4,
-                    "mesa": 119,
-                    "oponente": "Lukasz Wielgus",
-                    "opPais": "Eastern Europe",
-                    "opArmy": "Deathwatch",
-                    "army": "Fellgor Ravagers",
-                    "pts": 14,
-                    "oppPts": 17,
-                    "resultado": "L"
-                },
-                "5": {
-                    "ronda": 5,
-                    "mesa": 120,
-                    "oponente": "Kieran Leeks",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Wrecka Krew",
-                    "army": "Fellgor Ravagers",
-                    "pts": 7,
-                    "oppPts": 14,
-                    "resultado": "L"
-                },
-                "6": {
-                    "ronda": 6,
-                    "mesa": 117,
-                    "oponente": "Jonny Balkwill",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Wrecka Krew",
-                    "army": "Fellgor Ravagers",
-                    "pts": 19,
-                    "oppPts": 7,
+                    "opArmy": "Hearthkyn Salvagers",
+                    "army": "Wrecka Krew",
+                    "pts": 17,
+                    "oppPts": 8,
                     "resultado": "W"
                 },
-                "7": {
-                    "ronda": 7,
-                    "mesa": 64,
-                    "oponente": "Sjaak de Vlaming",
-                    "opPais": "Northern America",
-                    "opArmy": "Plague Marines",
-                    "army": "Fellgor Ravagers",
-                    "pts": 12,
-                    "oppPts": 15,
-                    "resultado": "L"
-                },
-                "8": {
-                    "ronda": 8,
-                    "mesa": 76,
-                    "oponente": "Rob Smith",
-                    "opPais": "United Kingdom",
-                    "opArmy": "Nemesis Claw",
-                    "army": "Fellgor Ravagers",
-                    "pts": 9,
-                    "oppPts": 16,
-                    "resultado": "L"
-                },
-                "9": {
-                    "ronda": 9,
-                    "mesa": 87,
-                    "oponente": "Goon Lord",
-                    "opPais": "Caribbean",
-                    "opArmy": "Angels of Death",
-                    "army": "Fellgor Ravagers",
+                "11": {
+                    "ronda": 11,
+                    "mesa": 99,
+                    "oponente": "Nicolas Maucotel",
+                    "opPais": "Western Europe",
+                    "opArmy": "Celestian Insidiants",
+                    "army": "Wrecka Krew",
                     "pts": 15,
                     "oppPts": 12,
                     "resultado": "W"
                 }
             },
             "record": {
-                "W": 4,
-                "T": 0,
-                "L": 5
+                "W": 6,
+                "T": 1,
+                "L": 4
             },
-            "tp": 12,
-            "gamePts": 122,
-            "jugados": 9
+            "tp": 19,
+            "gamePts": 140,
+            "jugados": 11
         },
         {
             "userId": "GT09t4Hd77",
@@ -705,16 +535,318 @@
                     "pts": 14,
                     "oppPts": 15,
                     "resultado": "L"
+                },
+                "10": {
+                    "ronda": 10,
+                    "mesa": 70,
+                    "oponente": "David Hong",
+                    "opPais": "Northern America",
+                    "opArmy": "Blades of Khaine",
+                    "army": "Exaction Squad",
+                    "pts": 14,
+                    "oppPts": 12,
+                    "resultado": "W"
+                },
+                "11": {
+                    "ronda": 11,
+                    "mesa": 64,
+                    "oponente": "Matthew Sternes",
+                    "opPais": "Australia and New Zealand",
+                    "opArmy": "Celestian Insidiants",
+                    "army": "Exaction Squad",
+                    "pts": 15,
+                    "oppPts": 12,
+                    "resultado": "W"
                 }
             },
             "record": {
-                "W": 4,
+                "W": 6,
                 "T": 0,
                 "L": 5
             },
-            "tp": 12,
-            "gamePts": 111,
-            "jugados": 9
+            "tp": 18,
+            "gamePts": 140,
+            "jugados": 11
+        },
+        {
+            "userId": "141MGK84FK",
+            "nombre": "Luciano Ruben",
+            "grupo": "Group 12: South America",
+            "pais": "South America",
+            "equipo": "Kill Team Cordoba",
+            "faction": "Spectre Squad",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 109,
+                    "oponente": "Ben Schaefer",
+                    "opPais": "Northern America",
+                    "opArmy": "Fellgor Ravagers",
+                    "army": "Spectre Squad",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 105,
+                    "oponente": "James Loomis",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Goremongers",
+                    "army": "Spectre Squad",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 106,
+                    "oponente": "Juan Ortega",
+                    "opPais": "Central America",
+                    "opArmy": "Murderwing",
+                    "army": "Spectre Squad",
+                    "pts": 11,
+                    "oppPts": 11,
+                    "resultado": "T"
+                },
+                "4": {
+                    "ronda": 4,
+                    "mesa": 107,
+                    "oponente": "Ola Widell",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Battleclade",
+                    "army": "Spectre Squad",
+                    "pts": 13,
+                    "oppPts": 7,
+                    "resultado": "W"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 105,
+                    "oponente": "Chase Starnes",
+                    "opPais": "Northern America",
+                    "opArmy": "Exodite Dragon Masters",
+                    "army": "Spectre Squad",
+                    "pts": 18,
+                    "oppPts": 10,
+                    "resultado": "W"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 109,
+                    "oponente": "Ben Oles",
+                    "opPais": "Northern America",
+                    "opArmy": "Murderwing",
+                    "army": "Spectre Squad",
+                    "pts": 15,
+                    "oppPts": 12,
+                    "resultado": "W"
+                },
+                "7": {
+                    "ronda": 7,
+                    "mesa": 59,
+                    "oponente": "Braden Tennill",
+                    "opPais": "Northern America",
+                    "opArmy": "Hernkyn Yaegir",
+                    "army": "Spectre Squad",
+                    "pts": 12,
+                    "oppPts": 13,
+                    "resultado": "L"
+                },
+                "8": {
+                    "ronda": 8,
+                    "mesa": 82,
+                    "oponente": "Matt Dondiego",
+                    "opPais": "Northern America",
+                    "opArmy": "Murderwing",
+                    "army": "Spectre Squad",
+                    "pts": 4,
+                    "oppPts": 7,
+                    "resultado": "L"
+                },
+                "9": {
+                    "ronda": 9,
+                    "mesa": 86,
+                    "oponente": "Kacper Janik",
+                    "opPais": "Eastern Europe",
+                    "opArmy": "Raveners",
+                    "army": "Spectre Squad",
+                    "pts": 14,
+                    "oppPts": 11,
+                    "resultado": "W"
+                },
+                "10": {
+                    "ronda": 10,
+                    "mesa": 81,
+                    "oponente": "Joan Molar",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Exaction Squad",
+                    "army": "Spectre Squad",
+                    "pts": 11,
+                    "oppPts": 11,
+                    "resultado": "T"
+                },
+                "11": {
+                    "ronda": 11,
+                    "mesa": 77,
+                    "oponente": "Andrés Martín",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Spectre Squad",
+                    "army": "Spectre Squad",
+                    "pts": 9,
+                    "oppPts": 7,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 5,
+                "T": 2,
+                "L": 4
+            },
+            "tp": 17,
+            "gamePts": 131,
+            "jugados": 11
+        },
+        {
+            "userId": "LahTVdZxlJ24",
+            "nombre": "Diego Linares Font",
+            "grupo": "Group 13: South America",
+            "pais": "South America",
+            "equipo": "LudusGS Team",
+            "faction": "Fellgor Ravagers",
+            "dropped": false,
+            "rondas": {
+                "1": {
+                    "ronda": 1,
+                    "mesa": 119,
+                    "oponente": "Rodrigo Akore",
+                    "opPais": "Southern Europe",
+                    "opArmy": "Deathwatch",
+                    "army": "Fellgor Ravagers",
+                    "pts": 17,
+                    "oppPts": 15,
+                    "resultado": "W"
+                },
+                "2": {
+                    "ronda": 2,
+                    "mesa": 113,
+                    "oponente": "Ben Hall-Roberts",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Inquisitorial Agents",
+                    "army": "Fellgor Ravagers",
+                    "pts": 17,
+                    "oppPts": 14,
+                    "resultado": "W"
+                },
+                "3": {
+                    "ronda": 3,
+                    "mesa": 116,
+                    "oponente": "Izaak Meyerovich",
+                    "opPais": "Northern America",
+                    "opArmy": "Chaos Cult",
+                    "army": "Fellgor Ravagers",
+                    "pts": 12,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "4": {
+                    "ronda": 4,
+                    "mesa": 119,
+                    "oponente": "Lukasz Wielgus",
+                    "opPais": "Eastern Europe",
+                    "opArmy": "Deathwatch",
+                    "army": "Fellgor Ravagers",
+                    "pts": 14,
+                    "oppPts": 17,
+                    "resultado": "L"
+                },
+                "5": {
+                    "ronda": 5,
+                    "mesa": 120,
+                    "oponente": "Kieran Leeks",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Wrecka Krew",
+                    "army": "Fellgor Ravagers",
+                    "pts": 7,
+                    "oppPts": 14,
+                    "resultado": "L"
+                },
+                "6": {
+                    "ronda": 6,
+                    "mesa": 117,
+                    "oponente": "Jonny Balkwill",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Wrecka Krew",
+                    "army": "Fellgor Ravagers",
+                    "pts": 19,
+                    "oppPts": 7,
+                    "resultado": "W"
+                },
+                "7": {
+                    "ronda": 7,
+                    "mesa": 64,
+                    "oponente": "Sjaak de Vlaming",
+                    "opPais": "Northern America",
+                    "opArmy": "Plague Marines",
+                    "army": "Fellgor Ravagers",
+                    "pts": 12,
+                    "oppPts": 15,
+                    "resultado": "L"
+                },
+                "8": {
+                    "ronda": 8,
+                    "mesa": 76,
+                    "oponente": "Rob Smith",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Nemesis Claw",
+                    "army": "Fellgor Ravagers",
+                    "pts": 9,
+                    "oppPts": 16,
+                    "resultado": "L"
+                },
+                "9": {
+                    "ronda": 9,
+                    "mesa": 87,
+                    "oponente": "Goon Lord",
+                    "opPais": "Caribbean",
+                    "opArmy": "Angels of Death",
+                    "army": "Fellgor Ravagers",
+                    "pts": 15,
+                    "oppPts": 12,
+                    "resultado": "W"
+                },
+                "10": {
+                    "ronda": 10,
+                    "mesa": 79,
+                    "oponente": "Matt Dondiego",
+                    "opPais": "Northern America",
+                    "opArmy": "Murderwing",
+                    "army": "Fellgor Ravagers",
+                    "pts": 14,
+                    "oppPts": 18,
+                    "resultado": "L"
+                },
+                "11": {
+                    "ronda": 11,
+                    "mesa": 82,
+                    "oponente": "Tom Cardy",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Angels of Death",
+                    "army": "Fellgor Ravagers",
+                    "pts": 16,
+                    "oppPts": 10,
+                    "resultado": "W"
+                }
+            },
+            "record": {
+                "W": 5,
+                "T": 0,
+                "L": 6
+            },
+            "tp": 15,
+            "gamePts": 152,
+            "jugados": 11
         },
         {
             "userId": "CYfSufrOvIR4",
@@ -823,16 +955,38 @@
                     "pts": 12,
                     "oppPts": 18,
                     "resultado": "L"
+                },
+                "10": {
+                    "ronda": 10,
+                    "mesa": 122,
+                    "oponente": "Calum MacEwan",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Goremongers",
+                    "army": "Tempestus Aquilons",
+                    "pts": 12,
+                    "oppPts": 17,
+                    "resultado": "L"
+                },
+                "11": {
+                    "ronda": 11,
+                    "mesa": 130,
+                    "oponente": "Lachlan McVicar",
+                    "opPais": "Australia and New Zealand",
+                    "opArmy": "Brood Brothers",
+                    "army": "Tempestus Aquilons",
+                    "pts": 14,
+                    "oppPts": 14,
+                    "resultado": "T"
                 }
             },
             "record": {
                 "W": 3,
-                "T": 0,
-                "L": 6
+                "T": 1,
+                "L": 7
             },
-            "tp": 9,
-            "gamePts": 116,
-            "jugados": 9
+            "tp": 10,
+            "gamePts": 142,
+            "jugados": 11
         },
         {
             "userId": "0sF3kzWcxr",
@@ -941,16 +1095,38 @@
                     "pts": 8,
                     "oppPts": 19,
                     "resultado": "L"
+                },
+                "10": {
+                    "ronda": 10,
+                    "mesa": 125,
+                    "oponente": "Jason Guthrie",
+                    "opPais": "Northern Europe",
+                    "opArmy": "Scout Squad",
+                    "army": "Imperial Navy Breachers",
+                    "pts": 17,
+                    "oppPts": 13,
+                    "resultado": "W"
+                },
+                "11": {
+                    "ronda": 11,
+                    "mesa": 115,
+                    "oponente": "Aaron Arevalo",
+                    "opPais": "Northern America",
+                    "opArmy": "Vespid Stingwings",
+                    "army": "Imperial Navy Breachers",
+                    "pts": 11,
+                    "oppPts": 13,
+                    "resultado": "L"
                 }
             },
             "record": {
-                "W": 2,
+                "W": 3,
                 "T": 1,
-                "L": 6
+                "L": 7
             },
-            "tp": 7,
-            "gamePts": 94,
-            "jugados": 9
+            "tp": 10,
+            "gamePts": 122,
+            "jugados": 11
         },
         {
             "userId": "y5izywFiCd9N",
@@ -1059,16 +1235,38 @@
                     "pts": 9,
                     "oppPts": 15,
                     "resultado": "L"
+                },
+                "10": {
+                    "ronda": 10,
+                    "mesa": 144,
+                    "oponente": "Logan Coleman",
+                    "opPais": "Northern America",
+                    "opArmy": "Battleclade",
+                    "army": "Wolf Scouts",
+                    "pts": 13,
+                    "oppPts": 11,
+                    "resultado": "W"
+                },
+                "11": {
+                    "ronda": 11,
+                    "mesa": 141,
+                    "oponente": "Ben Halliwell",
+                    "opPais": "United Kingdom",
+                    "opArmy": "Raveners",
+                    "army": "Wolf Scouts",
+                    "pts": 9,
+                    "oppPts": 10,
+                    "resultado": "L"
                 }
             },
             "record": {
-                "W": 2,
+                "W": 3,
                 "T": 0,
-                "L": 7
+                "L": 8
             },
-            "tp": 6,
-            "gamePts": 83,
-            "jugados": 9
+            "tp": 9,
+            "gamePts": 105,
+            "jugados": 11
         },
         {
             "userId": "XM46YMDLP0",
@@ -1177,16 +1375,38 @@
                     "pts": 6,
                     "oppPts": 16,
                     "resultado": "L"
+                },
+                "10": {
+                    "ronda": 10,
+                    "mesa": 143,
+                    "oponente": "Juan Ortega",
+                    "opPais": "Central America",
+                    "opArmy": "Murderwing",
+                    "army": "Sanctifiers",
+                    "pts": 14,
+                    "oppPts": 13,
+                    "resultado": "W"
+                },
+                "11": {
+                    "ronda": 11,
+                    "mesa": 140,
+                    "oponente": "Sebastian Gamarra",
+                    "opPais": "Eastern Asia",
+                    "opArmy": "Celestian Insidiants",
+                    "army": "Sanctifiers",
+                    "pts": 11,
+                    "oppPts": 11,
+                    "resultado": "T"
                 }
             },
             "record": {
-                "W": 1,
-                "T": 0,
+                "W": 2,
+                "T": 1,
                 "L": 8
             },
-            "tp": 3,
-            "gamePts": 82,
-            "jugados": 9
+            "tp": 7,
+            "gamePts": 107,
+            "jugados": 11
         }
     ]
 }

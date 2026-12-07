@@ -67,16 +67,16 @@ const PELEADOS = 29;
  * la barra roja de arriba. Vacio = no se muestra la barra.
  */
 const NOTICIAS = [
-    'DIA 2 AL ROJO VIVO: la seleccion entra a la ronda 5 con Franco Emiliozzi 3-0-1 como bandera y el 2do puesto del grupo 6 en la mesa 🇦🇷🔥',
-    'SE CUMPLIO EL PRESAGIO: Paul Brumby, el ponja de las etiquetas ajenas, derrota a Franco 9-7 en la ronda 4 — el grupo 6 queda en vilo 😤',
-    'PARTIDAZO EN LA MESA 120: Diego Linares (6 TP, el mejor OW% del grupo 13) contra Kieran Leeks (9 TP) — el boleto al Championship se juega AHÍ 💥',
-    'DE FIESTA A FIESTA: Valentino Santoro sigue divirtiendose y sumando experiencia para la seleccion — lo que queda del mundial es puro amor por el hobby 🎉🇦🇷',
-    'REPASO DEL MISTERIO: se confirmo que el rival de la mesa 141 jugo TODA la jornada 1 con etiquetas de papel — la UEFA antitrampas sigue sumando evidencia 😱',
-    'ORDEN Y PROGRESO: Irala y Tapia llegaron por fin a un acuerdo — la inclusion problematica se canjea por una caja de Quilmes y dos milongas 🤝🍺',
-    'LA MAQUINA DE LUF: Sebastian del Castillo responde al 0-1 inicial con 32 puntos en dos rondas y pelea hasta el final en el grupo 16 💪',
-    'CONTEO OFICIAL DE PELADOS: se mantiene en 29 pese a dos avistamientos no confirmados cerca del stand de pinturas 🥚🕵️',
-    'JUAMPI Y LA VENGANZA: tras el marroqui no confirmado de las afueras, Juampi promete "cerrar el mundial con dignidad" — el grupo 1 mira 👀',
-    'RECUERDO DORADO: el 20-9 de Lucas Hrubisiuk a Aaron Fleming sigue siendo el arrastre de la seleccion en lo que va del torneo 💥🇦🇷',
+    'CIERRE HISTORICO: el mundial termino en Barcelona — la seleccion argentina cerro con 45 victorias, 9 empates y 144 TP en 110 partidas 🇦🇷🏆',
+    'FRANCO TOP 25% MUNDIAL: Franco Emiliozzi cerro 6-2-3 con 20 TP y el puesto 67 de 299 — el mejor argentino del torneo y veterano de 2025 ⭐',
+    'NOS VENIMOS ARRIBA: Lucas, Seb y Luciano cerraron 13 TP cada uno — Lucas con un 18-11 a Katchmer (la mejor faccion del meta) y Seb con la paliza 17-2 🇦🇷💥',
+    'JUAMPI Y EL GOLPEZASO: cerro el mundial 2-2 en el bracket, incluido un 14-12 a David Hong — el lider del grupo 10 que llegaba 8-0-1 😱',
+    'VETERANOS MEJORADOS: los 3 que jugaron el Mundial 2025 (Lucas 60, Franco 91 y Luciano 116 de 138) mejoraron su posicion porcentual en 2026 📈',
+    'CAMPEON MUNDIAL: Alberto "Java" (Hernkyn Yaegir) gano la final contra Alejandro "Netra" — y se lleva el boleto directo a 2027 🏆',
+    'LA SELECCION Y 2027: ninguno paso el corte del Championship, pero el World Bracket deja escuela: 45 victorias y la base armada para la clasificatoria 🎯',
+    'GOON LORD CAIDO: Diego Linares cerro 16-10 contra Tom Cardy y dejara para la historia el 15-12 sobre "Goon Lord" 😂',
+    'LOS PELADOS CIERRAN EL CONTADOR: 29 pelados confirmados durante todo el evento — ningun avistamiento nuevo en la premiacion 🥚🕵️',
+    'NOS VEMOS EN 2027: la seleccion entera agradece el aliento del grupo de WhatsApp — cada mensaje llego a Barcelona 🇦🇷❤️',
 ];
 
 /** Imagenes grupales para la pagina de figus. */
@@ -423,6 +423,7 @@ $horariosHtml
 <a class="btnfac" href="figus.html" style="display:inline-block;text-decoration:none">&#129513; Figus de la Selecci&oacute;n</a>
 <a class="btnfac" href="tiers.html" style="display:inline-block;text-decoration:none">&#128248; Poster de tiers (para IG)</a>
 <a class="btnfac" href="topcut.html" style="display:inline-block;text-decoration:none">&#127942; Top Cut</a>
+<a class="btnfac" href="seleccion.html" style="display:inline-block;text-decoration:none;border-color:var(--sol)">&#127765; Resumen final</a>
 </div>
 <div id="facsec" style="display:none">
 <table>
@@ -1010,8 +1011,176 @@ document.getElementById('btnimg').addEventListener('click',async function(){
 HTML;
 }
 /**
- * Poster del Top Cut: los 32 clasificados al Championship Bracket,
- * agrupados por tier de TP. Datos en vivo (rondas 1-6).
+ * Resumen final por jugador de la seleccion (snapshot del torneo cerrado)
+ * con comparacion vs el Mundial 2025.
+ */
+function generarSeleccionHtml(): string
+{
+    $sel = json_encode(SELECCION_FINAL(), JSON_UNESCAPED_UNICODE);
+    $tot = json_encode(SELECCION_TOTALES(), JSON_UNESCAPED_UNICODE);
+    return <<<HTML
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selecci&oacute;n Argentina &mdash; Mundial Kill Team 2026 (final)</title>
+<style>
+:root{--bg:#0f1117;--panel:#161925;--line:#262a3c;--txt:#e8eaf2;--mut:#98a0b8;--win:#5dd39e;--loss:#e06c75;--tie:#e5c07b;--celeste:#74acdf;--sol:#f6b40e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,'Segoe UI',Arial}
+.flag{display:flex;height:8px}
+.flag span{flex:1}
+.flag .f1,.flag .f3{background:var(--celeste)}
+.flag .f2{background:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:20px 14px}
+h1{font-size:21px;margin:6px 0 2px}
+h1 .sol{color:var(--sol)}
+.meta{color:var(--mut);font-size:12.5px;margin-bottom:14px}
+.resumen{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.chip{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--celeste);border-radius:9px;padding:8px 16px;text-align:center;min-width:86px}
+.chip b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.chip span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.chip.w b{color:var(--win)}.chip.t b{color:var(--tie)}.chip.l b{color:var(--loss)}.chip.tp{border-top-color:var(--sol)}.chip.tp b{color:var(--sol)}
+.card{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--celeste);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.card img{width:96px;height:96px;border-radius:10px;object-fit:cover;border:2px solid var(--line);flex-shrink:0}
+.card .cuerpo{flex:1;min-width:0}
+.card h3{margin:0;font-size:16.5px}
+.card .sub{color:var(--mut);font-size:12.5px;margin:1px 0 8px}
+.card .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}
+.card .stats b{font-size:15px}
+.card .vet{font-size:12px;color:var(--sol);background:rgba(246,180,14,.08);border:1px solid rgba(246,180,14,.3);border-radius:7px;padding:4px 9px;display:inline-block;margin-bottom:8px}
+.card .nota{font-size:13px;margin-bottom:8px}
+.card .rondas{font-size:12px;color:var(--mut);line-height:1.7}
+.card .rondas .W{color:var(--win)}.card .rondas .T{color:var(--tie)}.card .rondas .L{color:var(--loss)}
+.card .extra{font-size:12px;color:var(--mut);margin-top:6px}
+.mensaje{background:rgba(116,172,223,.08);border:1px solid var(--celeste);border-radius:12px;padding:16px 18px;font-size:14px}
+.podio{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:13px}
+.podio b{color:var(--sol)}
+footer{color:var(--mut);font-size:11.5px;margin-top:20px}
+footer a{color:var(--celeste)}
+</style>
+</head>
+<body>
+<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+<div class="wrap">
+<h1><span class="sol">&#127942;</span> Mundial Kill Team 2026 &mdash; Selecci&oacute;n Argentina <span class="sol">&#127765;</span></h1>
+<div class="meta">Cierre final &middot; 11 rondas &middot; Barcelona &middot; 3 al 6 de diciembre &middot; 299 jugadores</div>
+<div class="resumen" id="resumen"></div>
+<div class="podio" id="podio"></div>
+<div id="cards"></div>
+<div class="mensaje" id="mensaje"></div>
+<footer><a href="index.html">&#8592; Tabla de la selecci&oacute;n</a> &middot; Datos: Best Coast Pairings (bcp.gg) &middot; Posiciones calculadas sobre las 11 rondas del torneo completo</footer>
+</div>
+<script>
+const SEL=$sel;
+const TOT=$tot;
+document.getElementById('resumen').innerHTML=
+  '<div class="chip w"><b>'+TOT.w+'</b><span>Victorias</span></div>'+
+  '<div class="chip t"><b>'+TOT.e+'</b><span>Empates</span></div>'+
+  '<div class="chip l"><b>'+TOT.p+'</b><span>Derrotas</span></div>'+
+  '<div class="chip tp"><b>'+TOT.tp+'</b><span>TP total</span></div>'+
+  '<div class="chip tp"><b>'+TOT.gp+'</b><span>Pts juego</span></div>';
+document.getElementById('podio').innerHTML=
+  '&#127941; Campe&oacute;n mundial: <b>Alberto "Java"</b> (Hernkyn Yaegir, Kt Alifornia) &mdash; le gano la final a <b>Alejandro "Netra"</b> (Angels of Death), subcampe&oacute;n.'+
+  '<br><span style="color:var(--mut);font-size:12px">Nuestro mejor puesto: Franco Emiliozzi, 67&ordm; de 299 en la tabla general.</span>';
+for(const j of SEL){
+  const div=document.createElement('div');
+  div.className='card';
+  let r='';
+  j.r.forEach((g,i)=>{
+    const c=g[0];
+    r+='<b class="'+c+'">'+c+'</b>'+g.slice(1)+(i<j.r.length-1?' &nbsp;·&nbsp; ':'');
+  });
+  div.innerHTML='<img src="'+j.figu+'" alt="'+j.nombre+'">'+
+    '<div class="cuerpo"><h3>'+j.nombre+'</h3>'+
+    '<div class="sub">'+j.equipo+' · '+j.army+'</div>'+
+    '<div class="stats"><span><b>'+j.w+'-'+j.e+'-'+j.p+'</b> W-E-P</span><span>TP <b>'+j.tp+'</b></span><span>Pts <b>'+j.gp+'</b></span><span>Puesto <b>'+j.puesto+'&ordm;</b> de 299</span></div>'+
+    (j.vet?'<span class="vet">'+j.vet+'</span>':'')+
+    '<div class="nota">'+j.nota+'</div>'+
+    '<div class="rondas">'+r+'</div>'+
+    '<div class="extra">'+j.extra+'</div>'+
+    '</div>';
+  document.getElementById('cards').appendChild(div);
+}
+document.getElementById('mensaje').innerHTML=
+  '<b>&#127765; De parte de toda la comunidad de Kill Team Argentina:</b><br>'+
+  'Los 10 representaron a la celeste y blanca en el torneo m&aacute;s duro del planeta: 299 jugadores, 11 rondas, '+
+  'mesas contra lo mejor de cada pa&iacute;s. Trajimos <b>45 victorias</b>, palizas hist&oacute;ricas, partidas por un punto y '+
+  'un 20 TP de Franco que nos deja el pecho inflado. Los tres veteranos mejoraron respecto a 2025 y los debutantes se '+
+  'llevan una escuela entera. <b>Se viene el Mundial 2027</b> &mdash; con esta base, vamos por el Championship Bracket.';
+</script>
+</body>
+</html>
+HTML;
+}
+
+/** Datos finales por jugador (torneo cerrado). */
+function SELECCION_FINAL(): array
+{
+    return [
+        ['nombre'=>'Franco Emiliozzi Regueira','equipo'=>'Oktoberol','army'=>'Deathwatch','figu'=>'figus/franco-emiliozzi-regueira.jpeg','w'=>6,'e'=>2,'p'=>3,'tp'=>20,'gp'=>127,'puesto'=>67,
+         'r'=>['W15-6 vs Dylan DePriest','W11-10 vs mario hernandez','W17-13 vs Joakim Fong','L7-9 vs Paul Brumby','L7-14 vs K. "Fasol" Sotniczuk','E12-12 vs Didac','W14-12 vs J. "spoon" Lyons','E11-11 vs James Loomis','W14-10 vs S. de Vlaming','W15-12 vs Olex "sp3c" B.','L4-12 vs Huevon Gordo'],
+         'nota'=>'El estandarte de la seleccion: 20 TP y top 25% del mundial (67 de 299). Arranco 3-0 y fue el mejor argentino de punta a punta.',
+         'vet'=>'Veterano del Mundial 2025: termino 91 de 138 (66% del ranking) con Warp Coven. Este ano, con Deathwatch, subio al 22% del ranking (67 de 299): mejor posicion en un torneo el doble de grande.',
+         'extra'=>'Sus dos empates (12-12 y 11-11) se podrian haber transformado en 4 TP mas con un dado distinto. El futuro del puesto lo tiene el.'],
+        ['nombre'=>'Lucas Hrubisiuk','equipo'=>'Errantes del Oeste','army'=>'Chaos Cult','figu'=>'figus/lucas-hrubisiuk.jpeg','w'=>6,'e'=>1,'p'=>4,'tp'=>19,'gp'=>147,'puesto'=>91,
+         'r'=>['E15-15 vs Harper Thompson','L12-16 vs Orion Wilfong','W20-9 vs Aaron Fleming','L8-15 vs Emil Ovesen','L10-16 vs Kyle Hoffhines','W14-8 vs Andrei Ramirez','W14-13 vs Robert Smith','W12-7 vs Rodrigo Akore','L7-9 vs Joseph Gallo','W17-13 vs Fraser Hogg','W18-11 vs Nick Katchmer'],
+         'nota'=>'Cerro el mundial con 3 victorias en las ultimas 4 rondas, incluido un 18-11 a Nick Katchmer (de la mejor faccion del meta, XV26 al 61%).',
+         'vet'=>'Veterano del Mundial 2025: termino 60 de 138 (43% del ranking). Este ano 91 de 299 (30%): mejoro posicion porcentual y trajo los 147 puntos de juego mas altos de la seleccion.',
+         'extra'=>'Su 20-9 contra Aaron Fleming sigue siendo el arrastre mas grande de la seleccion en todo el torneo.'],
+        ['nombre'=>'Sebastián del Castillo','equipo'=>'LUF Argentina','army'=>'Wrecka Krew','figu'=>'figus/sebastian-del-castillo.jpeg','w'=>6,'e'=>1,'p'=>4,'tp'=>19,'gp'=>140,'puesto'=>93,
+         'r'=>['L11-14 vs Sam Mule','W18-3 vs Elliott Rushton','W14-7 vs Clement Guihard','L4-19 vs Matija Mandurov','L9-15 vs ryan hagedorn','E12-12 vs Connor Meecham','W14-13 vs John Luellen','W17-2 vs Gregory Evevsky','L9-12 vs Benjamin Scott','W17-8 vs Z. "The Freak" Kelly','W15-12 vs N. Maucotel'],
+         'nota'=>'Cerroc 3 de las ultimas 4 rondas con victoria. Su 17-2 contra Evevsky es la paliza de la seleccion en el torneo y una de las mejores del mundial.',
+         'vet'=>'',
+         'extra'=>'Debutante mundialista que comparte LUF Argentina con los 20 TP de Franco. Proxima temporada: cuidar el arranque (cayo en R1 y R4) y el resto viene solo.'],
+        ['nombre'=>'Juampi Rodriguez','equipo'=>'LUF Argentina','army'=>'Exaction Squad','figu'=>'figus/juampi-rodriguez.jpeg','w'=>6,'e'=>0,'p'=>5,'tp'=>18,'gp'=>140,'puesto'=>123,
+         'r'=>['W18-7 vs Matt Dondiego','L9-18 vs Michal Matejuk','L11-16 vs Robert Smith','W17-6 vs Aaron Arevalo','L11-17 vs M. Castañera','W14-4 vs Sebastian Gamarra','W14-12 vs J. Szymanowski','L3-17 vs Paul Crumrine','L14-15 vs Chase Starnes','W14-12 vs David Hong','W15-12 vs Matthew Sternes'],
+         'nota'=>'Cerro con 2 triunfos seguidos, incluido un 14-12 contra David Hong: el lider del grupo 10, que llegaba 8-0-1 al cruce.',
+         'vet'=>'',
+         'extra'=>'Cero empates: 6 victorias y 5 derrotas, siempre a todo o nada. Sus partidas se resolvieron por margenes chicos: la diferencia la va a poner la experiencia.'],
+        ['nombre'=>'Luciano Ruben','equipo'=>'Kill Team Cordoba','army'=>'Spectre Squad','figu'=>'figus/luciano-ruben.jpeg','w'=>5,'e'=>2,'p'=>4,'tp'=>17,'gp'=>131,'puesto'=>135,
+         'r'=>['L12-16 vs Ben Schaefer','L12-16 vs James Loomis','E11-11 vs Juan Ortega','W13-7 vs Ola Widell','W18-10 vs Chase Starnes','W15-12 vs Ben Oles','L12-13 vs B. Tennill','L4-7 vs Matt Dondiego','W14-11 vs Kacper Janik','E11-11 vs Joan Molar','W9-7 vs Andres Martin'],
+         'nota'=>'La victoria de la jornada 5 (18-10) y un cierre dignisimo con 9-7 contra Andres Martin.',
+         'vet'=>'Veterano del Mundial 2025: termino 116 de 138 (84% del ranking) con Nemesis Claw. Este ano, con Spectre Squad, subio al 45% del ranking (135 de 299): un salto enorme.',
+         'extra'=>'El que mejor conoce el formato de Mundiales de la seleccion. Eso vale oro para 2027.'],
+        ['nombre'=>'Diego Linares Font','equipo'=>'LudusGS Team','army'=>'Fellgor Ravagers','figu'=>'figus/diego-linares-font.jpeg','w'=>5,'e'=>0,'p'=>6,'tp'=>15,'gp'=>152,'puesto'=>182,
+         'r'=>['W17-15 vs Rodrigo Akore','W17-14 vs Ben Hall-Roberts','L12-16 vs Izaak Meyerovich','L14-17 vs Lukasz Wielgus','L7-14 vs Kieran Leeks','W19-7 vs Jonny Balkwill','L12-15 vs S. de Vlaming','L9-16 vs Rob Smith','W15-12 vs Goon Lord','L14-18 vs Matt Dondiego','W16-10 vs Tom Cardy'],
+         'nota'=>'Los 152 puntos de juego mas altos de la seleccion y el mejor Fellgor Ravagers del mundial (59% winrate, tier A). Su grupo fue de los mas duros y nunca bajo los brazos.',
+         'vet'=>'',
+         'extra'=>'Le gano 15-12 a "Goon Lord" (si, ese es su nick en BCP) y sus R1-R2 fueron casi gemelas: 17-15 y 17-14. Tambien es el mejor OW% de la seleccion (48.5).'],
+        ['nombre'=>'Agustin Begorre','equipo'=>'Oktoberol','army'=>'Tempestus Aquilons','figu'=>'figus/agustin-begorre.jpeg','w'=>3,'e'=>1,'p'=>7,'tp'=>10,'gp'=>142,'puesto'=>263,
+         'r'=>['L10-15 vs Emma Hallinan','L12-15 vs Justin Lederman','W16-12 vs Harper Thompson','L14-16 vs Patrick Pink','L15-16 vs Dirk Steinfort','W14-13 vs Jihad Arnemann','W15-14 vs Daniel Garcia','L8-12 vs Z. "The Freak" Kelly','L12-18 vs S. Bottecchia','L12-17 vs Calum MacEwan','E14-14 vs L. McVicar'],
+         'nota'=>'Cinco de sus siete derrotas fueron por 3 puntos o menos (15-16, 14-16, 12-15). Le gano al sudamericano Arnemann en el clasico regional y cerro con empate.',
+         'vet'=>'',
+         'extra'=>'Partido a partido fue mucho mas parejo que lo que dice la tabla: la diferencia la pusieron los dados. Con ajustes finos, el salto esta a la vista.'],
+        ['nombre'=>'Alejandro Sparano','equipo'=>'EL ALTILLO','army'=>'Imperial Navy Breachers','figu'=>'figus/alejandro-sparano.jpeg','w'=>3,'e'=>1,'p'=>7,'tp'=>10,'gp'=>122,'puesto'=>258,
+         'r'=>['L6-19 vs Alexander Salazar','E14-14 vs Rhys Salmon','L12-13 vs P. "Laposso" Raposo','W11-6 vs Matthieu RICHARD','L10-18 vs Simone Bottecchia','L7-14 vs Lukas Lehmann','W14-12 vs Patrick Lessard','L12-16 vs Divus Julius','L8-19 vs John Harvey','W17-13 vs Jason Guthrie','L11-13 vs Aaron Arevalo'],
+         'nota'=>'Jugo la faccion con peor winrate de todo el mundial (Imperial Navy Breachers, 28%) y aun asi saco 3 victorias. Valor y levantada de menos.',
+         'vet'=>'',
+         'extra'=>'Su 14-14 contra Rhys Salmon y el 12-13 contra Raposo fueron partidas que podrian haber sido 2-3 victorias mas. Con un pick de meta, el año que viene da un golpe.'],
+        ['nombre'=>'Valentino Santoro','equipo'=>'BKT - Buenos Kill Teams','army'=>'Wolf Scouts','figu'=>'figus/valentino-santoro.jpeg','w'=>3,'e'=>0,'p'=>8,'tp'=>9,'gp'=>105,'puesto'=>267,
+         'r'=>['W15-14 vs remi durand','L11-16 vs Christian Scharling','W12-9 vs Jose Haro','L8-15 vs Federico Fasullo','L9-19 vs M. Zywczyk','L4-17 vs Harrison Law','L9-12 vs S. Bottecchia','L6-11 vs Daniel Richardson','L9-15 vs V. Longato','W13-11 vs Logan Coleman','L9-10 vs Ben Halliwell'],
+         'nota'=>'Debutante mundialista: abrio con victoria 15-14 y cerro levantando una 13-11 contra Logan Coleman. Aprendio el formato completo de 11 rondas.',
+         'vet'=>'',
+         'extra'=>'Los 105 puntos de juego dicen que compitio en cada mesa: con mas rodaje de torneos clasificatorios, el salto de nivel es real para 2027.'],
+        ['nombre'=>'Marcos Bandeo','equipo'=>'BKT - Buenos Kill Teams','army'=>'Sanctifiers','figu'=>'figus/marcos-bandeo.jpeg','w'=>2,'e'=>1,'p'=>8,'tp'=>7,'gp'=>107,'puesto'=>277,
+         'r'=>['L9-20 vs Paul Weiner','L9-17 vs W. Fitzmorris','L11-14 vs Patrick Lessard','L2-21 vs Joffrey Veilleux','L13-16 vs L. Wojtalewicz','W13-7 vs Erwan Guegan','L11-13 vs Divus Julius','L8-18 vs Elliott Rushton','L6-16 vs Clement Guihard','W14-13 vs Juan Ortega','E11-11 vs Sebastian Gamarra'],
+         'nota'=>'Persistencia de manual: despues de 5 derrotas seguidas levanto una victoria (13-7) y cerro el torneo con W y E.',
+         'vet'=>'',
+         'extra'=>'Su R6 contra Erwan Guegan y su R10 contra Juan Ortega mostraron el nivel que tiene cuando el mazo acompaña. Y si: jugo dos rondas seguidas en la mesa 80.'],
+    ];
+}
+
+/** Totales de la seleccion. */
+function SELECCION_TOTALES(): array
+{
+    return ['w'=>45,'e'=>9,'p'=>56,'tp'=>144,'gp'=>1313];
+}
+
+/**
+ * Poster del Top Cut: tabla por grupos de los 32 clasificados al
+ * Championship Bracket. Datos en vivo (rondas 1-6).
  */
 function generarTopCutHtml(): string
 {
@@ -1084,11 +1253,10 @@ footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(
 <footer>Corte: top 2 de cada grupo tras 6 rondas (Championship Bracket, clasifican al Mundial 2027). Records del bracket calculados con pairings de Best Coast Pairings; en empates de TP el orden oficial puede variar por OW%. Tiers de zonas por win% con empates = &#189; victoria.</footer>
 <div class="acciones">
 <button class="btnimg" id="btnimg">&#11015; Descargar imagen PNG</button>
-<button class="btnimg" id="btnfac" style="background:var(--sol)">&#128247; Poster de facciones (IG)</button>
+<a class="btnimg" id="btnfac" style="background:var(--sol);text-decoration:none;display:inline-block" href="meta-facciones.png" download>&#128247; Poster de facciones (IG)</a>
 <div id="dlmsg"></div>
 </div>
 </div>
-<div id="igwrap" style="display:none;position:fixed;inset:0;background:#08090d;overflow:auto;z-index:999"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const EVENTO='OCYmsVJfUvMj';
@@ -1234,40 +1402,6 @@ document.getElementById('btnimg').addEventListener('click',async function(){
     msg.textContent='error: '+e.message;
     btn.disabled=false; btn.textContent='\u2B07 Descargar imagen PNG';
   }
-});
-
-document.getElementById('btnfac').addEventListener('click',async function(){
-  const btn=this,msg=document.getElementById('dlmsg');
-  btn.disabled=true; msg.style.display='block'; msg.textContent='preparando poster...';
-  const wrap=document.getElementById('igwrap');
-  wrap.innerHTML='<div class="poster" id="igposter" style="margin:12px auto">'+
-    '<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>'+
-    '<h1><span class="sol">&#9876;</span> KT WORLDS 2026 &mdash; META FACCIONES</h1>'+
-    '<div class="sub">9 rondas &middot; Barcelona &middot; '+new Date().toLocaleDateString('es-AR')+'</div>'+
-    document.getElementById('facWrap').innerHTML+
-    '<footer>Win% con empates = &#189; victoria &middot; Best Coast Pairings (bcp.gg) &middot; seleccion argentina &#127463;&#127474;</footer>'+
-    '</div>';
-  wrap.style.display='block';
-  window.scrollTo(0,0);
-  msg.textContent='generando imagen (puede tardar 30-60 seg)...';
-  try{
-    const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout: usa captura de pantalla')),90000));
-    const canvas=await Promise.race([html2canvas(document.getElementById('igposter'),{scale:1.5,backgroundColor:'#08090d',useCORS:true,logging:false}),timeout]);
-    await new Promise((res,rej)=>canvas.toBlob(function(blob){
-      if(!blob){rej(new Error('blob vacio'));return}
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='kt-worlds-meta-facciones.png';
-      a.click();
-      URL.revokeObjectURL(a.href);
-      res();
-    },'image/png'));
-    msg.textContent='listo, revisa tus descargas';
-  }catch(e){
-    msg.textContent='error: '+e.message+' — alternativa: captura de pantalla';
-  }
-  wrap.style.display='none';
-  btn.disabled=false;
 });
 </script>
 </body>
@@ -1437,6 +1571,106 @@ function horariosHtml(): string
         . '<div class="hnota">Tiempos oficiales del player pack. La ronda en juego se resalta sola.</div></details>';
 }
 
+/** Poster PNG de facciones para redes: se genera directo con GD (sin navegador). */
+function generarPosterFacciones(array $pairings): void
+{
+    $fac = [];
+    foreach ($pairings as $pr) {
+        if (empty($pr['isDone'])) continue;
+        $m = $pr['metaData'] ?? [];
+        foreach ([1, 2] as $sl) {
+            $pl = $pr['player' . $sl] ?? null;
+            $arm = $pl['army']['name'] ?? ($pl['armyName'] ?? null);
+            if (!$arm) continue;
+            $gr = $m['p' . $sl . '-gameResult'] ?? null;
+            if ($gr === null) continue;
+            $fac[$arm] = $fac[$arm] ?? ['W' => 0, 'T' => 0, 'L' => 0];
+            $gri = (int)$gr;
+            if ($gri === 2) { $fac[$arm]['W']++; } elseif ($gri === 1) { $fac[$arm]['T']++; } else { $fac[$arm]['L']++; }
+        }
+    }
+    $arr = [];
+    foreach ($fac as $arm => $f) {
+        $n = $f['W'] + $f['T'] + $f['L'];
+        $arr[] = ['army' => $arm, 'W' => $f['W'], 'T' => $f['T'], 'L' => $f['L'], 'n' => $n, 'wr' => ($f['W'] + 0.5 * $f['T']) / $n];
+    }
+    usort($arr, fn($a, $b) => [$b['wr'], $b['W']] <=> [$a['wr'], $a['W']]);
+
+    $tiers = [['S', 0.75], ['A', 0.625], ['B', 0.5], ['C', 0.375], ['D', 0.25], ['E', -1]];
+    $tcol = ['S' => [93, 211, 158], 'A' => [116, 172, 223], 'B' => [229, 192, 123], 'C' => [209, 154, 102], 'D' => [224, 108, 117], 'E' => [86, 93, 117]];
+
+    $W = 1080;
+    $fBold = 'C:/Windows/Fonts/arialbd.ttf';
+    $fReg = 'C:/Windows/Fonts/arial.ttf';
+    $fsT = 34; $fsS = 17; $fsC = 19; $fsP = 15;
+    $padX = 46;
+    $chipH = 46; $chipGap = 10; $chipPad = 16;
+    $y = 300;
+
+    $layout = [];
+    $rest = $arr;
+    foreach ($tiers as [$nomt, $umbral]) {
+        $lst = [];
+        foreach ($rest as $i2 => $f) {
+            if ($f['wr'] >= $umbral) { $lst[] = $f; unset($rest[$i2]); }
+        }
+        $rest = array_values($rest);
+        if (!$lst) continue;
+        $rows = []; $cur = []; $curW = 0;
+        foreach ($lst as $f) {
+            $txt = $f['army'] . '  ' . $f['W'] . '-' . $f['T'] . '-' . $f['L'] . '  ' . round(100 * $f['wr']) . '%';
+            $bb = imagettfbbox($fsC, 0, $fBold, $txt);
+            $w = ($bb[2] - $bb[0]) + 2 * $chipPad;
+            if ($curW + $w > $W - 2 * $padX - 110 && $cur) { $rows[] = $cur; $cur = []; $curW = 0; }
+            $cur[] = ['f' => $f, 'txt' => $txt, 'w' => $w];
+            $curW += $w + $chipGap;
+        }
+        if ($cur) $rows[] = $cur;
+        $layout[] = ['t' => $nomt, 'rows' => $rows];
+    }
+    $H = $y + 20;
+    foreach ($layout as $l) $H += count($l['rows']) * ($chipH + $chipGap) + 26;
+    $H += 70;
+    $H = min($H, 1350);
+    $im = imagecreatetruecolor($W, $H);
+    $bgc = imagecolorallocate($im, 8, 9, 13);
+    imagefill($im, 0, 0, $bgc);
+    foreach ([[116,172,223],[255,255,255],[116,172,223]] as $i2 => $c) {
+        $cc = imagecolorallocate($im, $c[0], $c[1], $c[2]);
+        imagefilledrectangle($im, (int)($i2 * ($W / 3)), 0, (int)(($i2 + 1) * ($W / 3)), 14, $cc);
+    }
+    $blanco = imagecolorallocate($im, 232, 234, 242);
+    $sol = imagecolorallocate($im, 246, 180, 14);
+    $mut = imagecolorallocate($im, 152, 160, 184);
+    imagettftext($im, $fsT, 0, $padX, 80, $sol, $fBold, 'KT WORLDS 2026');
+    imagettftext($im, $fsT, 0, $padX, 122, $blanco, $fBold, 'META DE FACCIONES');
+    imagettftext($im, $fsS, 0, $padX, 156, $mut, $fReg, '11 rondas (grupos + bracket) · Best Coast Pairings · bcp.gg');
+    imagettftext($im, $fsS, 0, $padX, 182, $mut, $fReg, 'empates = 1/2 victoria - seleccion argentina');
+    $y2 = $y;
+    foreach ($layout as $l) {
+        $t = $l['t']; $c = $tcol[$t];
+        $badge = imagecolorallocate($im, $c[0], $c[1], $c[2]);
+        imagettftext($im, $fsT, 0, $padX, $y2 + 34, $badge, $fBold, $t);
+        $firstY = $y2;
+        foreach ($l['rows'] as $ri => $row) {
+            if ($firstY + $ri * ($chipH + $chipGap) + $chipH > $H - 50) break;
+            $cx = $padX + 64;
+            foreach ($row as $item) {
+                $f = $item['f'];
+                $ty = $firstY + $ri * ($chipH + $chipGap);
+                imagefilledrectangle($im, $cx, $ty, $cx + $item['w'], $ty + $chipH, imagecolorallocate($im, 22, 25, 37));
+                imagerectangle($im, $cx, $ty, $cx + $item['w'], $ty + $chipH, $badge);
+                imagettftext($im, $fsC, 0, $cx + $chipPad, $ty + 30, $blanco, $fBold, $item['txt']);
+                $cx += $item['w'] + $chipGap;
+            }
+        }
+        $y2 += count($l['rows']) * ($chipH + $chipGap) + 26;
+    }
+    imagettftext($im, $fsP, 0, $padX, $H - 26, $mut, $fReg, 'seleccion argentina de kill team - generado ' . date('d/m H:i'));
+    imagepng($im, __DIR__ . '/meta-facciones.png');
+    imagedestroy($im);
+}
+
 // ------------------------------------------------------------------
 // MAIN
 // ------------------------------------------------------------------
@@ -1498,6 +1732,8 @@ file_put_contents(__DIR__ . '/sudamerica.html', generarHtml(true));
 file_put_contents(__DIR__ . '/figus.html', generarFigusHtml());
 file_put_contents(__DIR__ . '/tiers.html', generarTiersHtml());
 file_put_contents(__DIR__ . '/topcut.html', generarTopCutHtml());
+file_put_contents(__DIR__ . '/seleccion.html', generarSeleccionHtml());
+generarPosterFacciones($pairings);
 
 if (PHP_SAPI !== 'cli') {
     header('Content-Type: application/json; charset=utf-8');

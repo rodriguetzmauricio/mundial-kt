@@ -66,11 +66,10 @@ footer{color:var(--mut);font-size:11px;margin-top:14px;border-top:1px solid var(
 <footer>Corte: top 2 de cada grupo tras 6 rondas (Championship Bracket, clasifican al Mundial 2027). Records del bracket calculados con pairings de Best Coast Pairings; en empates de TP el orden oficial puede variar por OW%. Tiers de zonas por win% con empates = &#189; victoria.</footer>
 <div class="acciones">
 <button class="btnimg" id="btnimg">&#11015; Descargar imagen PNG</button>
-<button class="btnimg" id="btnfac" style="background:var(--sol)">&#128247; Poster de facciones (IG)</button>
+<a class="btnimg" id="btnfac" style="background:var(--sol);text-decoration:none;display:inline-block" href="meta-facciones.png" download>&#128247; Poster de facciones (IG)</a>
 <div id="dlmsg"></div>
 </div>
 </div>
-<div id="igwrap" style="display:none;position:fixed;inset:0;background:#08090d;overflow:auto;z-index:999"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const EVENTO='OCYmsVJfUvMj';
@@ -216,40 +215,6 @@ document.getElementById('btnimg').addEventListener('click',async function(){
     msg.textContent='error: '+e.message;
     btn.disabled=false; btn.textContent='\u2B07 Descargar imagen PNG';
   }
-});
-
-document.getElementById('btnfac').addEventListener('click',async function(){
-  const btn=this,msg=document.getElementById('dlmsg');
-  btn.disabled=true; msg.style.display='block'; msg.textContent='preparando poster...';
-  const wrap=document.getElementById('igwrap');
-  wrap.innerHTML='<div class="poster" id="igposter" style="margin:12px auto">'+
-    '<div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>'+
-    '<h1><span class="sol">&#9876;</span> KT WORLDS 2026 &mdash; META FACCIONES</h1>'+
-    '<div class="sub">9 rondas &middot; Barcelona &middot; '+new Date().toLocaleDateString('es-AR')+'</div>'+
-    document.getElementById('facWrap').innerHTML+
-    '<footer>Win% con empates = &#189; victoria &middot; Best Coast Pairings (bcp.gg) &middot; seleccion argentina &#127463;&#127474;</footer>'+
-    '</div>';
-  wrap.style.display='block';
-  window.scrollTo(0,0);
-  msg.textContent='generando imagen (puede tardar 30-60 seg)...';
-  try{
-    const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout: usa captura de pantalla')),90000));
-    const canvas=await Promise.race([html2canvas(document.getElementById('igposter'),{scale:1.5,backgroundColor:'#08090d',useCORS:true,logging:false}),timeout]);
-    await new Promise((res,rej)=>canvas.toBlob(function(blob){
-      if(!blob){rej(new Error('blob vacio'));return}
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='kt-worlds-meta-facciones.png';
-      a.click();
-      URL.revokeObjectURL(a.href);
-      res();
-    },'image/png'));
-    msg.textContent='listo, revisa tus descargas';
-  }catch(e){
-    msg.textContent='error: '+e.message+' — alternativa: captura de pantalla';
-  }
-  wrap.style.display='none';
-  btn.disabled=false;
 });
 </script>
 </body>
